@@ -1,0 +1,137 @@
+hgnc_id,symbol,name,tier,aging_evidence_score,genage_human_why,opengenes_confidence,longevitymap_significant,cellage_effect,net_degree_hc,net_tier1_neighbors,net_enrichment,net_prior,loeuf,pli,expr_max_tissue,expr_max_tpm,tractability,ensembl_gene_id,uniprot_acc
+HGNC:14929,SIRT1,sirtuin 1,1,9.5,"mammal,model,cell",highest,3,Inhibits,175,35,23.72,38.16,0.503,0.087326,Testis,33.9,clinical,ENSG00000096717,Q96EB6
+HGNC:5232,HSPA1A,heat shock protein family A (Hsp70) member 1A,1,9.5,"mammal,model,functional,putative",highest,5,Inhibits,51,5,11.63,4.17,1.291,0.030228,Whole Blood,172.22,clinical,ENSG00000204389,P0DMV8
+HGNC:3942,MTOR,mechanistic target of rapamycin kinase,1,8.5,"mammal,model,cell",high,1,Inhibits,175,31,21.01,31.92,0.185,1.0,Testis,35.51,approved drug,ENSG00000198793,P42345
+HGNC:12791,WRN,WRN RecQ like helicase,1,8.5,"human,mammal,cell",low,2,Inhibits,125,13,12.33,10.38,0.945,2.6432e-34,Cells - EBV-transformed lymphocytes,19.37,small-molecule ligandable,ENSG00000165392,Q14191
+HGNC:3821,FOXO3,forkhead box O3,1,8.0,"model,human_link",moderate,8,Inhibits,122,33,32.08,40.7,0.267,0.98806,Artery - Tibial,71.81,small-molecule ligandable,ENSG00000118689,O43524
+HGNC:4261,GH1,growth hormone 1,1,8.0,"mammal,functional,downstream",highest,1,,28,8,33.88,10.25,0.914,0.030057,Pituitary,53058.8,small-molecule ligandable,ENSG00000259384,P01241
+HGNC:14934,SIRT6,sirtuin 6,1,8.0,mammal,highest,1,Inhibits,42,8,22.59,8.72,0.698,0.039119,Brain - Cerebellar Hemisphere,30.28,small-molecule ligandable,ENSG00000077463,Q8N6T7
+HGNC:6344,KL,klotho,1,8.0,mammal,highest,4,Inhibits,43,6,16.55,5.82,0.568,0.00022444,Kidney - Cortex,18.73,antibody-accessible,ENSG00000133116,Q9UEF7
+HGNC:11998,TP53,tumor protein p53,1,7.5,"mammal,model,cell",moderate,22,Induces,764,62,9.62,45.15,0.469,0.53235,Cells - EBV-transformed lymphocytes,72.95,clinical,ENSG00000141510,P04637
+HGNC:391,AKT1,AKT serine/threonine kinase 1,1,7.5,"model,cell",highest,4,Induces,435,48,13.08,40.23,0.315,0.9759,Artery - Aorta,88.76,clinical,ENSG00000142208,P31749
+HGNC:336,AGTR1,angiotensin II receptor type 1,1,7.5,mammal,highest,1,,46,2,5.16,1.24,1.347,0.00053161,Adipose - Subcutaneous,70.24,approved drug,ENSG00000144891,P30556
+HGNC:4216,GDF11,growth differentiation factor 11,1,7.5,"mammal,human_link",moderate,0,,15,0,0.0,-0.0,0.298,0.97645,Brain - Spinal cord (cervical c-1),13.9,antibody-accessible,ENSG00000135414,O95390
+HGNC:11180,SOD2,superoxide dismutase 2,1,7.0,"mammal,model",moderate,3,Induces,94,13,16.4,11.99,0.753,0.15499,Muscle - Skeletal,496.14,small-molecule ligandable,ENSG00000291237,P04179
+HGNC:11730,TERT,telomerase reverse transcriptase,1,7.0,"cell,functional",highest,2,Inhibits,87,11,14.99,9.78,0.293,0.99046,Testis,2.72,clinical,ENSG00000164362,O14746
+HGNC:7797,NFKBIA,NFKB inhibitor alpha,1,7.0,"mammal,putative",highest,0,Induces,134,8,7.08,4.75,0.193,0.99452,Lung,497.48,small-molecule ligandable,ENSG00000100906,P25963
+HGNC:8602,PAPPA,pappalysin 1,1,7.0,"mammal,functional,putative",highest,0,,14,2,16.94,2.22,0.354,0.1613,Cells - Cultured fibroblasts,61.61,antibody-accessible,ENSG00000182752,Q13219
+HGNC:6126,IRS2,insulin receptor substrate 2,1,6.5,"model,putative",highest,2,,59,20,40.2,26.79,0.286,0.99032,Cells - Cultured fibroblasts,54.93,antibody-accessible,ENSG00000185950,Q9Y4H2
+HGNC:9236,PPARG,peroxisome proliferator activated receptor gamma,1,6.5,functional,highest,3,Induces,169,27,18.95,26.45,0.635,0.029194,Adipose - Subcutaneous,111.14,approved drug,ENSG00000132170,P37231
+HGNC:5465,IGF1R,insulin like growth factor 1 receptor,1,6.5,model,highest,4,,150,26,20.55,26.42,0.306,0.96799,Artery - Tibial,41.21,approved drug,ENSG00000140443,P08069
+HGNC:9237,PPARGC1A,PPARG coactivator 1 alpha,1,6.5,"mammal,upstream,downstream",moderate,1,Inhibits,159,26,19.39,25.73,0.267,0.9973,Thyroid,17.26,small-molecule ligandable,ENSG00000109819,Q9UBK2
+HGNC:1787,CDKN2A,cyclin dependent kinase inhibitor 2A,1,6.5,"mammal,cell",high,0,Induces,144,21,17.29,19.68,0.949,0.39474,Pituitary,16.91,no tractability evidence,ENSG00000147889,Q8N726
+HGNC:6091,INSR,insulin receptor,1,6.5,model,highest,1,,77,14,21.56,14.61,0.453,3.6145e-05,Spleen,90.88,approved drug,ENSG00000171105,P06213
+HGNC:4263,GHR,growth hormone receptor,1,6.5,mammal,highest,0,,38,9,28.09,10.66,0.662,8.4385e-05,Adipose - Subcutaneous,51.37,approved drug,ENSG00000112964,P10912
+HGNC:12435,TXN,thioredoxin,1,6.5,"model,functional",highest,0,Inhibits,82,10,14.46,8.78,0.923,0.20119,Esophagus - Mucosa,1026.32,clinical,ENSG00000136810,P10599
+HGNC:4851,HTT,huntingtin,1,6.5,mammal,highest,0,,137,12,10.39,8.75,0.176,1.0,Cells - EBV-transformed lymphocytes,62.93,small-molecule ligandable,ENSG00000197386,P42858
+HGNC:12518,UCP2,uncoupling protein 2,1,6.5,model,highest,2,,20,4,23.72,4.68,1.549,1.5497e-10,Spleen,245.1,antibody-accessible,ENSG00000175567,P55851
+HGNC:10916,SLC13A1,solute carrier family 13 member 1,1,6.5,"mammal,model",high,0,,4,0,0.0,-0.0,1.224,1.2291e-17,Kidney - Cortex,6.94,small-molecule ligandable,ENSG00000081800,Q9BZW2
+HGNC:9588,PTEN,phosphatase and tensin homolog,1,6.0,model,highest,0,Inhibits,234,34,17.23,32.04,0.507,0.25651,Cells - EBV-transformed lymphocytes,62.45,small-molecule ligandable,ENSG00000171862,P60484
+HGNC:1834,CEBPB,CCAAT enhancer binding protein beta,1,6.0,mammal,high,0,Induces,91,14,18.24,13.55,1.025,0.35809,Whole Blood,367.16,no tractability evidence,ENSG00000172216,P17676
+HGNC:3678,FGF21,fibroblast growth factor 21,1,6.0,mammal,high,0,Inhibits,30,8,31.62,9.98,1.303,0.029439,Liver,18.68,antibody-accessible,ENSG00000105550,Q9NSA1
+HGNC:4266,GHRHR,growth hormone releasing hormone receptor,1,6.0,"upstream,putative",highest,1,,21,6,33.88,7.8,0.931,1.0082e-07,Pituitary,294.17,approved drug,ENSG00000106128,Q02643
+HGNC:5471,IGFBP2,insulin like growth factor binding protein 2,1,6.0,"mammal,functional",high,0,,14,5,42.35,7.13,0.816,0.11898,Artery - Aorta,1329.05,antibody-accessible,ENSG00000115457,P18065
+HGNC:6636,LMNA,lamin A/C,1,6.0,human,low,2,Unclear,49,3,7.26,2.09,0.209,0.9994,Cells - Cultured fibroblasts,392.66,small-molecule ligandable,ENSG00000160789,P02545
+HGNC:7097,MIF,macrophage migration inhibitory factor,1,6.0,mammal,high,0,Inhibits,22,2,10.78,1.84,1.69,0.012262,Testis,29.05,clinical,ENSG00000240972,P14174
+HGNC:1149,BUB1B,BUB1 mitotic checkpoint serine/threonine kinase B,1,6.0,mammal,high,0,Inhibits,185,3,1.92,0.69,0.58,6.998e-10,Cells - EBV-transformed lymphocytes,71.08,small-molecule ligandable,ENSG00000156970,O60566
+HGNC:12680,VEGFA,vascular endothelial growth factor A,1,6.0,putative,highest,1,Inhibits,0,0,0.0,-0.0,0.84,2.4085e-05,Thyroid,615.37,approved drug,ENSG00000112715,P15692
+HGNC:10436,RPS6KB1,ribosomal protein S6 kinase B1,1,5.5,,highest,1,Induces,79,19,28.52,22.22,0.317,0.97285,Ovary,22.94,clinical,ENSG00000108443,P23443
+HGNC:8975,PIK3CA,"phosphatidylinositol-4,5-bisphosphate 3-kinase catalytic subunit alpha",1,5.5,upstream,high,1,Unclear,196,22,13.31,18.08,0.117,1.0,Artery - Tibial,23.19,approved drug,ENSG00000121879,P42336
+HGNC:5960,IKBKB,inhibitor of nuclear factor kappa B kinase subunit beta,1,5.5,mammal,high,0,,130,14,12.77,11.36,0.29,0.99192,Spleen,67.25,clinical,ENSG00000104365,O14920
+HGNC:10840,SHC1,SHC adaptor protein 1,1,5.5,mammal,high,0,,139,14,11.94,10.96,0.648,0.0017351,Cells - Cultured fibroblasts,277.82,small-molecule ligandable,ENSG00000160691,P29353
+HGNC:9455,PROP1,PROP paired-like homeobox 1,1,5.5,mammal,high,0,,8,5,74.11,8.66,0.898,0.087746,Pituitary,2.02,no tractability evidence,ENSG00000175325,O75360
+HGNC:4265,GHRH,growth hormone releasing hormone,1,5.5,mammal,high,0,,43,8,22.06,8.63,1.057,0.14964,Heart - Atrial Appendage,5.8,small-molecule ligandable,ENSG00000118702,P01286
+HGNC:9210,POU1F1,POU class 1 homeobox 1,1,5.5,mammal,high,0,,18,4,26.35,4.87,0.681,0.045046,Pituitary,111.26,no tractability evidence,ENSG00000064835,P28069
+HGNC:12517,UCP1,uncoupling protein 1,1,5.5,putative,highest,1,,31,4,15.3,3.89,1.788,1.6903e-11,Testis,0.43,small-molecule ligandable,ENSG00000109424,P25874
+HGNC:613,APOE,apolipoprotein E,1,5.5,human_link,low,20,,151,6,4.71,2.75,1.034,0.0018685,Adrenal Gland,3543.25,small-molecule ligandable,ENSG00000130203,P02649
+HGNC:3420,EPS8,"EGFR pathway substrate 8, signaling adaptor",1,5.5,mammal,high,0,,32,2,7.41,1.53,0.311,0.97308,Artery - Tibial,170.12,antibody-accessible,ENSG00000151491,Q12929
+HGNC:24212,CISD2,CDGSH iron sulfur domain 2,1,5.5,mammal,high,0,,5,1,23.72,1.38,0.91,0.41583,Brain - Cerebellar Hemisphere,28.12,small-molecule ligandable,ENSG00000145354,Q8N5K1
+HGNC:9052,PLAU,"plasminogen activator, urokinase",1,5.5,mammal,high,0,,41,2,5.78,1.33,0.853,2.3058e-06,Kidney - Medulla,117.94,approved drug,ENSG00000122861,P00749
+HGNC:7377,MSRA,methionine sulfoxide reductase A,1,5.5,"mammal,model",moderate,0,,10,1,11.86,1.09,1.917,1.5332e-15,Brain - Cerebellar Hemisphere,28.8,no tractability evidence,ENSG00000175806,Q9UJ68
+HGNC:6221,KCNA3,potassium voltage-gated channel subfamily A member 3,1,5.5,mammal,high,0,,18,1,6.59,0.85,0.392,0.89392,Brain - Cerebellar Hemisphere,12.84,approved drug,ENSG00000177272,P22001
+HGNC:236,ADCY5,adenylate cyclase 5,1,5.5,mammal,high,0,,93,2,2.55,0.73,0.254,0.99928,Esophagus - Gastroesophageal Junction,129.67,small-molecule ligandable,ENSG00000173175,O95622
+HGNC:8048,NUDT1,nudix hydrolase 1,1,5.5,mammal,high,0,,7,0,0.0,-0.0,1.942,7.4464e-12,Testis,49.18,small-molecule ligandable,ENSG00000106268,P36639
+HGNC:12716,TRPV1,transient receptor potential cation channel subfamily V member 1,1,5.5,mammal,high,0,,53,0,0.0,-0.0,1.084,1.0103e-16,Nerve - Tibial,29.62,approved drug,ENSG00000196689,Q8NER1
+HGNC:2843,DGAT1,diacylglycerol O-acyltransferase 1,1,5.5,mammal,high,0,,70,0,0.0,-0.0,1.218,1.4082e-17,Small Intestine - Terminal Ileum,136.63,clinical,ENSG00000185000,O75907
+HGNC:3819,FOXO1,forkhead box O1,1,5.0,model,moderate,3,Induces,151,40,31.41,49.26,0.173,0.99725,Ovary,110.65,small-molecule ligandable,ENSG00000150907,Q12778
+HGNC:7553,MYC,"MYC proto-oncogene, bHLH transcription factor",1,5.0,"cell,upstream",high,0,Inhibits,346,37,12.68,29.98,0.164,0.99801,Skin - Not Sun Exposed (Suprapubic),298.82,small-molecule ligandable,ENSG00000136997,P01106
+HGNC:795,ATM,ATM serine/threonine kinase,1,5.0,mammal,low,2,Inhibits,216,24,13.18,19.62,0.71,5.5884e-47,Cells - EBV-transformed lymphocytes,21.03,small-molecule ligandable,ENSG00000149311,Q13315
+HGNC:7139,FOXO4,forkhead box O4,1,5.0,model,moderate,1,Induces,52,15,34.21,18.92,0.479,0.81332,Brain - Spinal cord (cervical c-1),56.24,no tractability evidence,ENSG00000184481,P98177
+HGNC:11427,STUB1,STIP1 homology and U-box containing protein 1,1,5.0,mammal,moderate,0,Inhibits,101,12,14.09,10.31,0.68,0.018667,Brain - Cerebellar Hemisphere,136.09,small-molecule ligandable,ENSG00000103266,Q9UNE7
+HGNC:5233,HSPA1B,heat shock protein family A (Hsp70) member 1B,1,5.0,"functional,putative",high,3,,75,9,14.23,7.89,1.478,0.0053464,Kidney - Medulla,119.32,clinical,ENSG00000204388,P0DMV9
+HGNC:882,ATR,ATR checkpoint kinase,1,5.0,mammal,moderate,0,Induces,106,8,8.95,5.51,0.399,3.5177e-09,Adrenal Gland,15.73,clinical,ENSG00000175054,Q13535
+HGNC:4223,MSTN,myostatin,1,5.0,,highest,1,,34,5,17.44,5.04,0.523,0.5052,Cervix - Ectocervix,3.88,clinical,ENSG00000138379,O14793
+HGNC:4616,GSK3A,glycogen synthase kinase 3 alpha,1,5.0,mammal,moderate,0,Inhibits,28,3,12.71,2.78,0.128,0.9997,Brain - Cerebellar Hemisphere,87.41,approved drug,ENSG00000105723,P49840
+HGNC:1869,CETP,cholesteryl ester transfer protein,1,5.0,human_link,lowest,4,,43,2,5.52,1.29,1.499,1.1892e-23,Spleen,34.97,clinical,ENSG00000087237,P11597
+HGNC:6125,IRS1,insulin receptor substrate 1,1,4.5,model,high,0,,125,29,27.51,33.49,0.502,0.023645,Cells - Cultured fibroblasts,50.34,small-molecule ligandable,ENSG00000169047,P35568
+HGNC:4910,HIF1A,hypoxia inducible factor 1 subunit alpha,1,4.5,"functional,downstream",moderate,1,Inhibits,191,24,14.9,20.91,0.309,0.9777,Cells - Cultured fibroblasts,503.88,small-molecule ligandable,ENSG00000100644,Q16665
+HGNC:5173,HRAS,"HRas proto-oncogene, GTPase",1,4.5,"model,cell",low,1,Induces,161,16,11.78,12.38,0.926,0.079774,Skin - Not Sun Exposed (Suprapubic),107.71,clinical,ENSG00000174775,P01112
+HGNC:1736,CDC42,cell division cycle 42,1,4.5,"cell,downstream",high,0,,289,15,6.15,7.67,0.501,0.78728,Cells - EBV-transformed lymphocytes,227.04,small-molecule ligandable,ENSG00000070831,P60953
+HGNC:3433,ERCC1,"ERCC excision repair 1, endonuclease non-catalytic subunit",1,4.5,"mammal,functional",low,0,Inhibits,99,8,9.58,5.73,1.296,1.5933e-07,Cells - Cultured fibroblasts,56.96,small-molecule ligandable,ENSG00000012061,P07992
+HGNC:3434,ERCC2,"ERCC excision repair 2, TFIIH core complex helicase subunit",1,4.5,mammal,low,1,,139,8,6.82,4.64,1.086,7.0654e-20,Cells - Cultured fibroblasts,40.38,small-molecule ligandable,ENSG00000104884,P18074
+HGNC:3439,ERCC8,"ERCC excision repair 8, CSA ubiquitin ligase complex subunit",1,4.5,human,low,0,,95,4,4.99,2.07,1.355,2.7974e-15,Cells - Cultured fibroblasts,10.04,small-molecule ligandable,ENSG00000049167,Q13216
+HGNC:1516,CAT,catalase,1,4.5,model,high,0,,18,2,13.18,2.0,1.054,1.6263e-10,Adipose - Subcutaneous,188.01,small-molecule ligandable,ENSG00000121691,P04040
+HGNC:1151,BUB3,BUB3 mitotic checkpoint protein,1,4.5,mammal,moderate,0,,77,3,4.62,1.56,0.416,0.80927,Cells - EBV-transformed lymphocytes,57.52,no tractability evidence,ENSG00000154473,O43684
+HGNC:3327,ELN,elastin,1,4.5,human_link,low,0,,62,2,3.83,1.02,0.871,2.1429e-14,Artery - Aorta,1681.2,clinical,ENSG00000049540,P15502
+HGNC:2244,COQ7,"coenzyme Q7, hydroxylase",1,4.5,model,high,0,,15,0,0.0,-0.0,1.491,3.808e-06,Ovary,20.78,small-molecule ligandable,ENSG00000167186,Q99807
+HGNC:6081,INS,insulin,1,4.0,functional,moderate,2,,305,39,15.16,34.74,1.172,0.30091,Pancreas,2325.26,small-molecule ligandable,ENSG00000254647,P01308
+HGNC:5464,IGF1,insulin like growth factor 1,1,4.0,functional,high,0,,158,31,23.27,33.39,0.806,0.2716,Cervix - Endocervix,46.66,clinical,ENSG00000017427,P05019
+HGNC:28611,RICTOR,RPTOR independent companion of MTOR complex 2,1,4.0,"functional,putative",moderate,1,,59,16,32.16,19.68,0.155,1.0,Uterus,23.18,small-molecule ligandable,ENSG00000164327,Q6R327
+HGNC:5466,IGF2,insulin like growth factor 2,1,4.0,functional,moderate,2,,79,16,24.02,17.44,1.131,0.044127,Adipose - Visceral (Omentum),103.17,clinical,ENSG00000167244,P01344
+HGNC:6876,MAPK14,mitogen-activated protein kinase 14,1,4.0,"cell,functional",moderate,0,Induces,144,19,15.65,16.97,0.473,0.37466,Whole Blood,72.37,clinical,ENSG00000112062,Q16539
+HGNC:1100,BRCA1,BRCA1 DNA repair associated,1,4.0,mammal,low,0,Inhibits,370,25,8.01,15.23,0.915,9.2157e-29,Cells - EBV-transformed lymphocytes,19.77,antibody-accessible,ENSG00000012048,P38398
+HGNC:8976,PIK3CB,"phosphatidylinositol-4,5-bisphosphate 3-kinase catalytic subunit beta",1,4.0,"model,downstream",moderate,0,,154,17,13.09,13.89,0.252,0.99964,Brain - Cerebellar Hemisphere,28.01,clinical,ENSG00000051382,P42338
+HGNC:3113,E2F1,E2F transcription factor 1,1,4.0,"cell,downstream",moderate,0,Induces,133,15,13.37,12.44,0.225,0.9877,Cells - EBV-transformed lymphocytes,45.55,clinical,ENSG00000101412,Q01094
+HGNC:6886,MAPK9,mitogen-activated protein kinase 9,1,4.0,model,moderate,0,Inhibits,147,14,11.29,10.62,0.516,0.069738,Brain - Cerebellar Hemisphere,91.75,clinical,ENSG00000050748,P45984
+HGNC:12833,XRCC5,X-ray repair cross complementing 5,1,4.0,mammal,lowest,1,,128,10,9.26,6.9,0.147,0.99999,Cells - EBV-transformed lymphocytes,292.0,small-molecule ligandable,ENSG00000079246,P13010
+HGNC:11179,SOD1,superoxide dismutase 1,1,4.0,model,moderate,0,Inhibits,106,9,10.07,6.57,0.978,0.1773,Liver,378.48,small-molecule ligandable,ENSG00000142168,P00441
+HGNC:5224,HSF1,heat shock transcription factor 1,1,4.0,model,moderate,0,Inhibits,53,7,15.66,6.54,0.414,0.74762,Testis,247.12,small-molecule ligandable,ENSG00000185122,Q00613
+HGNC:4623,GSR,glutathione-disulfide reductase,1,4.0,functional,moderate,1,,80,8,11.86,6.44,0.909,1.2922e-06,Cells - Cultured fibroblasts,67.99,approved drug,ENSG00000104687,P00390
+HGNC:12519,UCP3,uncoupling protein 3,1,4.0,functional,moderate,3,,10,2,23.72,2.52,1.737,9.5517e-10,Muscle - Skeletal,145.52,antibody-accessible,ENSG00000175564,P55916
+HGNC:2095,CLU,clusterin,1,4.0,"model,putative",moderate,0,Inhibits,84,4,5.65,2.26,0.831,7.8072e-05,Artery - Aorta,1603.78,antibody-accessible,ENSG00000120885,P10909
+HGNC:5244,HSPA9,heat shock protein family A (Hsp70) member 9,1,4.0,model,moderate,0,Induces,153,5,3.88,2.02,0.319,0.96852,Cells - EBV-transformed lymphocytes,301.84,small-molecule ligandable,ENSG00000113013,P38646
+HGNC:4861,HELLS,"helicase, lymphoid specific",1,4.0,mammal,low,0,Inhibits,18,2,13.18,2.0,0.239,0.99979,Cells - EBV-transformed lymphocytes,30.71,small-molecule ligandable,ENSG00000119969,Q9NRZ9
+HGNC:15979,TP63,tumor protein p63,1,4.0,mammal,low,0,Induces,19,2,12.48,1.96,0.267,0.99728,Skin - Not Sun Exposed (Suprapubic),138.85,small-molecule ligandable,ENSG00000073282,Q9H3D4
+HGNC:7781,NFE2L1,NFE2 like bZIP transcription factor 1,1,4.0,"model,functional",moderate,0,,7,1,16.94,1.24,0.251,0.99759,Muscle - Skeletal,612.34,antibody-accessible,ENSG00000082641,Q14494
+HGNC:4629,GSTA4,glutathione S-transferase alpha 4,1,4.0,functional,high,0,,54,2,4.39,1.12,0.902,0.010958,Adrenal Gland,290.61,small-molecule ligandable,ENSG00000170899,O15217
+HGNC:3212,EEF1E1,eukaryotic translation elongation factor 1 epsilon 1,1,4.0,mammal,low,0,Induces,20,1,5.93,0.81,0.916,0.082607,Testis,34.29,small-molecule ligandable,ENSG00000124802,O43324
+HGNC:277,ADRA1A,adrenoceptor alpha 1A,1,4.0,,highest,0,,12,0,0.0,-0.0,1.393,3.3722e-07,Liver,14.14,approved drug,ENSG00000120907,P35348
+HGNC:4601,GRN,granulin precursor,1,4.0,putative,high,0,Inhibits,20,0,0.0,-0.0,0.483,0.069666,Esophagus - Mucosa,503.84,small-molecule ligandable,ENSG00000030582,P28799
+HGNC:3467,ESR1,estrogen receptor 1,1,3.5,upstream,low,1,Inhibits,256,33,15.29,29.3,0.19,0.9992,Cervix - Endocervix,88.87,approved drug,ENSG00000091831,P03372
+HGNC:3236,EGFR,epidermal growth factor receptor,1,3.5,downstream,low,1,Inhibits,498,40,9.52,27.65,0.349,0.36837,Skin - Sun Exposed (Lower leg),78.34,approved drug,ENSG00000146648,P00533
+HGNC:6881,MAPK8,mitogen-activated protein kinase 8,1,3.5,model,moderate,0,,194,25,15.28,22.07,0.207,0.99823,Brain - Cerebellar Hemisphere,32.16,clinical,ENSG00000107643,P45983
+HGNC:1527,CAV1,caveolin 1,1,3.5,,high,0,Induces,147,22,17.75,20.87,1.31,0.008274,Cells - Cultured fibroblasts,889.86,antibody-accessible,ENSG00000105974,Q03135
+HGNC:393,AKT3,AKT serine/threonine kinase 3,1,3.5,,moderate,1,Inhibits,96,18,22.23,18.95,0.178,0.99958,Artery - Tibial,62.94,clinical,ENSG00000117020,Q9Y243
+HGNC:1784,CDKN1A,cyclin dependent kinase inhibitor 1A,1,3.5,cell,low,1,Induces,134,18,15.93,16.24,1.375,0.0018575,Artery - Aorta,417.83,druggable family,ENSG00000124762,P38936
+HGNC:4617,GSK3B,glycogen synthase kinase 3 beta,1,3.5,downstream,moderate,0,Inhibits,193,20,12.29,15.76,0.334,0.95571,Brain - Cerebellar Hemisphere,35.75,approved drug,ENSG00000082701,P49841
+HGNC:6192,JAK2,Janus kinase 2,1,3.5,downstream,moderate,0,Induces,210,20,11.29,15.04,0.341,0.65372,Artery - Tibial,68.89,approved drug,ENSG00000096968,O60674
+HGNC:4852,HDAC1,histone deacetylase 1,1,3.5,functional,moderate,0,Induces,339,20,7.0,11.11,0.405,0.61427,Cells - EBV-transformed lymphocytes,226.13,approved drug,ENSG00000116478,Q13547
+HGNC:1034,BECN1,beclin 1,1,3.5,,high,0,Inhibits,147,13,10.49,9.49,0.347,0.93717,Cells - Cultured fibroblasts,70.45,small-molecule ligandable,ENSG00000126581,Q14457
+HGNC:11766,TGFB1,transforming growth factor beta 1,1,3.5,putative,moderate,1,,190,13,8.11,8.12,0.614,0.03685,Whole Blood,306.45,approved drug,ENSG00000105329,P01137
+HGNC:8583,SERPINE1,serpin family E member 1,1,3.5,upstream,low,2,Induces,70,8,13.55,6.9,0.685,0.043609,Cells - Cultured fibroblasts,2500.42,clinical,ENSG00000106366,P05121
+HGNC:4556,GPX4,glutathione peroxidase 4,1,3.5,putative,high,0,,68,7,12.21,5.79,1.278,4.7865e-05,Testis,1682.13,small-molecule ligandable,ENSG00000167468,P36969
+HGNC:1788,CDKN2B,cyclin dependent kinase inhibitor 2B,1,3.5,cell,low,1,Induces,25,5,23.72,5.74,1.833,0.0073369,Esophagus - Mucosa,56.72,no tractability evidence,ENSG00000147883,P42772
+HGNC:9824,RAD52,RAD52 DNA repair protein,1,3.5,"cell,functional",low,1,,106,8,8.95,5.51,1.109,7.1128e-11,Ovary,22.37,small-molecule ligandable,ENSG00000002016,P43351
+HGNC:14931,SIRT3,sirtuin 3,1,3.5,functional,low,3,Inhibits,52,6,13.68,5.32,1.045,0.00016261,Testis,31.44,small-molecule ligandable,ENSG00000142082,Q9NTG7
+HGNC:7673,NCOR2,nuclear receptor corepressor 2,1,3.5,mammal,low,0,,118,8,8.04,5.16,0.169,1.0,Pituitary,103.15,small-molecule ligandable,ENSG00000196498,Q9Y618
+HGNC:6206,JUND,"JunD proto-oncogene, AP-1 transcription factor subunit",1,3.5,"mammal,putative",low,0,,36,5,16.47,4.92,0.754,0.70054,Ovary,761.45,small-molecule ligandable,ENSG00000130522,P17535
+HGNC:589,ATG5,autophagy related 5,1,3.5,,high,0,Inhibits,93,7,8.93,4.87,0.295,0.97758,Cervix - Ectocervix,19.52,antibody-accessible,ENSG00000057663,Q9H1Y0
+HGNC:4853,HDAC2,histone deacetylase 2,1,3.5,"functional,upstream",moderate,0,Inhibits,237,10,5.0,4.49,0.1,0.99997,Testis,27.78,approved drug,ENSG00000196591,Q92769
+HGNC:2453,CSNK1E,casein kinase 1 epsilon,1,3.5,putative,high,0,,96,5,6.18,2.88,0.143,0.99926,Ovary,112.94,approved drug,ENSG00000213923,P49674
+HGNC:7419,MT-CO1,mitochondrially encoded cytochrome c oxidase I,1,3.5,"cell,functional",moderate,0,,121,5,4.9,2.44,,,Heart - Left Ventricle,82348.1,small-molecule ligandable,ENSG00000198804,P00395
+HGNC:8724,PCK1,phosphoenolpyruvate carboxykinase 1,1,3.5,putative,high,0,,46,3,7.73,2.17,1.287,8.7476e-15,Liver,529.98,small-molecule ligandable,ENSG00000124253,P35558
+HGNC:4312,GCLM,glutamate-cysteine ligase modifier subunit,1,3.5,model,moderate,0,,38,2,6.24,1.39,0.216,0.99011,Cells - Cultured fibroblasts,23.44,antibody-accessible,ENSG00000023909,P48507
+HGNC:3218,EFEMP1,EGF-like fibulin extracellular matrix protein 1,1,3.5,mammal,low,0,,7,1,16.94,1.24,0.153,0.99992,Artery - Aorta,1495.93,antibody-accessible,ENSG00000115380,Q12805
+HGNC:30142,GDF15,growth differentiation factor 15,1,3.5,,high,0,Induces,9,1,13.18,1.13,1.865,3.0133e-07,Kidney - Cortex,120.12,antibody-accessible,ENSG00000130513,Q99988
+HGNC:4057,G6PD,glucose-6-phosphate dehydrogenase,1,3.5,,high,0,Inhibits,71,2,3.34,0.92,0.318,0.97158,Testis,146.04,small-molecule ligandable,ENSG00000160211,P11413
+HGNC:673,ARHGAP1,Rho GTPase activating protein 1,1,3.5,mammal,low,0,,18,1,6.59,0.85,0.409,0.76774,Artery - Tibial,232.36,small-molecule ligandable,ENSG00000175220,Q07960
+HGNC:2499,CTF1,cardiotrophin 1,1,3.5,putative,high,0,,19,1,6.24,0.83,1.744,0.041899,Uterus,42.85,antibody-accessible,ENSG00000150281,Q16619
+HGNC:7397,MT1E,metallothionein 1E,1,3.5,putative,high,0,,20,1,5.93,0.81,1.833,0.031344,Cells - Cultured fibroblasts,694.1,no tractability evidence,ENSG00000169715,P04732
+HGNC:3189,EEF1A1,eukaryotic translation elongation factor 1 alpha 1,1,3.5,model,moderate,0,,167,3,2.13,0.78,0.293,0.97863,Cells - Cultured fibroblasts,5147.17,small-molecule ligandable,ENSG00000156508,P68104
+HGNC:10682,SDHC,succinate dehydrogenase complex subunit C,1,3.5,model,moderate,0,,93,2,2.55,0.73,1.256,0.00020065,Cells - Cultured fibroblasts,21.19,small-molecule ligandable,ENSG00000143252,Q99643
+HGNC:14348,HTRA2,HtrA serine peptidase 2,1,3.5,mammal,low,0,,31,0,0.0,-0.0,0.756,0.0035755,Cells - EBV-transformed lymphocytes,62.26,antibody-accessible,ENSG00000115317,O43464
+HGNC:9179,POLG,"DNA polymerase gamma, catalytic subunit",1,3.5,mammal,low,0,,36,0,0.0,-0.0,0.555,2.0756e-09,Nerve - Tibial,48.25,small-molecule ligandable,ENSG00000140521,P54098
+HGNC:850,ATP5PO,ATP synthase peripheral stalk subunit OSCP,1,3.5,model,moderate,0,,149,0,0.0,-0.0,0.777,0.058145,Heart - Left Ventricle,374.97,small-molecule ligandable,ENSG00000241837,P48047
+HGNC:12016,TPP2,tripeptidyl peptidase 2,1,3.5,mammal,low,0,,3,0,0.0,-0.0,0.263,0.99912,Testis,50.72,no tractability evidence,ENSG00000134900,P29144
+HGNC:2873,CYB5R3,cytochrome b5 reductase 3,1,3.5,,high,0,Inhibits,17,0,0.0,-0.0,0.853,0.00019204,Artery - Aorta,741.66,small-molecule ligandable,ENSG00000100243,P00387
+HGNC:3301,EIF5A2,eukaryotic translation initiation factor 5A2,1,3.5,mammal,low,0,,132,0,0.0,-0.0,1.601,0.00021146,Testis,11.48,antibody-accessible,ENSG00000163577,Q9GZV4

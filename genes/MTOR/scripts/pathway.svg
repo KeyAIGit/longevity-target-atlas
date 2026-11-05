@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 732 330" width="100%" font-family="Inter, sans-serif" font-size="10.5">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#52514e"/>
+    </marker>
+    <marker id="bar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M5,0 L5,10" stroke="#52514e" stroke-width="2.4"/>
+    </marker>
+  </defs>
+  <!-- column labels -->
+  <text x="20" y="18" fill="#898781" font-size="9" letter-spacing="0.6">INPUTS</text>
+  <text x="276" y="18" fill="#898781" font-size="9" letter-spacing="0.6">COMPLEXES</text>
+  <text x="504" y="18" fill="#898781" font-size="9" letter-spacing="0.6">OUTPUTS</text>
+
+  <!-- inputs -->
+  <g>
+    <rect x="16" y="32" width="176" height="30" rx="6" fill="#f4f3ef"/>
+    <text x="26" y="51" fill="#0b0b0b">Growth factors, insulin</text>
+    <rect x="16" y="78" width="176" height="30" rx="6" fill="#f4f3ef"/>
+    <text x="26" y="97" fill="#0b0b0b">PI3K → AKT</text>
+    <rect x="16" y="124" width="176" height="30" rx="6" fill="#f4f3ef"/>
+    <text x="26" y="143" fill="#0b0b0b">TSC1/TSC2 ⊣ RHEB</text>
+    <rect x="16" y="170" width="176" height="30" rx="6" fill="#f4f3ef"/>
+    <text x="26" y="189" fill="#0b0b0b">Amino acids → RAG GTPases</text>
+    <rect x="16" y="216" width="176" height="30" rx="6" fill="#f4f3ef"/>
+    <text x="26" y="235" fill="#0b0b0b">Low energy → AMPK</text>
+  </g>
+  <path d="M100,62 L100,76" stroke="#52514e" stroke-width="1.3" marker-end="url(#arr)"/>
+  <path d="M100,108 L100,122" stroke="#52514e" stroke-width="1.3" marker-end="url(#bar)"/>
+  <!-- to mTORC1 -->
+  <path d="M192,139 C222,139 230,112 258,104" stroke="#52514e" stroke-width="1.3" fill="none" marker-end="url(#arr)"/>
+  <path d="M192,185 C226,185 232,126 258,116" stroke="#52514e" stroke-width="1.3" fill="none" marker-end="url(#arr)"/>
+  <path d="M192,231 C234,231 240,140 258,128" stroke="#52514e" stroke-width="1.3" fill="none" marker-end="url(#bar)"/>
+  <!-- growth factors also to mTORC2 -->
+  <path d="M192,47 C228,47 232,215 258,226" stroke="#52514e" stroke-width="1.1" fill="none" stroke-opacity="0.7" marker-end="url(#arr)"/>
+
+  <!-- mTORC1 -->
+  <rect x="260" y="72" width="206" height="78" rx="10" fill="#e7f0fc" stroke="#2a78d6" stroke-width="1.6"/>
+  <text x="274" y="94" font-weight="600" font-size="12.5" fill="#0b0b0b">mTORC1</text>
+  <text x="274" y="111" fill="#52514e" font-size="9.8">MTOR · RPTOR · MLST8</text>
+  <text x="274" y="125" fill="#52514e" font-size="9.8">(AKT1S1/PRAS40, DEPTOR)</text>
+  <text x="274" y="141" fill="#1c5cab" font-size="9.6" font-weight="600">Reduce → lifespan ↑ (yeast → mouse)</text>
+
+  <!-- mTORC2 -->
+  <rect x="260" y="190" width="206" height="78" rx="10" fill="#fdeee7" stroke="#eb6834" stroke-width="1.6"/>
+  <text x="274" y="212" font-weight="600" font-size="12.5" fill="#0b0b0b">mTORC2</text>
+  <text x="274" y="229" fill="#52514e" font-size="9.8">MTOR · RICTOR · MAPKAP1</text>
+  <text x="274" y="243" fill="#52514e" font-size="9.8">(MLST8, DEPTOR)</text>
+  <text x="274" y="259" fill="#b44a1f" font-size="9.6" font-weight="600">Lose → insulin resistance; ♂ lifespan ↓</text>
+
+  <!-- outputs -->
+  <g>
+    <rect x="500" y="40" width="224" height="30" rx="6" fill="#f4f3ef"/>
+    <text x="510" y="59" fill="#0b0b0b">S6K1, 4E-BP1 → protein synthesis</text>
+    <rect x="500" y="82" width="224" height="30" rx="6" fill="#f4f3ef"/>
+    <text x="510" y="101" fill="#0b0b0b">ULK1, TFEB ⊣ autophagy, lysosomes</text>
+    <rect x="500" y="124" width="224" height="30" rx="6" fill="#f4f3ef"/>
+    <text x="510" y="143" fill="#0b0b0b">SREBP → lipid, nucleotide synthesis</text>
+    <rect x="500" y="198" width="224" height="30" rx="6" fill="#f4f3ef"/>
+    <text x="510" y="217" fill="#0b0b0b">AKT (S473), SGK1, PKC</text>
+    <rect x="500" y="240" width="224" height="30" rx="6" fill="#f4f3ef"/>
+    <text x="510" y="259" fill="#0b0b0b">Insulin signalling, survival, cytoskeleton</text>
+  </g>
+  <path d="M466,96 L498,57" stroke="#52514e" stroke-width="1.3" marker-end="url(#arr)"/>
+  <path d="M466,108 L498,97" stroke="#52514e" stroke-width="1.3" marker-end="url(#arr)"/>
+  <path d="M466,120 L498,138" stroke="#52514e" stroke-width="1.3" marker-end="url(#arr)"/>
+  <path d="M466,222 L498,213" stroke="#52514e" stroke-width="1.3" marker-end="url(#arr)"/>
+  <path d="M612,228 L612,238" stroke="#52514e" stroke-width="1.3" marker-end="url(#arr)"/>
+
+  <!-- drugs -->
+  <line x1="16" y1="286" x2="718" y2="286" stroke="#e1e0d9" stroke-width="1"/>
+  <text x="20" y="303" fill="#898781" font-size="9" letter-spacing="0.6">DRUG CLASSES</text>
+  <rect x="122" y="292" width="10" height="10" rx="2" fill="#2a78d6"/>
+  <text x="137" y="301" fill="#0b0b0b">Rapalogs + FKBP12: mTORC1 acutely, mTORC2 with chronic exposure</text>
+  <rect x="122" y="310" width="10" height="10" rx="2" fill="#1c5cab"/>
+  <text x="137" y="319" fill="#0b0b0b">Selective rapalogs, bi-steric agents: mTORC1 only</text>
+  <rect x="470" y="310" width="10" height="10" rx="2" fill="#eb6834"/>
+  <text x="485" y="319" fill="#0b0b0b">TOR kinase inhibitors: both complexes</text>
+</svg>

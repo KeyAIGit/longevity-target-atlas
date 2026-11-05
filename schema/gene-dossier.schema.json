@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "longevity-target-atlas/gene-dossier@0.1",
+  "title": "Gene dossier (machine-readable twin)",
+  "type": "object",
+  "required": ["schema", "gene", "version", "generated", "scorecard", "claims"],
+  "properties": {
+    "schema": {"const": "longevity-target-atlas/gene-dossier@0.1"},
+    "gene": {
+      "type": "object",
+      "required": ["symbol", "hgnc"],
+      "properties": {
+        "symbol": {"type": "string"}, "name": {"type": "string"}, "hgnc": {"type": "string", "pattern": "^HGNC:\\d+$"},
+        "ncbi_gene": {"type": "integer"}, "ensembl": {"type": "string"}, "uniprot": {"type": "string"},
+        "omim": {"type": "string"}, "aliases": {"type": "array", "items": {"type": "string"}}, "locus": {"type": "string"}
+      }
+    },
+    "version": {"type": "string"},
+    "generated": {"type": "string", "format": "date"},
+    "license": {"type": "string"},
+    "scorecard": {
+      "type": "object",
+      "required": ["verdict", "confidence"],
+      "properties": {
+        "verdict": {"type": "string"},
+        "confidence": {"enum": ["high", "moderate", "low"]}
+      },
+      "additionalProperties": {"type": ["object", "string"]}
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "section", "statement", "source"],
+        "properties": {
+          "id": {"type": "string"},
+          "section": {"enum": ["passport", "evidence", "genetics", "modulation", "safety", "clinical", "experiments", "clinic", "market"]},
+          "statement": {"type": "string"},
+          "source": {
+            "type": "object",
+            "required": ["type"],
+            "properties": {
+              "type": {"enum": ["article", "dataset", "web", "patent", "trial"]},
+              "pmid": {"type": ["string", "null"]}, "doi": {"type": ["string", "null"]},
+              "url": {"type": "string"}, "name": {"type": "string"}, "version": {"type": ["string", "null"]},
+              "accessed": {"type": "string"}
+            }
+          },
+          "quote": {"type": "string"},
+          "quote_verified": {"type": ["boolean", "null"]},
+          "species": {"type": "string"}, "intervention": {"type": "string"}, "direction": {"type": "string"},
+          "effect": {"type": "object"}, "grade": {"type": "string"}
+        }
+      }
+    },
+    "trials": {"type": "array"},
+    "patent_families_screened": {"type": "array"},
+    "verification": {"type": "object"}
+  }
+}

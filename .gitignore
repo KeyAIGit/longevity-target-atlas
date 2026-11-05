@@ -1,0 +1,9 @@
+raw/
+build/
+**/build/*.png
+**/data/drugage/
+**/data/genage/
+**/data/longevitymap/
+__pycache__/
+*.part
+.env

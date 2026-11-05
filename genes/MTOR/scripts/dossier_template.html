@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MTOR — Gene dossier (Longevity Target Atlas pilot v0.1)</title>
+<style>
+  @page { size: Letter; margin: 17mm 16mm 17mm 16mm; }
+  :root {
+    --ink: #0b0b0b; --ink2: #52514e; --muted: #898781; --hair: #e1e0d9; --axis: #c3c2b7;
+    --blue: #2a78d6; --blue-d: #1c5cab; --blue-dd: #184f95; --blue-l: #e7f0fc; --blue-ll: #f3f8fe;
+    --orange: #eb6834; --orange-l: #fdeee7; --aqua: #1baf7a; --page: #ffffff; --wash: #f6f5f1;
+  }
+  * { box-sizing: border-box; }
+  html, body { background: var(--page); }
+  body { font-family: Inter, system-ui, sans-serif; font-size: 9.3pt; line-height: 1.47; color: var(--ink); margin: 0;
+         font-feature-settings: "cv11", "ss01"; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  p { margin: 0 0 7pt; }
+  .eyebrow { font-size: 7.4pt; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  h1 { font-size: 17pt; line-height: 1.15; margin: 0 0 4pt; font-weight: 650; letter-spacing: -.01em; }
+  h1 .num { display: inline-block; min-width: 22pt; color: var(--blue); }
+  h2 { font-size: 11pt; margin: 14pt 0 5pt; font-weight: 650; }
+  h3 { font-size: 9.6pt; margin: 10pt 0 3pt; font-weight: 650; }
+  .lede { font-size: 10.4pt; color: var(--ink2); margin-bottom: 9pt; }
+  .section { break-before: page; }
+  .section-head { border-bottom: 1px solid var(--hair); padding-bottom: 7pt; margin-bottom: 10pt; }
+  .section-head .grade { float: right; margin-top: 3pt; }
+  sup.c { font-size: 6.3pt; color: var(--blue-d); font-weight: 600; vertical-align: super; line-height: 0; margin-left: 1px; }
+  a { color: var(--blue-d); text-decoration: none; }
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 8.4pt; line-height: 1.38; }
+  th { text-align: left; font-weight: 600; color: var(--ink2); font-size: 7.3pt; letter-spacing: .04em; text-transform: uppercase;
+       border-bottom: 1px solid var(--axis); padding: 4pt 6pt 4pt 0; vertical-align: bottom; }
+  td { border-bottom: 1px solid var(--hair); padding: 5pt 7pt 5pt 0; vertical-align: top; }
+  tr { break-inside: avoid; }
+  td.k { color: var(--ink2); white-space: nowrap; width: 22%; }
+  .num-col { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .chip { display: inline-block; min-width: 17pt; padding: 1pt 5pt; border-radius: 4pt; font-weight: 700; font-size: 8.2pt;
+          text-align: center; line-height: 1.35; }
+  .gA { background: var(--blue-dd); color: #fff; } .gB { background: var(--blue); color: #fff; }
+  .gC { background: #b7d3f6; color: var(--ink); } .gD { background: var(--wash); color: var(--ink); border: 1px solid var(--axis); }
+  .gP { background: #fff; color: var(--ink2); border: 1px dashed var(--axis); font-weight: 600; }
+  .box { border-radius: 8pt; padding: 10pt 12pt; margin: 8pt 0 11pt; break-inside: avoid; }
+  .verdict { background: var(--blue-l); border-left: 4pt solid var(--blue); }
+  .verdict .v { font-size: 12.2pt; line-height: 1.38; font-weight: 600; margin: 3pt 0 6pt; }
+  .note { background: var(--wash); }
+  .warn { background: var(--orange-l); border-left: 4pt solid var(--orange); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12pt; }
+  .two-31 { display: grid; grid-template-columns: 1.08fr 1fr; gap: 14pt; align-items: start; }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8pt; margin: 10pt 0 6pt; }
+  .tile { background: var(--wash); border-radius: 7pt; padding: 8pt 9pt 9pt; }
+  .tile .val { font-size: 16.5pt; font-weight: 650; letter-spacing: -.015em; line-height: 1.1; margin: 2pt 0 4pt; }
+  .tile .lab { font-size: 7.6pt; color: var(--ink2); line-height: 1.35; }
+  figure { margin: 6pt 0 12pt; break-inside: avoid; }
+  figure img { width: 100%; display: block; }
+  figcaption { font-size: 7.9pt; color: var(--ink2); margin-top: 4pt; line-height: 1.4; }
+  figcaption b { color: var(--ink); }
+  ul.tight { margin: 2pt 0 8pt; padding-left: 13pt; } ul.tight li { margin: 0 0 3.5pt; }
+  ol.tight { margin: 2pt 0 8pt; padding-left: 15pt; } ol.tight li { margin: 0 0 3.5pt; }
+  .cover-title { font-size: 46pt; font-weight: 700; letter-spacing: -.03em; line-height: 1; margin: 16pt 0 2pt; }
+  .cover-sub { font-size: 14pt; color: var(--ink2); margin-bottom: 8pt; }
+  .ids { font-size: 8.2pt; color: var(--ink2); font-variant-numeric: tabular-nums; }
+  .small { font-size: 7.9pt; color: var(--ink2); }
+  .tag { display: inline-block; font-size: 7pt; font-weight: 600; letter-spacing: .04em; padding: 1pt 5pt; border-radius: 3pt;
+         background: var(--wash); color: var(--ink2); text-transform: uppercase; }
+  .ok { color: #006300; font-weight: 600; } .bad { color: #b42f2f; font-weight: 600; }
+  .refs { font-size: 7.6pt; line-height: 1.38; columns: 2; column-gap: 16pt; }
+  .refs p { margin: 0 0 4pt; break-inside: avoid; }
+  .refs .n { color: var(--blue-d); font-weight: 600; margin-right: 3pt; }
+  .trial td { font-size: 7.6pt; padding: 3pt 6pt 3pt 0; }
+  .avoid { break-inside: avoid; }
+  .mt0 { margin-top: 0; }
+  .pathway { border: 1px solid var(--hair); border-radius: 8pt; padding: 8pt 8pt 2pt; }
+</style>
+</head>
+<body>
+
+<!-- ================= COVER ================= -->
+<div>
+  <div class="eyebrow">Longevity Target Atlas · Gene dossier · Pilot v0.1 · 4 November 2026 · Draft for review</div>
+  <div class="cover-title">MTOR</div>
+  <div class="cover-sub">mechanistic target of rapamycin kinase</div>
+  <div class="ids">HGNC:3942 · NCBI Gene 2475 · Ensembl ENSG00000198793 · UniProt P42345 · OMIM 601231 · 1p36.22</div>
+
+  <div class="box verdict" style="margin-top:14pt">
+    <div class="eyebrow">Verdict · confidence moderate</div>
+    <div class="v">The best-validated pharmacological longevity target in animals, and still unproven in humans. The investable path is mTORC1-selective, intermittent inhibition entering the clinic through an indication with a hard, laboratory-confirmed endpoint. Chronic full inhibition is not the product.</div>
+  </div>
+
+  <div class="tiles">
+    <div class="tile"><div class="eyebrow">Mouse lifespan</div><div class="val">+26% / +23%</div><div class="lab">Median gain, females / males, rapamycin 42 ppm in the NIA Interventions Testing Program<sup class="c">[[miller2014]]</sup></div></div>
+    <div class="tile"><div class="eyebrow">Replication</div><div class="val">37 of 43</div><div class="lab">mTOR-inhibitor lifespan experiments with a significant gain in worms, flies and mice<sup class="c">[[drugage]]</sup></div></div>
+    <div class="tile"><div class="eyebrow">Human proof</div><div class="val">1,024</div><div class="lab">Older adults in PROTECTOR 1, the largest trial in the registry screen: target engaged, primary endpoint missed<sup class="c">[[mannick2021]]</sup></div></div>
+    <div class="tile"><div class="eyebrow">Human constraint</div><div class="val">70 vs 320</div><div class="lab">Loss-of-function variants observed vs expected (pLI 1.00): partial inhibition only<sup class="c">[[gnomad]]</sup></div></div>
+  </div>
+
+  <h2>Scorecard</h2>
+  <table>
+    <tr><th style="width:27%">Dimension</th><th style="width:9%">Grade</th><th>Basis</th></tr>
+    <tr><td>Lifespan evidence in model organisms</td><td><span class="chip gA">A</span></td><td>Extended in yeast, worms, flies and mice; NIA ITP replication at three sites, both sexes, starts as late as 20 months; vertebrate meta-analysis of 167 papers<sup class="c">[[harrison2009,strong2020,ivimeycook2025]]</sup></td></tr>
+    <tr><td>Human genetic support</td><td><span class="chip gC">C</span></td><td>No significant longevity variant association; pathway-level expression signal only; strong loss-of-function intolerance<sup class="c">[[longevitymap,passtoors2013,gnomad]]</sup></td></tr>
+    <tr><td>Human interventional evidence</td><td><span class="chip gC">C</span></td><td>Better vaccine response, fewer infections, lower skin senescence markers; one Phase 3 miss; PEARL primary endpoint null<sup class="c">[[mannick2014,mannick2018,chung2019,pearl2025]]</sup></td></tr>
+    <tr><td>Druggability</td><td><span class="chip gA">A</span></td><td>Three approved rapalogs; more than 20 clinical-stage kinase inhibitors; mTORC1-selective agents in Phase 2<sup class="c">[[chembl,aeovian]]</sup></td></tr>
+    <tr><td>Safety at geroprotective doses</td><td><span class="chip gB">B</span></td><td>Intermittent low doses tolerated for up to 48 weeks; mouth ulcers, metabolic and immune effects manageable. Continuous dosing in older patients rates D<sup class="c">[[pearl2025,kaeberlein2023,benveniste2021]]</sup></td></tr>
+    <tr><td>Commercial attractiveness</td><td><span class="chip gB">B−</span></td><td>Parent drugs are generic; value sits in selective new molecules, formulations, dosing know-how and indications</td></tr>
+  </table>
+
+  <div class="two avoid">
+    <div class="box note mt0"><div class="eyebrow">Would raise the grade</div>
+      <ul class="tight">
+        <li>TRIAD shows a lifespan or healthspan gain in companion dogs</li>
+        <li>An mTORC1-selective drug matches rapamycin's mouse lifespan gain without insulin resistance</li>
+        <li>A redesigned infection-prevention trial hits a laboratory-confirmed endpoint</li>
+      </ul></div>
+    <div class="box note mt0"><div class="eyebrow">Would lower the grade</div>
+      <ul class="tight">
+        <li>TRIAD is null on lifespan and healthspan</li>
+        <li>Selective agents lose efficacy, implying mTORC2 inhibition is part of the benefit</li>
+        <li>Year-plus human use shows infection, metabolic or blood toxicity</li>
+      </ul></div>
+  </div>
+</div>
+
+<!-- ================= HOW TO READ ================= -->
+<div class="section">
+  <div class="section-head"><div class="eyebrow">About this dossier</div><h1>How to read it, and what it adds</h1></div>
+  <p class="lede">Every gene in the atlas gets the same nine sections, the same A–D grades, and a machine-readable twin, so a person can read one section and an AI agent can query all of them.</p>
+
+  <div class="two-31">
+    <div>
+      <h3 class="mt0">Nine sections</h3>
+      <ol class="tight">
+        <li><b>Passport:</b> identity, function, expression, constraint</li>
+        <li><b>Evidence matrix:</b> lifespan effects from yeast to dogs</li>
+        <li><b>Human genetics:</b> what natural variation says</li>
+        <li><b>Modulation:</b> how the target can be hit</li>
+        <li><b>Safety:</b> what goes wrong, and at which dose</li>
+        <li><b>What has been tried:</b> trials, failures, patents</li>
+        <li><b>Next experiments:</b> ranked, with time and budget</li>
+        <li><b>Path to the clinic:</b> entry indications and trial design</li>
+        <li><b>Market and verdict:</b> who is working on it, where value accrues</li>
+      </ol>
+      <h3>Grades</h3>
+      <p><span class="chip gA">A</span> strong and replicated · <span class="chip gB">B</span> consistent but limited · <span class="chip gC">C</span> suggestive, indirect or mixed · <span class="chip gD">D</span> absent or contradicting. Full rules are in Appendix A.</p>
+      <h3>Traceability</h3>
+      <p>Each factual statement carries a numbered source. The companion file <b>MTOR_dossier_v0.1.json</b> holds {{N_CLAIMS}} claims as structured records. {{N_QUOTES}} of them carry a verbatim source quote, checked automatically against the abstract, full text or label. All {{N_QUOTES}} matched; the check flagged two mismatches during drafting, which were corrected. The file also includes the {{N_TRIALS}}-trial registry extract and the patent screen.</p>
+    </div>
+    <div>
+      <div class="box note mt0">
+        <div class="eyebrow">What this dossier adds</div>
+        <p style="margin-top:4pt"><b>It joins sources that do not link.</b> Each source alone gives a partial or misleading picture:</p>
+        <ul class="tight">
+          <li><b>Open Genes</b> rates MTOR "high confidence" from 18 lifespan experiments but omits the NIA ITP rapamycin studies. Those sit in DrugAge as compound records<sup class="c">[[opengenes,drugage]]</sup>.</li>
+          <li><b>ChEMBL</b> files sirolimus, everolimus and temsirolimus under FKBP1A. On the Open Targets MTOR page, the "approved" drugs are perhexiline, an old anti-anginal, and ridaforolimus, which ChEMBL records as Phase 3<sup class="c">[[chembl,opentargets]]</sup>.</li>
+          <li><b>ClinicalTrials.gov</b> still lists the resTORbio Phase 2b as active, although its results were published in 2021. Only {{N_RESULTS}} of {{N_COMPLETED}} completed aging-intent trials posted results<sup class="c">[[ctgov,mannick2021]]</sup>.</li>
+        </ul>
+        <p><b>It turns evidence into decisions:</b> grades, a ranked entry-indication list, a powered trial design and costed experiments.</p>
+        <p style="margin-bottom:0"><b>Related resource.</b> Oliver's mTOR Atlas (mtor-atlas.org) catalogues 521 mTOR-pathway study records with evidence typing<sup class="c">[[mtoratlas]]</sup>. It is a complementary literature map for one pathway. This atlas adds cross-database joins and a decision layer that is identical for every gene.</p>
+      </div>
+      <div class="box warn">
+        <div class="eyebrow">Not medical advice</div>
+        <p style="margin:3pt 0 0">Sirolimus and everolimus are prescription immunosuppressants with boxed warnings<sup class="c">[[fdalabel]]</sup>. Nothing here recommends off-label use.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 1 PASSPORT ================= -->
+<div class="section">
+  <div class="section-head"><div class="eyebrow">Section 1</div><h1><span class="num">1</span>Passport</h1></div>
+  <table>
+    <tr><td class="k">Symbol and aliases</td><td>MTOR (FRAP, FRAP1, FRAP2, RAFT1, RAPT1, SKS)<sup class="c">[[ncbigene]]</sup></td></tr>
+    <tr><td class="k">Identifiers</td><td class="num-col">HGNC:3942 · NCBI Gene 2475 · Ensembl ENSG00000198793 · UniProt P42345 · OMIM 601231 · ChEMBL CHEMBL2842</td></tr>
+    <tr><td class="k">Canonical transcript</td><td>MANE Select ENST00000361445.9 / NM_004958.4<sup class="c">[[uniprot]]</sup></td></tr>
+    <tr><td class="k">Locus</td><td>1p36.22 · chr1:11,106,535–11,262,551 (GRCh38)<sup class="c">[[gnomad]]</sup></td></tr>
+    <tr><td class="k">Protein</td><td>2,549 aa · 288.9 kDa · serine/threonine kinase of the PI3/PI4-kinase family · 73 experimental structures in the PDB<sup class="c">[[uniprot]]</sup></td></tr>
+    <tr><td class="k">Target class</td><td>Tclin (Pharos): target of approved drugs<sup class="c">[[uniprot]]</sup></td></tr>
+    <tr><td class="k">Aging databases</td><td>GenAge human (ID 221; evidence: mammal, model, cell); orthologs annotated anti-longevity in yeast, worm, fly and mouse; Open Genes confidence "high"<sup class="c">[[genage,opengenes]]</sup></td></tr>
+  </table>
+
+  <h2>What it does</h2>
+  <p>MTOR is the catalytic core of two complexes. <b>mTORC1</b> (with RPTOR and MLST8, restrained by AKT1S1/PRAS40 and DEPTOR) reads amino acids, growth factors and energy at the lysosome. It drives protein, lipid and nucleotide synthesis and switches off autophagy, and it is acutely sensitive to rapamycin. <b>mTORC2</b> (with RICTOR, MAPKAP1/mSIN1 and MLST8) phosphorylates AKT, SGK and PKC and keeps insulin signalling intact. It resists acute rapamycin but is disrupted by chronic exposure in vivo<sup class="c">[[uniprot,lamming2012]]</sup>. MTOR directly or indirectly regulates the phosphorylation of at least 800 proteins<sup class="c">[[uniprot]]</sup>.</p>
+
+  <figure class="pathway">
+    {{PATHWAY_SVG}}
+    <figcaption><b>Figure 1. Two complexes, opposite implications.</b> Reducing mTORC1 extends lifespan from yeast to mice. Losing mTORC2 causes hepatic insulin resistance and shortens male mouse lifespan<sup class="c">[[lamming2012,lamming2014rictor]]</sup>. Drug classes differ in which complex they hit, and that difference is the core design decision for an aging drug.</figcaption>
+  </figure>
+
+  <div class="avoid">
+  <h2>Where it is expressed</h2>
+  <figure>
+    {{FIG4}}
+    <figcaption><b>Figure 2. Expressed everywhere.</b> MTOR is detected in all 54 GTEx v8 tissues (median of tissue medians 14 TPM). It is lowest in whole blood (3.0) and highest in testis (35.5)<sup class="c">[[gtex]]</sup>. A systemic drug reaches the target in every organ, so safety depends on dose and complex selectivity rather than on tissue distribution.</figcaption>
+  </figure>
+  </div>
+
+  <div class="two">
+    <div>
+      <h3 class="mt0">How it changes with age</h3>
+      <p>The change depends on context; it is not uniform:</p>
+      <ul class="tight">
+        <li>mTOR activity rises in hematopoietic stem cells of old mice. Forcing mTOR activation in young stem cells reproduces the aged phenotype, and rapamycin restored old stem-cell function and influenza vaccine protection<sup class="c">[[chen2009]]</sup>.</li>
+        <li>MTOR expression falls in the aging human frontal cortex<sup class="c">[[opengenes]]</sup>.</li>
+        <li>In the Leiden Longevity Study, blood expression of the mTOR pathway gene set associates with old age, and RPTOR with familial longevity<sup class="c">[[passtoors2013]]</sup>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="mt0">Human biology sets the guardrails</h3>
+      <p>Gain-of-function variants cause Smith–Kingsmore syndrome (macrocephaly, intellectual disability, seizures) and focal cortical dysplasia type II<sup class="c">[[uniprot,sks2013]]</sup>. Loss-of-function variants are strongly depleted: 70 observed versus 320 expected in gnomAD (o/e 0.22, LOEUF 0.27, pLI 1.00; missense Z 10.3)<sup class="c">[[gnomad]]</sup>. Losing one copy is strongly selected against, so the therapeutic goal is <b>partial, complex-selective and intermittent inhibition</b>, never knockdown.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 2 EVIDENCE ================= -->
+<div class="section">
+  <div class="section-head"><span class="grade chip gA">A</span><div class="eyebrow">Section 2</div><h1><span class="num">2</span>Evidence matrix</h1></div>
+  <p class="lede">The lifespan case is about as broad as pharmacology gets. Reducing TOR signalling, genetically or with drugs, extends lifespan in yeast, worms, flies and mice. Rapamycin is one of the most consistent results of the NIA Interventions Testing Program: both sexes, three sites, and starts as late as 20 months.</p>
+  <table>
+    <tr><th style="width:14%">Species</th><th style="width:28%">Intervention</th><th>Result</th><th style="width:7%">Grade</th></tr>
+    <tr><td>Yeast</td><td>TOR1 deletion; reduced TOR signalling; rapamycin</td><td>Longer replicative lifespan (genome-scale screen of 564 deletion strains) and longer chronological lifespan (screen of ~4,800 strains)<sup class="c">[[kaeberlein2005,powers2006]]</sup></td><td><span class="chip gA">A</span></td></tr>
+    <tr><td>Worm</td><td>let-363/TOR RNAi; daf-15/raptor mutants; rapamycin</td><td>Median lifespan +90% to +111% with TOR RNAi; raptor mutants long-lived; rapamycin median +20% across 8 experiments, all significant<sup class="c">[[vellai2003,opengenes,jia2004,drugage]]</sup></td><td><span class="chip gA">A</span></td></tr>
+    <tr><td>Fly</td><td>Dominant-negative dTOR or dS6K; dTsc1/2 overexpression; rapamycin; Torin 1</td><td>Genetic +23% to +30%, and fat-body modulation alone is sufficient. Rapamycin acts through TORC1, autophagy and translation; drugs median +17%, 10 of 11 significant<sup class="c">[[kapahi2004,bjedov2010,drugage]]</sup></td><td><span class="chip gA">A</span></td></tr>
+    <tr><td>Mouse, genetic</td><td>Mtor hypomorph (~25% expression); Mtor+/−;Mlst8+/−; S6K1 knockout; Rictor loss</td><td>Hypomorph ~+20% median survival. Lower mTORC1 alone extends female lifespan with normal glucose tolerance. S6K1 deletion extends lifespan. Losing mTORC2 <i>shortens</i> male lifespan<sup class="c">[[wu2013,lamming2012,selman2009,lamming2014rictor]]</sup></td><td><span class="chip gA">A</span></td></tr>
+    <tr><td>Mouse, rapamycin</td><td>NIA ITP from 600 days, 9 months and 20 months; dose series; transient and intermittent courses; combination with trametinib</td><td>+14% females / +9% males at 90% mortality, from 600 days at three sites. Median +18% / +10% from 9 months. Up to +26% / +23% at 42 ppm. Late, short and intermittent regimens also work. Trametinib adds to the effect. 19 of 24 DrugAge experiments significant, median +11%<sup class="c">[[harrison2009,miller2011,miller2014,strong2020,bitto2016,arriola2016b,anisimov2011,fok2014,gkioni2025,drugage]]</sup></td><td><span class="chip gA">A</span></td></tr>
+    <tr><td>Vertebrates</td><td>Meta-analysis: rapamycin vs dietary restriction vs metformin</td><td>911 effect sizes, 167 papers, 8 species. Rapamycin, unlike metformin, extends lifespan about as much as dietary restriction. Heterogeneity and publication bias are high<sup class="c">[[ivimeycook2025]]</sup></td><td><span class="chip gA">A</span></td></tr>
+    <tr><td>Dog</td><td>Low-dose rapamycin, 10 weeks (n = 24); TRIAD lifespan trial</td><td>No clinical side effects; better echocardiographic function. TRIAD: NIH $7M, 170 of 580 target dogs enrolled as of Jan 2025, 3-year follow-up, ongoing<sup class="c">[[urfer2017,triad]]</sup></td><td><span class="chip gC">C</span></td></tr>
+    <tr><td>Marmoset</td><td>Long-term rapamycin</td><td>Well tolerated, with tissue-specific proteostasis changes. Investigators report longer lifespan, but no peer-reviewed lifespan data were found<sup class="c">[[lelegren2016,marmoset]]</sup></td><td><span class="chip gP">open</span></td></tr>
+    <tr><td>Human</td><td>—</td><td>No lifespan data. Healthspan proxies are covered in Section 6</td><td>—</td></tr>
+  </table>
+
+  <figure>
+    {{FIG2}}
+    <figcaption><b>Figure 3. Replicated, not anecdotal.</b> Each dot is one lifespan experiment: rapalogs and Torin 1 from DrugAge (43 experiments), and genetic MTOR reduction from Open Genes. Disease-model and combination experiments are excluded. Bars mark the median per row<sup class="c">[[drugage,opengenes]]</sup>.</figcaption>
+  </figure>
+
+  <div class="two-31 avoid">
+    <figure class="mt0" style="margin-top:0">
+      {{FIG3}}
+      <figcaption><b>Figure 4. Dose matters, and females respond more.</b> NIA ITP median lifespan gains by rapamycin dose in UM-HET3 mice. The lowest dose is not significant in males<sup class="c">[[miller2014,drugage]]</sup>.</figcaption>
+    </figure>
+    <div>
+      <h3 class="mt0">What the matrix says</h3>
+      <ul class="tight">
+        <li><b>Gains shrink up the tree.</b> Median gain is +20% in worms, +17% in flies and +11% in mice. Dosing differs between studies, but primates should be expected to gain modestly.</li>
+        <li><b>mTORC1 is enough.</b> Lowering mTORC1 alone, or deleting S6K1, extends lifespan without insulin resistance<sup class="c">[[lamming2012,selman2009]]</sup>. This is the scientific basis for selective drugs.</li>
+        <li><b>Sex is a variable, not noise.</b> Females gain more at every dose, and losing mTORC2 shortens male lifespan<sup class="c">[[miller2014,lamming2014rictor]]</sup>.</li>
+        <li><b>Late and short can work.</b> In one lab, a 3-month course starting at 20 months raised remaining life expectancy by up to 60%<sup class="c">[[bitto2016]]</sup>.</li>
+        <li><b>There is room for combinations.</b> Trametinib, a MEK inhibitor, is additive with rapamycin<sup class="c">[[gkioni2025]]</sup>.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 3 GENETICS ================= -->
+<div class="section">
+  <div class="section-head"><span class="grade chip gC">C</span><div class="eyebrow">Section 3</div><h1><span class="num">3</span>Human genetics</h1></div>
+  <p class="lede">Human genetic support is the strongest single predictor of drug success: mechanisms that have it are 2.6 times more likely to reach approval<sup class="c">[[minikel2024]]</sup>. For aging, MTOR does not have it yet. For mTORC1-driven disease, it does.</p>
+  <table>
+    <tr><th style="width:22%">Evidence type</th><th>Finding</th><th style="width:26%">Reading</th></tr>
+    <tr><td>Variant–longevity association</td><td>Two candidate-variant studies, in Southern Italian and Japanese-American cohorts, found no significant association<sup class="c">[[longevitymap]]</sup></td><td>No signal</td></tr>
+    <tr><td>Pathway expression</td><td>The mTOR signalling gene set associates with old age (P = 4.6 × 10<sup>−7</sup>); RPTOR associates with familial longevity<sup class="c">[[passtoors2013]]</sup></td><td>Supportive but indirect</td></tr>
+    <tr><td>Drug-target Mendelian randomization</td><td>A 2026 druggable-genome scan for aging found five genes (ATP1B3, VKORC1, SLC5A11, HNRNPA1, SMN2); MTOR was not among them<sup class="c">[[mr_druggable]]</sup></td><td>Uninformative: an essential, tightly regulated gene likely lacks strong genetic instruments for this method</td></tr>
+    <tr><td>Constraint</td><td>Loss-of-function o/e 0.22, pLI 1.00<sup class="c">[[gnomad]]</sup></td><td>No human "knockout" cohort; partial inhibition only</td></tr>
+    <tr><td>Disease genetics</td><td>Gain of function causes Smith–Kingsmore syndrome and FCD II. Loss of TSC1/TSC2 drives mTORC1 overactivity in tuberous sclerosis complex (TSC). Everolimus is approved for TSC-associated SEGA, renal angiomyolipoma and seizures; sirolimus for lymphangioleiomyomatosis (LAM)<sup class="c">[[uniprot,fdalabel,fdalabel_eve]]</sup></td><td>Validates mTORC1 inhibition for TSC-type disease, not for aging</td></tr>
+  </table>
+  <div class="box note">
+    <div class="eyebrow">Implication</div>
+    <p style="margin:3pt 0 0">The gap in genetic evidence is the main reason a selective mTORC1 drug should earn approval in a genetically validated disease (Section 8) before it is tested in aging. Aeovian's AV078 is taking exactly that route, starting with TSC epilepsy<sup class="c">[[aeovian]]</sup>.</p>
+  </div>
+</div>
+
+<!-- ================= 4 MODULATION ================= -->
+<div class="section">
+  <div class="section-head"><span class="grade chip gA">A</span><div class="eyebrow">Section 4</div><h1><span class="num">4</span>Modulation</h1></div>
+  <p class="lede">The target is easy to hit. The hard part is hitting only mTORC1, only part of the time.</p>
+  <table>
+    <tr><th style="width:19%">Class</th><th style="width:34%">Examples (highest stage)</th><th style="width:10%">mTORC1</th><th style="width:10%">mTORC2</th><th>Fit for aging</th></tr>
+    <tr><td>First-generation rapalogs (allosteric, FKBP12-dependent)</td><td>Sirolimus (approved 1999), temsirolimus (2007), everolimus (2009); ridaforolimus (Phase 3)<sup class="c">[[chembl]]</sup></td><td>Acute</td><td>Chronic exposure</td><td>Good if dosed intermittently; generic, so little pricing power</td></tr>
+    <tr><td>Dual PI3K/mTOR inhibitors</td><td>Dactolisib/RTB101 and gedatolisib (Phase 3); apitolisib, voxtalisib, samotolisib (Phase 2)<sup class="c">[[chembl]]</sup></td><td>Yes</td><td>Yes</td><td>Poor at full dose. Dactolisib was used at low dose, alone or with everolimus, as a TORC1-selective regimen<sup class="c">[[mannick2018]]</sup></td></tr>
+    <tr><td>TOR kinase (ATP-site) inhibitors</td><td>Sapanisertib, vistusertib, onatasertib, OSI-027 (Phase 2); AZD8055 (Phase 1)<sup class="c">[[chembl]]</sup></td><td>Yes</td><td>Yes</td><td>Poor: block both complexes fully</td></tr>
+    <tr><td>Third generation (bivalent or bi-steric)</td><td>RapaLink (preclinical)<sup class="c">[[rodrik2016]]</sup>; RMC-5552 (Phase 1, oncology, no development reported)<sup class="c">[[mtoratlas]]</sup></td><td>Yes</td><td>Spared by design (RMC-5552)</td><td>Promising chemistry, owned by oncology programs</td></tr>
+    <tr><td>mTORC1-selective rapalogs</td><td>DL001 (preclinical, 40× selectivity)<sup class="c">[[schreiber2019]]</sup>; Tornado TOR-101 (before Phase 1)<sup class="c">[[cambrian,mtoratlas]]</sup>; Aeovian AV078 (Phase 2, TSC epilepsy)<sup class="c">[[aeovian]]</sup></td><td>Yes</td><td>Spared</td><td><b>Best fit; the direction the field is moving</b></td></tr>
+  </table>
+
+  <div class="two">
+    <div>
+      <h3 class="mt0">Dosing is a lever</h3>
+      <p>In mice, an intermittent rapamycin schedule spared glucose tolerance and immune function, and the approved analogs everolimus and temsirolimus inhibited mTORC1 with less effect on glucose tolerance<sup class="c">[[arriola2016]]</sup>. The selective analog DL001 inhibits mTORC1 without impairing glucose homeostasis<sup class="c">[[schreiber2019]]</sup>. Human regimens tested or under test<sup class="c">[[ctgov]]</sup>:</p>
+      <ul class="tight">
+        <li>5–10 mg sirolimus weekly (PEARL)</li>
+        <li>Everolimus 0.5 mg daily vs 5 mg weekly (UW Everolimus Aging Study, NCT05835999)</li>
+        <li>Weekly dose-finding (RAP PAC, NCT05949658)</li>
+        <li>PK/PD in older adults (RESTOR, NCT06658093)</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="mt0">Exposure is not the label dose</h3>
+      <p>A retrospective AgelessRx analysis (preprint, not peer-reviewed) found that compounded rapamycin gave about 28.7% of the blood level per mg of generic<sup class="c">[[compounded]]</sup>. If that ratio holds, a 5–10 mg compounded weekly dose behaves like roughly 1.4–2.9 mg of generic. Trials and clinics should measure whole-blood sirolimus, not assume it.</p>
+      <h3>Local delivery</h3>
+      <p>Topical rapamycin lowered p16INK4A in aged skin<sup class="c">[[chung2019]]</sup>. Intravitreal sirolimus for geographic atrophy failed<sup class="c">[[petrou2015]]</sup>.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 5 SAFETY ================= -->
+<div class="section">
+  <div class="section-head"><span class="grade chip gB">B</span><div class="eyebrow">Section 5</div><h1><span class="num">5</span>Safety</h1></div>
+  <p class="lede">Dose decides everything. At transplant doses, rapamycin is an immunosuppressant with a boxed warning. At low intermittent doses, older adults tolerated it for up to 48 weeks. Continuous daily dosing in older patients is a different drug.</p>
+
+  <div class="two">
+    <div class="box note mt0">
+      <div class="eyebrow">Transplant and LAM doses (label)</div>
+      <ul class="tight" style="margin-top:4pt">
+        <li><b>Boxed warning:</b> infection, lymphoma and other malignancies from immunosuppression; not for liver or lung transplant<sup class="c">[[fdalabel]]</sup></li>
+        <li><b>Common in LAM (≥20%):</b> stomatitis, diarrhea, abdominal pain, nausea, nasopharyngitis, acne, high cholesterol<sup class="c">[[fdalabel]]</sup></li>
+        <li><b>Also:</b> interstitial lung disease (some fatal), impaired wound healing, high lipids, embryo-fetal toxicity; CYP3A4/P-gp interactions<sup class="c">[[fdalabel]]</sup></li>
+      </ul>
+    </div>
+    <div class="box note mt0">
+      <div class="eyebrow">Geroprotective doses (trials)</div>
+      <ul class="tight" style="margin-top:4pt">
+        <li><b>1 mg/day for 8 weeks, ages 70–95:</b> no change in glucose or insulin; small falls in red-cell indices<sup class="c">[[kraig2018]]</sup></li>
+        <li><b>RTB101 5–20 mg/day for 16 weeks, two trials with 1,676 adults ≥65:</b> safe and well tolerated across groups<sup class="c">[[mannick2021]]</sup></li>
+        <li><b>5–10 mg weekly for 48 weeks (PEARL, 114 completers):</b> adverse events similar to placebo<sup class="c">[[pearl2025]]</sup></li>
+        <li><b>333 off-label users:</b> mouth ulcers were the only condition more common than in non-users<sup class="c">[[kaeberlein2023]]</sup></li>
+        <li><b>Contrast, 2 mg/day for 12 months in inclusion body myositis:</b> serious adverse events 45% vs 27% on placebo<sup class="c">[[benveniste2021]]</sup></li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Mechanism-based risks</h2>
+  <table>
+    <tr><th style="width:17%">Risk</th><th style="width:52%">Evidence</th><th>Mitigation</th></tr>
+    <tr><td>Insulin resistance</td><td>Caused by mTORC2 disruption<sup class="c">[[lamming2012]]</sup>; a small HbA1c rise in men on 5 mg weekly in PEARL<sup class="c">[[pearl2025]]</sup></td><td>Intermittent dosing; mTORC1-selective agents<sup class="c">[[arriola2016,schreiber2019]]</sup>; monitor HbA1c</td></tr>
+    <tr><td>Immune effects</td><td>Suppression at transplant doses<sup class="c">[[fdalabel]]</sup>. At low TORC1-selective doses: better vaccine response and fewer infections<sup class="c">[[mannick2014,mannick2018]]</sup></td><td>Keep exposure low and intermittent; measure trough levels</td></tr>
+    <tr><td>Mouth ulcers</td><td>The signature complaint of off-label users<sup class="c">[[kaeberlein2023]]</sup>; drove withdrawals in the myositis trial<sup class="c">[[benveniste2021]]</sup></td><td>Weekly dosing; dose reduction</td></tr>
+    <tr><td>Blood counts</td><td>Red-cell indices fell in older adults<sup class="c">[[kraig2018]]</sup>; MCV fell in dogs<sup class="c">[[urfer2017]]</sup></td><td>CBC monitoring</td></tr>
+    <tr><td>Reproduction</td><td>Testicular degeneration in mice<sup class="c">[[wilkinson2012]]</sup>; embryo-fetal toxicity<sup class="c">[[fdalabel]]</sup></td><td>Relevant for participants of reproductive age</td></tr>
+    <tr><td>Eye</td><td>Cataracts in mice<sup class="c">[[wilkinson2012]]</sup>; faster retinal thinning with intravitreal sirolimus<sup class="c">[[petrou2015]]</sup></td><td>Eye exams in long trials</td></tr>
+    <tr><td>Cancer</td><td>Mostly protective: new skin cancers 22% vs 39% after switching transplant patients to sirolimus<sup class="c">[[euvrard2012]]</sup>, and delayed spontaneous cancer in mice<sup class="c">[[anisimov2011]]</sup>. But lymphoma risk at immunosuppressive doses<sup class="c">[[fdalabel]]</sup>, and one dose in female mice shifted cancers toward aggressive blood cancers<sup class="c">[[bitto2016]]</sup></td><td>Avoid immunosuppressive exposure</td></tr>
+    <tr><td>Muscle building</td><td>Rapamycin blocked the rise in muscle protein synthesis after amino acids in humans<sup class="c">[[dickinson2011]]</sup></td><td>Watch the exercise trials (NCT05414292, NCT07191353)</td></tr>
+    <tr><td>Sex differences</td><td>Losing mTORC2 shortens male lifespan<sup class="c">[[lamming2014rictor]]</sup></td><td>Analyze by sex; prefer mTORC2-sparing agents</td></tr>
+  </table>
+  <div class="box warn">
+    <div class="eyebrow">Main unknown</div>
+    <p style="margin:3pt 0 0">No randomized data exist beyond about one year in healthy people. Every long-term safety statement about "rapamycin for longevity" is an extrapolation.</p>
+  </div>
+</div>
+
+<!-- ================= 6 TRIED ================= -->
+<div class="section">
+  <div class="section-head"><span class="grade chip gC">C</span><div class="eyebrow">Section 6</div><h1><span class="num">6</span>What has been tried</h1></div>
+  <p class="lede">A decade of human studies shows consistent biological signals, one expensive failure and many small trials. Failures teach more than successes, and this record has a clear one.</p>
+  <table>
+    <tr><th style="width:17%">Study</th><th style="width:26%">Agent and population</th><th>Result</th><th style="width:11%">Outcome</th></tr>
+    <tr><td>Novartis 2014</td><td>Everolimus before flu vaccine; older volunteers</td><td>Vaccine response about 20% better; fewer PD-1+ T cells<sup class="c">[[mannick2014]]</sup></td><td><span class="ok">Positive</span></td></tr>
+    <tr><td>Novartis 2018 (Phase 2a)</td><td>Low-dose BEZ235 + everolimus for 6 weeks; 264 older adults</td><td>Fewer infections over one year (P = 0.001); antiviral genes up<sup class="c">[[mannick2018]]</sup></td><td><span class="ok">Positive</span></td></tr>
+    <tr><td>resTORbio Phase 2b</td><td>RTB101 10 mg daily for 16 weeks; 652 high-risk adults ≥65</td><td>Lab-confirmed respiratory infections 19% vs 28% (pooled prespecified analysis, p = 0.02)<sup class="c">[[mannick2021]]</sup></td><td><span class="ok">Positive</span></td></tr>
+    <tr><td>PROTECTOR 1 (Phase 3)</td><td>RTB101 10 mg daily; 1,024 adults ≥65 without COPD, non-smokers</td><td>Symptomatic respiratory illness 26% vs 25% (p = 0.65). Program stopped 18 Nov 2019; reverse merger with Adicet in 2020<sup class="c">[[mannick2021,restorbio_stop,adicet]]</sup></td><td><span class="bad">Failed</span></td></tr>
+    <tr><td>Intravitreal sirolimus (NEI)</td><td>Geographic atrophy; 6 patients</td><td>No benefit; possible harm; treatment suspended<sup class="c">[[petrou2015]]</sup></td><td><span class="bad">Failed</span></td></tr>
+    <tr><td>Inclusion body myositis (Phase 2b)</td><td>Sirolimus 2 mg daily for 12 months; 44 patients</td><td>Primary strength endpoint missed; walking distance, lung function and HAQ-DI improved; Phase 3 (n = 140) ongoing<sup class="c">[[benveniste2021,ctgov]]</sup></td><td>Mixed</td></tr>
+    <tr><td>Topical rapamycin (Drexel)</td><td>Aged skin; 36 enrolled, 17 completed</td><td>p16INK4A down (P = 0.008), collagen VII up<sup class="c">[[chung2019]]</sup></td><td><span class="ok">Positive</span> (exploratory)</td></tr>
+    <tr><td>PEARL (AgelessRx)</td><td>5 or 10 mg compounded weekly for 48 weeks; 114 completers</td><td>Primary endpoint (visceral fat) null. Lean mass and pain improved in women on 10 mg<sup class="c">[[pearl2025]]</sup></td><td>Primary null</td></tr>
+    <tr><td>VIBRANT (Columbia)</td><td>5 mg weekly for 12 weeks; 50 women aged 38–45</td><td>Ovarian reserve; results pending<sup class="c">[[vibrant]]</sup></td><td>Ongoing</td></tr>
+    <tr><td>TRIAD (Dog Aging Project)</td><td>Low-dose rapamycin for 3 years; target 580 dogs</td><td>Lifespan and healthspan<sup class="c">[[triad]]</sup></td><td>Ongoing</td></tr>
+  </table>
+
+  <div class="two-31 avoid">
+    <figure class="mt0" style="margin-top:0">
+      {{FIG5}}
+      <figcaption><b>Figure 5. Same drug, same dose, different question.</b> The Phase 2b counted lab-confirmed infections in high-risk patients. The Phase 3 counted any symptomatic respiratory illness in lower-risk patients<sup class="c">[[mannick2021]]</sup>.</figcaption>
+    </figure>
+    <div>
+      <h3 class="mt0">Why PROTECTOR 1 failed: three changes at once</h3>
+      <ol class="tight">
+        <li><b>Endpoint:</b> lab-confirmed infection was replaced by symptoms "irrespective of whether an infection was laboratory-confirmed"<sup class="c">[[mannick2021]]</sup>, which adds non-viral noise to both arms.</li>
+        <li><b>Population:</b> people with COPD and current smokers, the groups most at risk, were excluded<sup class="c">[[mannick2021,restorbio_stop]]</sup>.</li>
+        <li><b>One season:</b> a single winter, so results depended on that year's viral circulation.</li>
+      </ol>
+      <p>Antiviral interferon genes still rose on drug in both trials<sup class="c">[[mannick2021]]</sup>. The target was engaged; the trial measured the wrong thing in the wrong people. The authors concluded that endpoints and populations need refinement<sup class="c">[[mannick2021]]</sup>. Section 8 turns that into a design.</p>
+    </div>
+  </div>
+
+  <div class="avoid">
+  <h2>The registry picture</h2>
+  <figure>
+    {{FIG6}}
+    <figcaption><b>Figure 6. {{N_TRIALS}} aging-intent rapalog trials on ClinicalTrials.gov</b>, screened from 119 rapalog trials matching aging terms and curated by hand (4 Nov 2026): {{N_COMPLETED}} completed, {{N_ONGOING}} ongoing and {{N_STOPPED}} stopped. Only {{N_RESULTS}} completed trials posted results to the registry. The full list is in Appendix C<sup class="c">[[ctgov]]</sup>.</figcaption>
+  </figure>
+  </div>
+
+  <h2>Patent landscape <span class="tag">quick screen, not freedom to operate</span></h2>
+  <table>
+    <tr><th style="width:24%">Holder</th><th style="width:16%">Priority</th><th>Family (example publication)</th></tr>
+    <tr><td>Novartis</td><td class="num-col">2013-11-13</td><td>Low, immune-enhancing doses of mTOR inhibitors and uses (TW I679976B). Relevant to any immunosenescence program<sup class="c">[[patents]]</sup></td></tr>
+    <tr><td>Revolution Medicines</td><td class="num-col">2017–2018</td><td>C26-, C28-, C32- and C40-linked rapamycin analogs as mTOR inhibitors (US 12,187,746 B2; CN 112771054 B)<sup class="c">[[patents]]</sup></td></tr>
+    <tr><td>Janssen</td><td class="num-col">2018–2019</td><td>Rapamycin analogs and uses (US 2024/0131012 A1)<sup class="c">[[patents]]</sup></td></tr>
+    <tr><td>Individual inventor (M. A. Gregory)</td><td class="num-col">2015-08-28</td><td>Rapamycin analogs with improved mTORC1 specificity (US 2018/0258100 A1)<sup class="c">[[patents]]</sup></td></tr>
+    <tr><td>University of California</td><td class="num-col">2014-09-11</td><td>mTORC1 inhibitors (US 2021/0052735 A1)<sup class="c">[[patents]]</sup></td></tr>
+  </table>
+  <p class="small">The parent drugs are generic. Hypotheses for white space, to be tested by a professional freedom-to-operate search:</p>
+  <ul class="tight small">
+    <li>Tissue-targeted mTORC1 inhibition for aging indications (ovary, skin, oral mucosa)</li>
+    <li>Exposure-guided intermittent regimens sold with a target-engagement assay</li>
+    <li>Rapalog + MEK inhibitor combinations for healthspan<sup class="c">[[gkioni2025]]</sup></li>
+  </ul>
+</div>
+
+<!-- ================= 7 EXPERIMENTS ================= -->
+<div class="section">
+  <div class="section-head"><div class="eyebrow">Section 7</div><h1><span class="num">7</span>Next experiments</h1></div>
+  <p class="lede">Ranked by how much each result would move the verdict per dollar. Budgets are order-of-magnitude planning estimates, not quotes.</p>
+  <table>
+    <tr><th style="width:3%">#</th><th style="width:19%">Question</th><th style="width:27%">Design</th><th style="width:17%">Readouts</th><th style="width:8%">Time</th><th style="width:9%">Budget</th><th style="width:17%">Best owner</th></tr>
+    <tr><td>1</td><td><b>Does mTORC1 selectivity keep the lifespan gain and drop the metabolic cost?</b></td><td>UM-HET3 mice, both sexes, start at 20 months: rapamycin 42 ppm vs a selective rapalog (DL001 class) vs control</td><td>Survival; glucose tolerance; p-S6 vs p-AKT S473 in liver and muscle; frailty</td><td>~30 months</td><td class="num-col">$1.5–3M</td><td>Company with a selective agent, or ITP-style consortium</td></tr>
+    <tr><td>2</td><td><b>Which weekly human dose hits mTORC1 and spares mTORC2?</b></td><td>PK/PD crossover in adults ≥60: sirolimus vs everolimus at 1–8 mg weekly; generic vs compounded</td><td>Blood sirolimus; PBMC p-S6 / p-4E-BP1 vs p-AKT S473 over 7 days</td><td>6–12 months</td><td class="num-col">$0.5–1.5M</td><td>Academic clinical research unit (coordinate with RAP PAC, RESTOR)</td></tr>
+    <tr><td>3</td><td><b>Run PROTECTOR again, correctly</b></td><td>Phase 2b/3, ≥65 with at least one high-risk feature, two seasons, PCR-confirmed infection as primary endpoint (Section 8)</td><td>Infections; hospitalization; vaccine titers; interferon signature</td><td>2.5–3 years</td><td class="num-col">$20–40M</td><td>Biotech with a selective agent</td></tr>
+    <tr><td>4</td><td><b>Which tissue carries the lifespan gain?</b></td><td>Adult-onset, tissue-specific Rptor deletion: liver, muscle, fat, gut, blood stem cells</td><td>Survival; organ function</td><td>~3 years</td><td class="num-col">$1–2M</td><td>University labs</td></tr>
+    <tr><td>5</td><td><b>Why do females respond more?</b></td><td>Exposure-matched dosing by sex, with and without mTORC2 sparing</td><td>Survival; blood levels; mTORC2 markers</td><td>2–3 years</td><td class="num-col">$1–2M</td><td>University labs</td></tr>
+    <tr><td>6</td><td><b>Do aging clocks track real benefit?</b></td><td>Reanalysis of banked samples from PEARL, resTORbio and myositis trials</td><td>Clock change vs clinical outcomes</td><td>6–9 months</td><td class="num-col">$0.1–0.3M</td><td>Academic or AI lab</td></tr>
+    <tr><td>7</td><td><b>If VIBRANT is positive: confirm ovarian benefit</b></td><td>Multicenter Phase 2, women aged 35–45</td><td>AMH trajectory; antral follicle count</td><td>12–24 months</td><td class="num-col">$3–8M</td><td>Women's-health company with academic partner</td></tr>
+  </table>
+  <div class="box note">
+    <div class="eyebrow">For universities</div>
+    <p style="margin:3pt 0 0">Experiments 4–6 are grant-sized, publishable either way, and answer questions that companies need answered but rarely fund. Experiment 6 needs no new participants.</p>
+  </div>
+</div>
+
+<!-- ================= 8 CLINIC ================= -->
+<div class="section">
+  <div class="section-head"><div class="eyebrow">Section 8</div><h1><span class="num">8</span>Path to the clinic</h1></div>
+  <p class="lede">Regulators do not treat aging as an indication. A geroprotector has to win in a specific disease or condition with an accepted endpoint first, then expand.</p>
+  <h2>Entry indications for an mTORC1-selective drug, ranked</h2>
+  <table>
+    <tr><th style="width:3%">#</th><th style="width:22%">Indication</th><th>Why</th><th style="width:22%">Endpoint</th><th style="width:12%">Risk</th></tr>
+    <tr><td>1</td><td>TSC-associated epilepsy and lesions</td><td>Orphan disease with genetic validation and an approved precedent (everolimus). Aeovian is already here<sup class="c">[[fdalabel_eve,aeovian]]</sup></td><td>Seizure frequency; lesion volume</td><td>Low–moderate</td></tr>
+    <tr><td>2</td><td>Prevention of lab-confirmed respiratory infections in high-risk adults ≥65</td><td>Large market; a positive Phase 2b; clear biology through the interferon response<sup class="c">[[mannick2021]]</sup></td><td>PCR-confirmed infection</td><td>Moderate</td></tr>
+    <tr><td>3</td><td>Ovarian aging</td><td>Measurable within 12 months; rapamycin preserved ovarian function in mice; VIBRANT under way<sup class="c">[[vibrant]]</sup></td><td>AMH; antral follicle count</td><td>Regulatory path undefined</td></tr>
+    <tr><td>4</td><td>Skin aging (topical)</td><td>Fast, cheap, little systemic exposure; small positive study<sup class="c">[[chung2019]]</sup></td><td>Dermal thickness; p16INK4A</td><td>Low (efficacy uncertain)</td></tr>
+    <tr><td>5</td><td>Neurodegeneration (Alzheimer's, APOE4 carriers)</td><td>Several Phase 1/2 trials (REACH, Karolinska PET, Missouri APOE4)<sup class="c">[[ctgov]]</sup></td><td>Imaging; cognition</td><td>High</td></tr>
+  </table>
+
+  <div class="two">
+    <div>
+      <h2 class="mt0">Design template: PROTECTOR done right</h2>
+      <table>
+        <tr><td class="k">Population</td><td>Adults ≥65 with at least one high-risk feature: COPD, asthma, type 2 diabetes, heart failure, current smoking, or an infection-related hospital visit in the past year</td></tr>
+        <tr><td class="k">Arms</td><td>mTORC1-selective agent at a PK/PD-confirmed dose vs placebo, 1:1</td></tr>
+        <tr><td class="k">Duration</td><td>Two consecutive respiratory seasons</td></tr>
+        <tr><td class="k">Primary endpoint</td><td>PCR-confirmed viral respiratory infection</td></tr>
+        <tr><td class="k">Key secondary</td><td>Severe infection and hospitalization; vaccine titers; interferon-stimulated gene signature</td></tr>
+        <tr><td class="k">Size</td><td><b>~820 participants</b> to detect 28% → 19% (80% power, two-sided α 0.05, 15% dropout). A more conservative 28% → 21% needs ~1,390</td></tr>
+      </table>
+      <p class="small">Sample sizes come from a two-proportion calculation using the Phase 2b rates<sup class="c">[[mannick2021]]</sup>. PROTECTOR 1 enrolled 1,024. It was large enough; the endpoint and population were the problem.</p>
+    </div>
+    <div>
+      <h2 class="mt0">Biomarker kit for every trial</h2>
+      <table>
+        <tr><td class="k">Exposure</td><td>Whole-blood sirolimus or everolimus trough and 24-hour level</td></tr>
+        <tr><td class="k">On-target</td><td>PBMC p-S6 and p-4E-BP1 (mTORC1)</td></tr>
+        <tr><td class="k">Off-target</td><td>PBMC p-AKT S473 (mTORC2); fasting glucose, HbA1c, lipids</td></tr>
+        <tr><td class="k">Mechanism</td><td>Interferon-induced antiviral gene expression<sup class="c">[[mannick2021]]</sup></td></tr>
+        <tr><td class="k">Safety</td><td>CBC, mouth ulcer diary, eye exam in long trials</td></tr>
+        <tr><td class="k">Exploratory</td><td>Epigenetic clocks, linked to clinical outcomes (Section 7, #6)</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 9 MARKET ================= -->
+<div class="section">
+  <div class="section-head"><div class="eyebrow">Section 9</div><h1><span class="num">9</span>Market and verdict</h1></div>
+  <h2 class="mt0">Who is working on it</h2>
+  <table>
+    <tr><th style="width:23%">Organization</th><th style="width:33%">Program</th><th>Status</th></tr>
+    <tr><td>Aeovian Pharmaceuticals</td><td>AV078, CNS-penetrant selective mTORC1 inhibitor</td><td>Phase 2 in TSC refractory epilepsy; $55M Series B (Dec 2025) with investors including Hevolution and Apollo Health Ventures<sup class="c">[[aeovian]]</sup></td></tr>
+    <tr><td>Tornado Therapeutics (Cambrian Bio)</td><td>Selective rapalogs licensed from Novartis (TOR-101, TOR-103)</td><td>Licensed Feb 2022; TOR-101 before Phase 1, aimed at healthspan<sup class="c">[[cambrian,mtoratlas]]</sup></td></tr>
+    <tr><td>Revolution Medicines</td><td>RMC-5552, bi-steric mTORC1-selective</td><td>Phase 1 oncology; no development reported<sup class="c">[[mtoratlas]]</sup></td></tr>
+    <tr><td>resTORbio → Adicet Bio</td><td>RTB101 (dactolisib)</td><td>Phase 3 failed 2019; reverse merger 2020; dropped from pipeline<sup class="c">[[restorbio_stop,adicet]]</sup></td></tr>
+    <tr><td>Supernus (from Navitor)</td><td>SPN-820, an mTORC1 <i>activator</i></td><td>Phase 2b in depression failed (2025); the opposite direction, but the same pathway<sup class="c">[[spn820]]</sup></td></tr>
+    <tr><td>AgelessRx</td><td>Off-label telehealth; PEARL; bioavailability study</td><td>PEARL published 2025; combination trials registered<sup class="c">[[pearl2025,ctgov]]</sup></td></tr>
+    <tr><td>Academic and nonprofit</td><td>UW–Madison (DL001, Everolimus Aging Study, RAP PAC); UT Health San Antonio; Columbia (VIBRANT); Mayo; Dog Aging Project (TRIAD)</td><td>Many small Phase 1/2 trials; TRIAD is the largest lifespan test<sup class="c">[[ctgov,triad]]</sup></td></tr>
+  </table>
+
+  <h2>Where the value is</h2>
+  <ul class="tight">
+    <li><b>New selective molecules:</b> composition-of-matter patents and pricing power. This is where recent venture rounds and licensing deals have gone<sup class="c">[[aeovian,cambrian]]</sup>.</li>
+    <li><b>Indications with hard endpoints:</b> the regulatory entry ticket (Section 8).</li>
+    <li><b>Exposure and target-engagement testing:</b> the gap between compounded and generic exposure suggests many clinics dose blind<sup class="c">[[compounded]]</sup>.</li>
+    <li><b>Formulations and local delivery:</b> topical, depot or tissue-targeted.</li>
+    <li><b>Demand that already exists:</b> off-label prescribing by longevity clinics (333-user survey)<sup class="c">[[kaeberlein2023]]</sup>.</li>
+  </ul>
+  <p>Generic rapamycin itself is cheap and has no pricing power. Off-label "rapamycin for everyone" is a service business, not a drug business.</p>
+
+  <div class="box verdict">
+    <div class="eyebrow">Verdict · confidence moderate</div>
+    <div class="v">The most robust pharmacological longevity target in animal biology (A), with human proof still missing (C). Do not back "rapamycin for aging". Back mTORC1-selective inhibition, dosed intermittently, entering through an indication with a hard endpoint.</div>
+    <p style="margin:0" class="small">Raise the grade if TRIAD is positive, a selective agent matches rapamycin's mouse lifespan gain without insulin resistance, or a redesigned infection trial succeeds. Lower it if TRIAD is null, selective agents lose efficacy, or long-term human use shows harm.</p>
+  </div>
+</div>
+
+<!-- ================= APPENDICES ================= -->
+<div class="section">
+  <div class="section-head"><div class="eyebrow">Appendix A</div><h1>Methods and grading</h1></div>
+  <div class="two">
+    <div>
+      <h3 class="mt0">Sources (retrieved 4 Nov 2026)</h3>
+      <ul class="tight">
+        <li><b>HAGR:</b> GenAge (human and model organisms), DrugAge (release 29 Nov 2024), LongevityMap</li>
+        <li><b>Gene and protein:</b> Open Genes API; UniProtKB; NCBI Gene; gnomAD API; GTEx v8 API</li>
+        <li><b>Drugs and targets:</b> ChEMBL API; Open Targets Platform API</li>
+        <li><b>Trials and labels:</b> ClinicalTrials.gov API v2 (rapalog × aging-term search, 119 hits, 37 curated); openFDA labels</li>
+        <li><b>Literature:</b> Europe PMC abstracts and open-access full texts</li>
+        <li><b>Patents:</b> Google Patents, four queries</li>
+        <li><b>Company and news sources</b> as cited</li>
+      </ul>
+      <h3>Grades</h3>
+      <table>
+        <tr><td><span class="chip gA">A</span></td><td>Direction-consistent evidence replicated by at least two independent groups or sites in relevant systems; for druggability, approved drugs exist</td></tr>
+        <tr><td><span class="chip gB">B</span></td><td>Consistent evidence from at least one well-designed study, or several small ones; minor inconsistencies</td></tr>
+        <tr><td><span class="chip gC">C</span></td><td>Suggestive, indirect, small or mixed evidence</td></tr>
+        <tr><td><span class="chip gD">D</span></td><td>Absent, or contradicted by better evidence</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3 class="mt0">Verification</h3>
+      <p>Every claim in the JSON twin names its source: PMID/DOI, dataset and version, or URL with access date. Quotes are checked by exact match against the source text after whitespace normalization: {{N_QUOTES}} of {{N_QUOTES}} passed. Numbers taken from databases are recomputed from the downloaded files by script, not transcribed by hand.</p>
+      <h3>How this was made</h3>
+      <p>Drafted with AI assistance under the protocol above. Expert review is pending, and this version should be treated as a draft until it is complete.</p>
+      <h3>Known limits</h3>
+      <ul class="tight">
+        <li>Most papers were checked at abstract level; full texts were used where open access.</li>
+        <li>The patent screen is not a freedom-to-operate opinion.</li>
+        <li>Budgets are order-of-magnitude estimates.</li>
+        <li>Registry statuses can be stale (NCT03373903 is still listed as active).</li>
+        <li>Investor-reported marmoset data are unverified.</li>
+        <li>The compounded-rapamycin bioavailability figure comes from a non-peer-reviewed, company-run analysis.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Appendix B · Sources and licenses</h2>
+  <table>
+    <tr><th style="width:24%">Source</th><th style="width:34%">Used for</th><th>Terms</th></tr>
+    <tr><td>HAGR (GenAge, DrugAge, LongevityMap)</td><td>Lifespan experiments, genetic associations</td><td>Creative Commons Attribution<sup class="c">[[hagr2023]]</sup></td></tr>
+    <tr><td>Open Genes</td><td>Genetic lifespan experiments; age-related changes</td><td>Data license not stated (code MPL-2.0); used with attribution, and partnership advised</td></tr>
+    <tr><td>Open Targets Platform</td><td>Tractability; drug mapping check</td><td>CC0</td></tr>
+    <tr><td>ChEMBL</td><td>Drug mechanisms and stages</td><td>CC BY-SA 3.0; referenced by identifier, not redistributed</td></tr>
+    <tr><td>UniProt, NCBI Gene, gnomAD, GTEx, ClinicalTrials.gov, openFDA</td><td>Identity, constraint, expression, trials, labels</td><td>Open public resources; see each source's terms</td></tr>
+    <tr><td>Journal abstracts</td><td>Verification quotes</td><td>Short quotations with citation</td></tr>
+  </table>
+  <p class="small">Atlas-authored content (grades, syntheses, designs) is intended for release under CC BY-NC 4.0, free for research, with a commercial license for companies. Third-party facts stay under their sources' terms.</p>
+</div>
+
+<div class="section">
+  <div class="section-head"><div class="eyebrow">Appendix C</div><h1>Aging-intent rapalog trials on ClinicalTrials.gov ({{N_TRIALS}})</h1></div>
+  <table class="trial">
+    <tr><th style="width:9%">Start</th><th style="width:12%">NCT</th><th style="width:8%">Phase</th><th style="width:13%">Status</th><th style="width:6%">n</th><th>Title (lead sponsor)</th></tr>
+    {{TRIAL_ROWS}}
+  </table>
+  <p class="small">Status as recorded in the registry on 4 Nov 2026, except NCT03373903 (results published in 2021). Phases: EP1 means early Phase 1; NA means not applicable.</p>
+
+  <div class="box note" style="margin-top:12pt">
+    <div class="eyebrow">Appendix D · Companion data file</div>
+    <p style="margin:3pt 0 0"><b>MTOR_dossier_v0.1.json</b> follows the schema <i>longevity-target-atlas/gene-dossier@0.1</i>. It contains:</p>
+    <ul class="tight">
+      <li>Gene identifiers and the scorecard</li>
+      <li>{{N_CLAIMS}} claim records (id, section, statement, source, optional verbatim quote with check result, species, intervention, effect, grade)</li>
+      <li>The {{N_TRIALS}}-trial registry extract and the screened patent families</li>
+    </ul>
+    <p style="margin:0">The same schema applies to every gene, so agents can query across the atlas.</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-head"><div class="eyebrow">References</div><h1>Sources</h1></div>
+  <div class="refs">{{REFERENCES}}</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,1856 @@
+{
+ "schema": "longevity-target-atlas/gene-dossier@0.1",
+ "gene": {
+  "symbol": "MTOR",
+  "name": "mechanistic target of rapamycin kinase",
+  "hgnc": "HGNC:3942",
+  "ncbi_gene": 2475,
+  "ensembl": "ENSG00000198793",
+  "uniprot": "P42345",
+  "omim": "601231",
+  "mane_select": "ENST00000361445.9 / NM_004958.4",
+  "aliases": [
+   "FRAP",
+   "FRAP1",
+   "FRAP2",
+   "RAFT1",
+   "RAPT1",
+   "SKS"
+  ],
+  "locus": "1p36.22",
+  "grch38": "chr1:11106535-11262551",
+  "pharos_tdl": "Tclin"
+ },
+ "version": "0.1-pilot",
+ "generated": "2026-11-04",
+ "license": "Atlas-authored fields (grades, verdicts, syntheses): CC BY-NC 4.0. Third-party facts remain under their sources' terms and are cited, not redistributed.",
+ "scorecard": {
+  "model_organism_lifespan": {
+   "grade": "A"
+  },
+  "human_genetics": {
+   "grade": "C"
+  },
+  "human_interventional": {
+   "grade": "C"
+  },
+  "druggability": {
+   "grade": "A"
+  },
+  "safety_at_gero_doses": {
+   "grade": "B",
+   "note": "intermittent low dose; continuous dosing D"
+  },
+  "commercial": {
+   "grade": "B-"
+  },
+  "verdict": "Best-validated pharmacological longevity target in animals; unproven in humans. Pursue mTORC1-selective, intermittent inhibition via an indication with a hard endpoint.",
+  "confidence": "moderate"
+ },
+ "claims": [
+  {
+   "id": "MTOR-P01",
+   "section": "passport",
+   "statement": "MTOR is a 2,549-aa (288.9 kDa) serine/threonine kinase of the PI3/PI4-kinase family; HGNC:3942, NCBI Gene 2475, Ensembl ENSG00000198793, UniProt P42345, MANE Select ENST00000361445.9 / NM_004958.4.",
+   "source": {
+    "type": "dataset",
+    "name": "UniProtKB P42345",
+    "url": "https://rest.uniprot.org/uniprotkb/P42345",
+    "version": null,
+    "accessed": "2026-11-04"
+   },
+   "quote_verified": null
+  },
+  {
+   "id": "MTOR-P02",
+   "section": "passport",
+   "statement": "MTOR directly or indirectly regulates the phosphorylation of at least 800 proteins and functions within two complexes, mTORC1 and mTORC2.",
+   "source": {
+    "type": "dataset",
+    "name": "UniProtKB P42345",
+    "url": "https://rest.uniprot.org/uniprotkb/P42345",
+    "version": null,
+    "accessed": "2026-11-04"
+   },
+   "quote": "MTOR directly or indirectly regulates the phosphorylation of at least 800 proteins",
+   "quote_verified": true,
+   "quote_location": "UniProt function annotation"
+  },
+  {
+   "id": "MTOR-P03",
+   "section": "passport",
+   "statement": "MTOR is expressed in all 54 GTEx v8 tissues; median TPM ranges from 3.0 (whole blood) to 35.5 (testis); median across tissues 14.0.",
+   "source": {
+    "type": "dataset",
+    "name": "GTEx Portal API v2",
+    "url": "https://gtexportal.org/api/v2/",
+    "version": "gtex_v8",
+    "accessed": "2026-11-04"
+   },
+   "metric": {
+    "min_tpm": 3.0,
+    "max_tpm": 35.5,
+    "median_tpm": 13.95
+   },
+   "quote_verified": null
+  },
+  {
+   "id": "MTOR-P04",
+   "section": "passport",
+   "statement": "gnomAD constraint: 70 observed vs 319.8 expected loss-of-function variants (o/e 0.22, LOEUF 0.27, pLI 1.00); missense Z 10.3.",
+   "source": {
+    "type": "dataset",
+    "name": "gnomAD API",
+    "url": "https://gnomad.broadinstitute.org/api",
+    "version": "GRCh38 default dataset",
+    "accessed": "2026-11-04"
+   },
+   "metric": {
+    "obs_lof": 70,
+    "exp_lof": 319.8,
+    "oe_lof": 0.219,
+    "oe_lof_upper": 0.267,
+    "pli": 1.0,
+    "mis_z": 10.32
+   },
+   "quote_verified": null
+  },
+  {
+   "id": "MTOR-P05",
+   "section": "passport",
+   "statement": "Germline/mosaic gain-of-function MTOR variants cause Smith-Kingsmore syndrome; somatic variants cause focal cortical dysplasia type II.",
+   "source": {
+    "type": "dataset",
+    "name": "UniProtKB P42345 disease annotations",
+    "url": "https://rest.uniprot.org/uniprotkb/P42345",
+    "version": null,
+    "accessed": "2026-11-04"
+   },
+   "quote_verified": null
+  },
+  {
+   "id": "MTOR-P06",
+   "section": "passport",
+   "statement": "mTOR activity is increased in hematopoietic stem cells from old mice; rapamycin restored HSC function and influenza vaccine protection in old mice.",
+   "source": {
+    "type": "article",
+    "key": "chen2009",
+    "pmid": "19934433",
+    "doi": "10.1126/scisignal.2000559",
+    "citation": "Chen C et al. 2009, Science signaling",
+    "title": "mTOR regulation and therapeutic rejuvenation of aging hematopoietic stem cells."
+   },
+   "quote": "mammalian target of rapamycin (mTOR) activity is increased in HSCs from old mice compared to those from young mice",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-P07",
+   "section": "passport",
+   "statement": "Expression of the mTOR signalling gene set in blood associates with old age and RPTOR with familial longevity (Leiden Longevity Study).",
+   "source": {
+    "type": "article",
+    "key": "passtoors2013",
+    "pmid": "23061800",
+    "doi": "10.1111/acel.12015",
+    "citation": "Passtoors WM et al. 2013, Aging cell",
+    "title": "Gene expression analysis of mTOR pathway: association with human longevity."
+   },
+   "quote": "the mTOR signalling gene set was found to associate with old age",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-E01",
+   "section": "evidence",
+   "statement": "Deletion of TOR1 extends yeast replicative lifespan.",
+   "source": {
+    "type": "article",
+    "key": "kaeberlein2005",
+    "pmid": "16293764",
+    "doi": "10.1126/science.1115535",
+    "citation": "Kaeberlein M et al. 2005, Science (New York, N.Y.)",
+    "title": "Regulation of yeast replicative life span by TOR and Sch9 in response to nutrients."
+   },
+   "species": "Saccharomyces cerevisiae",
+   "intervention": "TOR1 deletion",
+   "direction": "lifespan_up",
+   "grade": "A",
+   "quote": "deletion of either SCH9 or TOR1 increased life span independent of the Sir2 histone deacetylase",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-E02",
+   "section": "evidence",
+   "statement": "Reduced TOR signalling and rapamycin extend yeast chronological lifespan.",
+   "source": {
+    "type": "article",
+    "key": "powers2006",
+    "pmid": "16418483",
+    "doi": "10.1101/gad.1381406",
+    "citation": "Powers RW et al. 2006, Genes & development",
+    "title": "Extension of chronological life span in yeast by decreased TOR pathway signaling."
+   },
+   "species": "Saccharomyces cerevisiae",
+   "intervention": "TOR pathway mutants; rapamycin",
+   "direction": "lifespan_up",
+   "grade": "A",
+   "quote": "Pharmacological inhibition of TOR signaling by methionine sulfoximine or rapamycin also increased CLS.",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-E03",
+   "section": "evidence",
+   "statement": "let-363 (TOR) RNAi extends C. elegans median lifespan by 90-111% (Open Genes curation of Vellai et al. 2003).",
+   "source": {
+    "type": "article",
+    "key": "vellai2003",
+    "pmid": "14668850",
+    "doi": "10.1038/426620a",
+    "citation": "Vellai T et al. 2003, Nature",
+    "title": "Genetics: influence of TOR kinase on lifespan in C. elegans.",
+    "curated_by": "Open Genes"
+   },
+   "species": "Caenorhabditis elegans",
+   "intervention": "let-363 RNAi",
+   "direction": "lifespan_up",
+   "effect": {
+    "metric": "median lifespan change %",
+    "values": [
+     90,
+     111
+    ]
+   },
+   "grade": "A",
+   "quote_verified": null
+  },
+  {
+   "id": "MTOR-E04",
+   "section": "evidence",
+   "statement": "Mutations in daf-15 (raptor) extend C. elegans adult lifespan.",
+   "source": {
+    "type": "article",
+    "key": "jia2004",
+    "pmid": "15253933",
+    "doi": "10.1242/dev.01255",
+    "citation": "Jia K et al. 2004, Development (Cambridge, England)",
+    "title": "The TOR pathway interacts with the insulin signaling pathway to regulate C. elegans larval development, metabolism and life span."
+   },
+   "species": "Caenorhabditis elegans",
+   "intervention": "daf-15 mutation",
+   "direction": "lifespan_up",
+   "grade": "A",
+   "quote": "raptor mutations extend adult life span",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-E05",
+   "section": "evidence",
+   "statement": "In Drosophila, dTsc1/dTsc2 overexpression or dominant-negative dTOR/dS6K extends lifespan; fat-body modulation is sufficient.",
+   "source": {
+    "type": "article",
+    "key": "kapahi2004",
+    "pmid": "15186745",
+    "doi": "10.1016/j.cub.2004.03.059",
+    "citation": "Kapahi P et al. 2004, Current biology : CB",
+    "title": "Regulation of lifespan in Drosophila by modulation of genes in the TOR signaling pathway."
+   },
+   "species": "Drosophila melanogaster",
+   "intervention": "TOR pathway genetic reduction",
+   "direction": "lifespan_up",
+   "grade": "A",
+   "quote": "overexpression of dTsc1, dTsc2, or dominant-negative forms of dTOR or dS6K all cause lifespan extension",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-E06",
+   "section": "evidence",
+   "statement": "Rapamycin extends fly lifespan through the TORC1 branch via autophagy and translation.",
+   "source": {
+    "type": "article",
+    "key": "bjedov2010",
+    "pmid": "20074526",
+    "doi": "10.1016/j.cmet.2009.11.010",
+    "citation": "Bjedov I et al. 2010, Cell metabolism",
+    "title": "Mechanisms of life span extension by rapamycin in the fruit fly Drosophila melanogaster."
+   },
+   "species": "Drosophila melanogaster",
+   "intervention": "rapamycin",
+   "direction": "lifespan_up",
+   "grade": "A",
+   "quote": "rapamycin increased longevity specifically through the TORC1 branch of the TOR pathway",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-E07",
+   "section": "evidence",
+   "statement": "Rapamycin fed from 600 days extended mouse lifespan at three ITP sites: +14% (females) and +9% (males) at 90% mortality.",
+   "source": {
+    "type": "article",
+    "key": "harrison2009",
+    "pmid": "19587680",
+    "doi": "10.1038/nature08221",
+    "citation": "Harrison DE et al. 2009, Nature",
+    "title": "Rapamycin fed late in life extends lifespan in genetically heterogeneous mice."
+   },
+   "species": "Mus musculus (UM-HET3)",
+   "intervention": "rapamycin 14 ppm from 600 d",
+   "direction": "lifespan_up",
+   "effect": {
+    "metric": "age at 90% mortality change %",
+    "female": 14,
+    "male": 9
+   },
+   "grade": "A",
+   "quote": "On the basis of age at 90% mortality, rapamycin led to an increase of 14% for females and 9% for males.",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-E08",
+   "section": "evidence",
+   "statement": "Rapamycin from 9 months extended median survival by 10% (males) and 18% (females) at three sites.",
+   "source": {
+    "type": "article",
+    "key": "miller2011",
+    "pmid": "20974732",
+    "doi": "10.1093/gerona/glq178",
+    "citation": "Miller RA et al. 2011, The journals of gerontology. Series A, Biological sciences and medical sciences",
+    "title": "Rapamycin, but not resveratrol or simvastatin, extends life span of genetically heterogeneous mice."
+   },
+   "species": "Mus musculus (UM-HET3)",
+   "intervention": "rapamycin 14 ppm from 9 mo",
+   "direction": "lifespan_up",
+   "grade": "A",
+   "quote": "Median survival was extended by an average of 10% in males and 18% in females.",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-E09",
+   "section": "evidence",
+   "statement": "At 42 ppm rapamycin increased median lifespan by 23% (males) to 26% (females); females gained more at each dose.",
+   "source": {
+    "type": "article",
+    "key": "miller2014",
+    "pmid": "24341993",
+    "doi": "10.1111/acel.12194",
+    "citation": "Miller RA et al. 2014, Aging cell",
+    "title": "Rapamycin-mediated lifespan increase in mice is dose and sex dependent and metabolically distinct from dietary restriction."
+   },
+   "species": "Mus musculus (UM-HET3)",
+   "intervention": "rapamycin 4.7/14/42 ppm",
+   "direction": "lifespan_up",
+   "effect": {
+    "metric": "median lifespan change %",
+    "female": {
+     "4.7": 16,
+     "14": 21,
+     "42": 26
+    },
+    "male": {
+     "4.7": 3,
+     "14": 13,
+     "42": 23
+    }
+   },
+   "grade": "A",
+   "quote": "increased median lifespan of genetically heterogeneous mice by 23% (males) to 26% (females)",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-E10",
+   "section": "evidence",
+   "statement": "Starting at 20 months, continuous 42 ppm rapamycin increased survival in both sexes; a 3-month course benefited males only.",
+   "source": {
+    "type": "article",
+    "key": "strong2020",
+    "pmid": "33145977",
+    "doi": "10.1111/acel.13269",
+    "citation": "Strong R et al. 2020, Aging cell",
+    "title": "Rapamycin-mediated mouse lifespan extension: Late-life dosage regimes with sex-specific effects."
+   },
+   "species": "Mus musculus (UM-HET3)",
+   "intervention": "late-life rapamycin regimens",
+   "direction": "lifespan_up",
+   "grade": "A",
+   "quote": "Initiation of Rapa at 42 ppm increased survival significantly in both male and female mice.",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-E11",
+   "section": "evidence",
+   "statement": "Three months of rapamycin in middle-aged mice increased life expectancy by up to 60%.",
+   "source": {
+    "type": "article",
+    "key": "bitto2016",
+    "pmid": "27549339",
+    "doi": "10.7554/elife.16351",
+    "citation": "Bitto A et al. 2016, eLife",
+    "title": "Transient rapamycin treatment can increase lifespan and healthspan in middle-aged mice."
+   },
+   "species": "Mus musculus (C57BL/6JNia)",
+   "intervention": "transient rapamycin at 20 mo",
+   "direction": "lifespan_up",
+   "grade": "B",
+   "quote": "3 months of rapamycin treatment is sufficient to increase life expectancy by up to 60%",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-E12",
+   "section": "evidence",
+   "statement": "Mtor hypomorphic mice (~25% of wild-type MTOR) live ~20% longer (median).",
+   "source": {
+    "type": "article",
+    "key": "wu2013",
+    "pmid": "23994476",
+    "doi": "10.1016/j.celrep.2013.07.030",
+    "citation": "Wu JJ et al. 2013, Cell reports",
+    "title": "Increased mammalian lifespan and a segmental and tissue-specific slowing of aging after genetic reduction of mTOR expression."
+   },
+   "species": "Mus musculus",
+   "intervention": "Mtor hypomorph",
+   "direction": "lifespan_up",
+   "grade": "A",
+   "quote": "exhibit an approximately 20% increase in median survival",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-E13",
+   "section": "evidence",
+   "statement": "Reduced mTORC1 signalling alone (Mtor+/-;Mlst8+/- females) extends lifespan without impairing glucose homeostasis.",
+   "source": {
+    "type": "article",
+    "key": "lamming2012",
+    "pmid": "22461615",
+    "doi": "10.1126/science.1215135",
+    "citation": "Lamming DW et al. 2012, Science (New York, N.Y.)",
+    "title": "Rapamycin-induced insulin resistance is mediated by mTORC2 loss and uncoupled from longevity."
+   },
+   "species": "Mus musculus",
+   "intervention": "Mtor/Mlst8 double heterozygote",
+   "direction": "lifespan_up",
+   "grade": "A",
+   "quote": "decreased mTORC1 signaling was sufficient to extend life span independently from changes in glucose homeostasis",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-E14",
+   "section": "evidence",
+   "statement": "Depletion of RICTOR (mTORC2) shortens male but not female mouse lifespan.",
+   "source": {
+    "type": "article",
+    "key": "lamming2014rictor",
+    "pmid": "25059582",
+    "doi": "10.1111/acel.12256",
+    "citation": "Lamming DW et al. 2014, Aging cell",
+    "title": "Depletion of Rictor, an essential protein component of mTORC2, decreases male lifespan."
+   },
+   "species": "Mus musculus",
+   "intervention": "Rictor loss",
+   "direction": "lifespan_down_males",
+   "grade": "A",
+   "quote": "depletion of RICTOR significantly decreases male, but not female, lifespan",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-E15",
+   "section": "evidence",
+   "statement": "Deletion of S6K1 (downstream of mTORC1) increases mouse lifespan and resistance to age-related pathologies.",
+   "source": {
+    "type": "article",
+    "key": "selman2009",
+    "pmid": "19797661",
+    "doi": "10.1126/science.1177221",
+    "citation": "Selman C et al. 2009, Science (New York, N.Y.)",
+    "title": "Ribosomal protein S6 kinase 1 signaling regulates mammalian life span."
+   },
+   "species": "Mus musculus",
+   "intervention": "S6K1 knockout",
+   "direction": "lifespan_up",
+   "grade": "A",
+   "quote": "led to increased life span and resistance to age-related pathologies",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-E16",
+   "section": "evidence",
+   "statement": "Intermittent rapamycin (2 mg/kg every 5 days) started at 20 months extends female C57BL/6J lifespan.",
+   "source": {
+    "type": "article",
+    "key": "arriola2016b",
+    "pmid": "27091134",
+    "doi": "10.1093/gerona/glw064",
+    "citation": "Arriola Apelo SI et al. 2016, The journals of gerontology. Series A, Biological sciences and medical sciences",
+    "title": "Intermittent Administration of Rapamycin Extends the Life Span of Female C57BL/6J Mice."
+   },
+   "species": "Mus musculus (C57BL/6J)",
+   "intervention": "intermittent rapamycin",
+   "direction": "lifespan_up",
+   "grade": "B",
+   "quote": "an intermittent rapamycin treatment regimen starting as late as 20 months of age can extend the life span of female C57BL/6J mice",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-E17",
+   "section": "evidence",
+   "statement": "Rapamycin increased lifespan 11-16% in C57BL/6J mice of both sexes.",
+   "source": {
+    "type": "article",
+    "key": "fok2014",
+    "pmid": "24409289",
+    "doi": "10.1371/journal.pone.0083988",
+    "citation": "Fok WC et al. 2014, PloS one",
+    "title": "Mice fed rapamycin have an increase in lifespan associated with major changes in the liver transcriptome."
+   },
+   "species": "Mus musculus (C57BL/6J)",
+   "intervention": "rapamycin from 4 mo",
+   "direction": "lifespan_up",
+   "grade": "B",
+   "quote": "Rapamycin was found to increase (11% to 16%) the lifespan of male and female C57BL/6J mice",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-E18",
+   "section": "evidence",
+   "statement": "Lifelong intermittent rapamycin extended lifespan and delayed spontaneous cancer in female 129/Sv mice.",
+   "source": {
+    "type": "article",
+    "key": "anisimov2011",
+    "pmid": "22107964",
+    "doi": "10.4161/cc.10.24.18486",
+    "citation": "Anisimov VN et al. 2011, Cell cycle (Georgetown, Tex.)",
+    "title": "Rapamycin increases lifespan and inhibits spontaneous tumorigenesis in inbred female mice."
+   },
+   "species": "Mus musculus (129/Sv)",
+   "intervention": "intermittent rapamycin from 2 mo",
+   "direction": "lifespan_up",
+   "grade": "B",
+   "quote": "increased lifespan (especially in the last survivors) and delayed spontaneous cancer",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-E19",
+   "section": "evidence",
+   "statement": "Trametinib extends mouse lifespan and its combination with rapamycin is additive.",
+   "source": {
+    "type": "article",
+    "key": "gkioni2025",
+    "pmid": "40437307",
+    "doi": "10.1038/s43587-025-00876-4",
+    "citation": "Gkioni L et al. 2025, Nature aging",
+    "title": "The geroprotectors trametinib and rapamycin combine additively to extend mouse healthspan and lifespan."
+   },
+   "species": "Mus musculus",
+   "intervention": "rapamycin + trametinib",
+   "direction": "lifespan_up",
+   "grade": "B",
+   "quote": "its combination with rapamycin was additive",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-E20",
+   "section": "evidence",
+   "statement": "Across 911 effect sizes from 167 papers in eight vertebrate species, rapamycin (not metformin) significantly extends lifespan, comparable to dietary restriction; heterogeneity and publication bias are high.",
+   "source": {
+    "type": "article",
+    "key": "ivimeycook2025",
+    "pmid": "40532901",
+    "doi": "10.1111/acel.70131",
+    "citation": "Ivimey-Cook ER et al. 2025, Aging cell",
+    "title": "Rapamycin, Not Metformin, Mirrors Dietary Restriction-Driven Lifespan Extension in Vertebrates: A Meta-Analysis."
+   },
+   "species": "Vertebrates (meta-analysis)",
+   "intervention": "rapamycin",
+   "direction": "lifespan_up",
+   "grade": "A",
+   "quote": "In total, we analysed 911 effect sizes from 167 papers covering eight different vertebrate species.",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-E21",
+   "section": "evidence",
+   "statement": "DrugAge lists 43 rapalog/Torin1 lifespan experiments (8 worm, 11 fly, 24 mouse); 37 significant; median change +20% (worm), +17% (fly), +11% (mouse).",
+   "source": {
+    "type": "dataset",
+    "name": "DrugAge (HAGR)",
+    "url": "https://genomics.senescence.info/drugs/",
+    "version": "release 2024-11-29",
+    "accessed": "2026-11-04"
+   },
+   "metric": {
+    "worm": {
+     "n": 8,
+     "median": 19.8,
+     "sig": 8
+    },
+    "fly": {
+     "n": 11,
+     "median": 16.6,
+     "sig": 10
+    },
+    "mouse": {
+     "n": 24,
+     "median": 11.0,
+     "sig": 19
+    }
+   },
+   "quote_verified": null
+  },
+  {
+   "id": "MTOR-E22",
+   "section": "evidence",
+   "statement": "Ten weeks of low-dose rapamycin in 24 middle-aged dogs caused no clinical side effects and improved echocardiographic measures.",
+   "source": {
+    "type": "article",
+    "key": "urfer2017",
+    "pmid": "28374166",
+    "doi": "10.1007/s11357-017-9972-z",
+    "citation": "Urfer SR et al. 2017, GeroScience",
+    "title": "A randomized controlled trial to establish effects of short-term rapamycin treatment in 24 middle-aged companion dogs."
+   },
+   "species": "Canis familiaris",
+   "intervention": "low-dose rapamycin 10 weeks",
+   "grade": "C",
+   "quote": "Our results showed no clinical side effects in the rapamycin-treated group compared to dogs receiving the placebo.",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-E23",
+   "section": "evidence",
+   "statement": "TRIAD (Dog Aging Project) tests whether rapamycin extends dog lifespan; NIH awarded $7M; 170 dogs enrolled, target 580, three-year follow-up.",
+   "source": {
+    "type": "web",
+    "name": "Texas A&M Stories: Dog Aging Project receives $7M NIH grant",
+    "url": "https://stories.tamu.edu/news/2025/01/06/dog-aging-project-nih-grant-to-expand-trial-of-anti-aging-drug/",
+    "accessed": "2026-11-04",
+    "date": "2025-01-06"
+   },
+   "species": "Canis familiaris",
+   "status": "ongoing",
+   "grade": "pending",
+   "quote_verified": null
+  },
+  {
+   "id": "MTOR-E24",
+   "section": "evidence",
+   "statement": "Investigators report rapamycin extended lifespan in common marmosets; no peer-reviewed lifespan data located as of this dossier.",
+   "source": {
+    "type": "web",
+    "name": "Texas Public Radio, Petrie Dish (A. Salmon interview)",
+    "url": "https://www.tpr.org/podcast/petrie-dish/2025-03-30/science-medicine-anti-aging-drug-shows-promise-in-marmosets",
+    "accessed": "2026-11-04",
+    "date": "2025-03-30"
+   },
+   "species": "Callithrix jacchus",
+   "status": "unverified",
+   "grade": "C",
+   "quote_verified": null
+  },
+  {
+   "id": "MTOR-E25",
+   "section": "evidence",
+   "statement": "Open Genes' MTOR record (confidence: high) lists 18 lifespan experiments but not the NIA ITP rapamycin studies, which DrugAge stores as compound records.",
+   "source": {
+    "type": "dataset",
+    "name": "Open Genes API",
+    "url": "https://open-genes.com/api/gene/MTOR",
+    "version": null,
+    "accessed": "2026-11-04"
+   },
+   "note": "integration gap",
+   "quote_verified": null
+  },
+  {
+   "id": "MTOR-G01",
+   "section": "genetics",
+   "statement": "LongevityMap lists three studies covering MTOR: two candidate-variant studies (non-significant) and one pathway expression study (significant).",
+   "source": {
+    "type": "dataset",
+    "name": "LongevityMap (HAGR)",
+    "url": "https://genomics.senescence.info/longevity/",
+    "version": null,
+    "accessed": "2026-11-04"
+   },
+   "metric": {
+    "significant": 1,
+    "non_significant": 2
+   },
+   "quote_verified": null
+  },
+  {
+   "id": "MTOR-G02",
+   "section": "genetics",
+   "statement": "A 2026 druggable-genome-wide Mendelian randomization scan for aging identified five genes; MTOR was not among them.",
+   "source": {
+    "type": "article",
+    "key": "mr_druggable",
+    "pmid": "42005663",
+    "doi": "10.1002/hsr2.72044",
+    "citation": "Zhang Y et al. 2026, Health science reports",
+    "title": "Systematic Druggable Genome-Wide Analysis Identifies Therapeutic Targets for Aging: A Mendelian Randomization Study."
+   },
+   "quote": "MR analysis identified five potential druggable genes related to aging: ATP1B3, VKORC1, SLC5A11, HNRNPA1, and SMN2.",
+   "quote_verified": true,
+   "quote_location": "full text"
+  },
+  {
+   "id": "MTOR-G03",
+   "section": "genetics",
+   "statement": "Drug mechanisms with human genetic support are 2.6 times more likely to succeed in clinical development.",
+   "source": {
+    "type": "article",
+    "key": "minikel2024",
+    "pmid": "38632401",
+    "doi": "10.1038/s41586-024-07316-0",
+    "citation": "Minikel EV et al. 2024, Nature",
+    "title": "Refining the impact of genetic evidence on clinical success."
+   },
+   "quote": "We estimate the probability of success for drug mechanisms with genetic support is 2.6 times greater than those without.",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-M01",
+   "section": "modulation",
+   "statement": "In ChEMBL, sirolimus (approved 1999), temsirolimus (2007) and everolimus (2009) are annotated as FKBP1A inhibitors, not MTOR; MTOR (CHEMBL2842) lists 26 mechanism records led by perhexiline (max phase 4) and dactolisib, gedatolisib, ridaforolimus (phase 3).",
+   "source": {
+    "type": "dataset",
+    "name": "ChEMBL API",
+    "url": "https://www.ebi.ac.uk/chembl/api/data/",
+    "version": null,
+    "accessed": "2026-11-04"
+   },
+   "note": "integration gap",
+   "quote_verified": null
+  },
+  {
+   "id": "MTOR-M02",
+   "section": "modulation",
+   "statement": "DL001 is an FKBP12-dependent rapamycin analog 40x more selective for mTORC1 that inhibits mTORC1 in mice without impairing glucose homeostasis.",
+   "source": {
+    "type": "article",
+    "key": "schreiber2019",
+    "pmid": "31324799",
+    "doi": "10.1038/s41467-019-11174-0",
+    "citation": "Schreiber KH et al. 2019, Nature communications",
+    "title": "A novel rapamycin analog is highly selective for mTORC1 in vivo."
+   },
+   "quote": "DL001 inhibits mTORC1 signaling without impairing glucose homeostasis",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-M03",
+   "section": "modulation",
+   "statement": "Intermittent rapamycin dosing and the analogs everolimus/temsirolimus reduce the impact on glucose tolerance and the immune system in mice.",
+   "source": {
+    "type": "article",
+    "key": "arriola2016",
+    "pmid": "26463117",
+    "doi": "10.1111/acel.12405",
+    "citation": "Arriola Apelo SI et al. 2016, Aging cell",
+    "title": "Alternative rapamycin treatment regimens mitigate the impact of rapamycin on glucose homeostasis and the immune system."
+   },
+   "quote": "we identified an intermittent rapamycin dosing schedule with minimal effects on glucose tolerance",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-M04",
+   "section": "modulation",
+   "statement": "A third-generation bivalent mTOR inhibitor (RapaLink) exploits two juxtaposed binding pockets.",
+   "source": {
+    "type": "article",
+    "key": "rodrik2016",
+    "pmid": "27279227",
+    "doi": "10.1038/nature17963",
+    "citation": "Rodrik-Outmezguine VS et al. 2016, Nature",
+    "title": "Overcoming mTOR resistance mutations with a new-generation mTOR inhibitor."
+   },
+   "quote": "The third-generation mTOR inhibitor exploits the unique juxtaposition of two drug-binding pockets",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-M05",
+   "section": "modulation",
+   "statement": "Aeovian raised a $55M Series B (Dec 2025) for AV078, a CNS-penetrant selective mTORC1 inhibitor in Phase 2 for TSC-related refractory epilepsy; investors include Hevolution and Apollo Health Ventures.",
+   "source": {
+    "type": "web",
+    "name": "Aeovian Pharmaceuticals press release (Business Wire)",
+    "url": "https://www.businesswire.com/news/home/20251216261885/en/",
+    "accessed": "2026-11-04",
+    "date": "2025-12-16"
+   },
+   "quote_verified": null
+  },
+  {
+   "id": "MTOR-M06",
+   "section": "modulation",
+   "statement": "Cambrian Bio licensed selective rapalogs from Novartis (Feb 2022) and formed Tornado Therapeutics (CEO Joan Mannick) to develop them for aging-related conditions.",
+   "source": {
+    "type": "web",
+    "name": "Cambrian Biopharma press release (PR Newswire)",
+    "url": "https://www.prnewswire.com/news-releases/cambrian-biopharma-announces-licensing-agreement-to-develop-selective-mtor-inhibitors-301483200.html",
+    "accessed": "2026-11-04",
+    "date": "2022-02-16"
+   },
+   "quote_verified": null
+  },
+  {
+   "id": "MTOR-S01",
+   "section": "safety",
+   "statement": "Sirolimus label boxed warning: immunosuppression may increase susceptibility to infection and lymphoma/other malignancies.",
+   "source": {
+    "type": "dataset",
+    "name": "openFDA drug label: sirolimus",
+    "url": "https://api.fda.gov/drug/label.json",
+    "version": "effective 2024-04-30",
+    "accessed": "2026-11-04"
+   },
+   "quote": "Increased susceptibility to infection and the possible development of lymphoma and other malignancies may result from immunosuppression",
+   "quote_verified": true,
+   "quote_location": "FDA label text"
+  },
+  {
+   "id": "MTOR-S02",
+   "section": "safety",
+   "statement": "Most common (>=20%) adverse reactions with sirolimus in LAM include stomatitis, diarrhea, abdominal pain, nausea, nasopharyngitis, acne and hypercholesterolemia.",
+   "source": {
+    "type": "dataset",
+    "name": "openFDA drug label: sirolimus",
+    "url": "https://api.fda.gov/drug/label.json",
+    "version": "effective 2024-04-30",
+    "accessed": "2026-11-04"
+   },
+   "quote": "The most common (≥20%) adverse reactions observed with sirolimus in the clinical study for the treatment of LAM are",
+   "quote_verified": true,
+   "quote_location": "FDA label text"
+  },
+  {
+   "id": "MTOR-S03",
+   "section": "safety",
+   "statement": "Chronic rapamycin disrupts mTORC2 in vivo, which mediates hepatic insulin resistance.",
+   "source": {
+    "type": "article",
+    "key": "lamming2012",
+    "pmid": "22461615",
+    "doi": "10.1126/science.1215135",
+    "citation": "Lamming DW et al. 2012, Science (New York, N.Y.)",
+    "title": "Rapamycin-induced insulin resistance is mediated by mTORC2 loss and uncoupled from longevity."
+   },
+   "quote": "mTORC2 was required for the insulin-mediated suppression of hepatic gluconeogenesis",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-S04",
+   "section": "safety",
+   "statement": "Rapamycin from 9 months raised incidence of testicular degeneration and cataracts in mice.",
+   "source": {
+    "type": "article",
+    "key": "wilkinson2012",
+    "pmid": "22587563",
+    "doi": "10.1111/j.1474-9726.2012.00832.x",
+    "citation": "Wilkinson JE et al. 2012, Aging cell",
+    "title": "Rapamycin slows aging in mice."
+   },
+   "quote": "significantly higher incidence of testicular degeneration and cataracts",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-S05",
+   "section": "safety",
+   "statement": "One rapamycin dose in female mice shifted cancer toward aggressive hematopoietic cancers.",
+   "source": {
+    "type": "article",
+    "key": "bitto2016",
+    "pmid": "27549339",
+    "doi": "10.7554/elife.16351",
+    "citation": "Bitto A et al. 2016, eLife",
+    "title": "Transient rapamycin treatment can increase lifespan and healthspan in middle-aged mice."
+   },
+   "quote": "a striking shift in cancer prevalence toward aggressive hematopoietic cancers",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-S06",
+   "section": "safety",
+   "statement": "Sirolimus 1 mg/day for 8 weeks in adults aged 70-95 did not alter glucose or insulin measures; erythrocyte indices declined without clinical effect.",
+   "source": {
+    "type": "article",
+    "key": "kraig2018",
+    "pmid": "29408453",
+    "doi": "10.1016/j.exger.2017.12.026",
+    "citation": "Kraig E et al. 2018, Experimental gerontology",
+    "title": "A randomized control trial to establish the feasibility and safety of rapamycin treatment in an older human cohort: Immunological, physical performance, and cognitive effects."
+   },
+   "quote": "the OGTTs revealed no RAPA-induced change in blood glucose concentration, insulin secretion, and insulin sensitivity",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-S07",
+   "section": "safety",
+   "statement": "PEARL: adverse and serious adverse events were similar across placebo, 5 mg and 10 mg weekly arms over 48 weeks.",
+   "source": {
+    "type": "article",
+    "key": "pearl2025",
+    "pmid": "40188830",
+    "doi": "10.18632/aging.206235",
+    "citation": "Moel M et al. 2025, Aging",
+    "title": "Influence of rapamycin on safety and healthspan metrics after one year: PEARL trial results."
+   },
+   "quote": "Adverse and serious adverse events were similar across all groups.",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-S08",
+   "section": "safety",
+   "statement": "Among 333 off-label users, mouth ulceration was the only condition significantly more common than in non-users.",
+   "source": {
+    "type": "article",
+    "key": "kaeberlein2023",
+    "pmid": "37191826",
+    "doi": "10.1007/s11357-023-00818-1",
+    "citation": "Kaeberlein TL et al. 2023, GeroScience",
+    "title": "Evaluation of off-label rapamycin use to promote healthspan in 333 adults."
+   },
+   "quote": "The only condition that was significantly more common in rapamycin users was presence of mouth ulceration",
+   "quote_verified": true,
+   "quote_location": "full text"
+  },
+  {
+   "id": "MTOR-S09",
+   "section": "safety",
+   "statement": "Sirolimus 2 mg/day for 12 months in inclusion body myositis: serious adverse events 45% vs 27% with placebo.",
+   "source": {
+    "type": "article",
+    "key": "benveniste2021",
+    "pmid": "38273639",
+    "doi": "10.1016/s2665-9913(20)30280-0",
+    "citation": "Benveniste O et al. 2021, The Lancet. Rheumatology",
+    "title": "Sirolimus for treatment of patients with inclusion body myositis: a randomised, double-blind, placebo-controlled, proof-of-concept, phase 2b trial."
+   },
+   "quote": "Ten (45%) of 22 patients in the sirolimus group had a serious adverse event compared with six (27%) of 22 patients in the placebo group.",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-S10",
+   "section": "safety",
+   "statement": "Switching transplant recipients to sirolimus reduced new squamous-cell carcinomas (22% vs 39%), but 23% discontinued for adverse events.",
+   "source": {
+    "type": "article",
+    "key": "euvrard2012",
+    "pmid": "22830463",
+    "doi": "10.1056/nejmoa1204166",
+    "citation": "Euvrard S et al. 2012, The New England journal of medicine",
+    "title": "Sirolimus and secondary skin-cancer prevention in kidney transplantation."
+   },
+   "quote": "In the sirolimus group, 23% of patients discontinued the drug because of adverse events.",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-S11",
+   "section": "safety",
+   "statement": "Rapamycin blocked the essential-amino-acid-induced rise in human muscle protein synthesis.",
+   "source": {
+    "type": "article",
+    "key": "dickinson2011",
+    "pmid": "21430254",
+    "doi": "10.3945/jn.111.139485",
+    "citation": "Dickinson JM et al. 2011, The Journal of nutrition",
+    "title": "Mammalian target of rapamycin complex 1 activation is required for the stimulation of human skeletal muscle protein synthesis by essential amino acids."
+   },
+   "quote": "prior administration of rapamycin completely blocked the increase in muscle protein synthesis",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-T01",
+   "section": "clinical",
+   "statement": "Everolimus (RAD001) improved influenza vaccine response by about 20% in older volunteers.",
+   "source": {
+    "type": "article",
+    "key": "mannick2014",
+    "pmid": "25540326",
+    "doi": "10.1126/scitranslmed.3009892",
+    "citation": "Mannick JB et al. 2014, Science translational medicine",
+    "title": "mTOR inhibition improves immune function in the elderly."
+   },
+   "quote": "RAD001 enhanced the response to the influenza vaccine by about 20% at doses that were relatively well tolerated.",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-T02",
+   "section": "clinical",
+   "statement": "Low-dose BEZ235 + RAD001 for 6 weeks in 264 older adults was safe and reduced reported infections over a year (P = 0.001).",
+   "source": {
+    "type": "article",
+    "key": "mannick2018",
+    "pmid": "29997249",
+    "doi": "10.1126/scitranslmed.aaq1564",
+    "citation": "Mannick JB et al. 2018, Science translational medicine",
+    "title": "TORC1 inhibition enhances immune function and reduces infections in the elderly."
+   },
+   "quote": "decrease in the rate of infections reported by elderly subjects for a year after study drug initiation",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-T03",
+   "section": "clinical",
+   "statement": "Phase 2b: RTB101 10 mg daily reduced laboratory-confirmed respiratory infections (19% vs 28%, p = 0.02) in a prespecified pooled analysis.",
+   "source": {
+    "type": "article",
+    "key": "mannick2021",
+    "pmid": "33977284",
+    "doi": "10.1016/s2666-7568(21)00062-3",
+    "citation": "Mannick JB et al. 2021, The lancet. Healthy longevity",
+    "title": "Targeting the biology of ageing with mTOR inhibitors to improve immune function in older adults: phase 2b and phase 3 randomised trials."
+   },
+   "quote": "(34 [19%] of 176) compared with the pooled placebo group (50 [28%] of 180",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-T04",
+   "section": "clinical",
+   "statement": "Phase 3 (PROTECTOR 1, n = 1,024): RTB101 did not reduce clinically symptomatic respiratory illness (26% vs 25%, p = 0.65).",
+   "source": {
+    "type": "article",
+    "key": "mannick2021",
+    "pmid": "33977284",
+    "doi": "10.1016/s2666-7568(21)00062-3",
+    "citation": "Mannick JB et al. 2021, The lancet. Healthy longevity",
+    "title": "Targeting the biology of ageing with mTOR inhibitors to improve immune function in older adults: phase 2b and phase 3 randomised trials."
+   },
+   "quote": "RTB101 did not reduce the proportion of patients with clinically symptomatic respiratory illness",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-T05",
+   "section": "clinical",
+   "statement": "The phase 3 primary endpoint counted symptoms irrespective of laboratory confirmation; phase 3 excluded COPD and current smokers.",
+   "source": {
+    "type": "article",
+    "key": "mannick2021",
+    "pmid": "33977284",
+    "doi": "10.1016/s2666-7568(21)00062-3",
+    "citation": "Mannick JB et al. 2021, The lancet. Healthy longevity",
+    "title": "Targeting the biology of ageing with mTOR inhibitors to improve immune function in older adults: phase 2b and phase 3 randomised trials."
+   },
+   "quote": "irrespective of whether an infection was laboratory-confirmed",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-T06",
+   "section": "clinical",
+   "statement": "Authors' interpretation: trial endpoints and patient populations need refinement.",
+   "source": {
+    "type": "article",
+    "key": "mannick2021",
+    "pmid": "33977284",
+    "doi": "10.1016/s2666-7568(21)00062-3",
+    "citation": "Mannick JB et al. 2021, The lancet. Healthy longevity",
+    "title": "Targeting the biology of ageing with mTOR inhibitors to improve immune function in older adults: phase 2b and phase 3 randomised trials."
+   },
+   "quote": "Further refinement of clinical trial endpoints and patient populations might be required",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-T07",
+   "section": "clinical",
+   "statement": "resTORbio stopped RTB101 development for respiratory illness on 18 Nov 2019.",
+   "source": {
+    "type": "web",
+    "name": "Clinical Trials Arena: resTORbio stops RTB101 development",
+    "url": "https://www.clinicaltrialsarena.com/news/restorbio-stops-rtb101-development/",
+    "accessed": "2026-11-04",
+    "date": "2019-11-18"
+   },
+   "quote_verified": null
+  },
+  {
+   "id": "MTOR-T08",
+   "section": "clinical",
+   "statement": "resTORbio subsequently agreed a reverse merger with Adicet Bio (2020); RTB101 is not on Adicet's pipeline.",
+   "source": {
+    "type": "web",
+    "name": "Lifespan.io: resTORbio/Adicet Bio",
+    "url": "https://lifespan.io/organizations/restorbio-adicet-bio-inc/",
+    "accessed": "2026-11-04",
+    "date": null
+   },
+   "quote_verified": null
+  },
+  {
+   "id": "MTOR-T09",
+   "section": "clinical",
+   "statement": "PEARL: 114 participants completed 48 weeks (40 on 5 mg, 35 on 10 mg weekly, 39 placebo).",
+   "source": {
+    "type": "article",
+    "key": "pearl2025",
+    "pmid": "40188830",
+    "doi": "10.18632/aging.206235",
+    "citation": "Moel M et al. 2025, Aging",
+    "title": "Influence of rapamycin on safety and healthspan metrics after one year: PEARL trial results."
+   },
+   "quote": "A total of 114 participants completed the study and were included in data analysis.",
+   "quote_verified": true,
+   "quote_location": "full text"
+  },
+  {
+   "id": "MTOR-T10",
+   "section": "clinical",
+   "statement": "PEARL primary outcome (visceral adiposity) did not change; lean mass and pain improved in women on 10 mg.",
+   "source": {
+    "type": "article",
+    "key": "pearl2025",
+    "pmid": "40188830",
+    "doi": "10.18632/aging.206235",
+    "citation": "Moel M et al. 2025, Aging",
+    "title": "Influence of rapamycin on safety and healthspan metrics after one year: PEARL trial results."
+   },
+   "quote": "improved significantly for women using 10 mg rapamycin",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-T11",
+   "section": "clinical",
+   "statement": "In an AgelessRx retrospective analysis (preprint), compounded rapamycin produced ~28.7% of the blood level per mg of generic.",
+   "source": {
+    "type": "web",
+    "name": "Harinath et al., medRxiv 2024.08.12.24311432 (not peer-reviewed)",
+    "url": "https://medrxiv.org/content/10.1101/2024.08.12.24311432v1",
+    "accessed": "2026-11-04",
+    "date": null
+   },
+   "note": "preprint",
+   "quote_verified": null
+  },
+  {
+   "id": "MTOR-T12",
+   "section": "clinical",
+   "statement": "Topical rapamycin reduced p16INK4A (P = 0.008) and raised collagen VII in aged human skin.",
+   "source": {
+    "type": "article",
+    "key": "chung2019",
+    "pmid": "31761958",
+    "doi": "10.1007/s11357-019-00113-y",
+    "citation": "Chung CL et al. 2019, GeroScience",
+    "title": "Topical rapamycin reduces markers of senescence and aging in human skin: an exploratory, prospective, randomized trial."
+   },
+   "quote": "A significant (P = 0.008) reduction in p16INK4A protein levels",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-T13",
+   "section": "clinical",
+   "statement": "Intravitreal sirolimus for geographic atrophy showed no benefit and possible harm; treatment was suspended.",
+   "source": {
+    "type": "article",
+    "key": "petrou2015",
+    "pmid": "25525171",
+    "doi": "10.1167/iovs.14-15877",
+    "citation": "Petrou PA et al. 2014, Investigative ophthalmology & visual science",
+    "title": "Intravitreal sirolimus for the treatment of geographic atrophy: results of a phase I/II clinical trial."
+   },
+   "quote": "showed no evidence of treatment benefit and generally favored the untreated fellow eye",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-T14",
+   "section": "clinical",
+   "statement": "Sirolimus in inclusion body myositis missed its primary strength endpoint; a phase 3 (n = 140) is ongoing.",
+   "source": {
+    "type": "article",
+    "key": "benveniste2021",
+    "pmid": "38273639",
+    "doi": "10.1016/s2665-9913(20)30280-0",
+    "citation": "Benveniste O et al. 2021, The Lancet. Rheumatology",
+    "title": "Sirolimus for treatment of patients with inclusion body myositis: a randomised, double-blind, placebo-controlled, proof-of-concept, phase 2b trial."
+   },
+   "quote": "We observed no difference in the primary outcome",
+   "quote_verified": true,
+   "quote_location": "abstract"
+  },
+  {
+   "id": "MTOR-T15",
+   "section": "clinical",
+   "statement": "VIBRANT (Columbia): 5 mg weekly rapamycin vs placebo for 12 weeks in 50 women aged 38-45; ovarian reserve endpoints.",
+   "source": {
+    "type": "web",
+    "name": "NewYork-Presbyterian: pilot study evaluates weekly pill to slow ovarian aging",
+    "url": "https://www.nyp.org/advances/article/womens-health/pilot-study-evaluates-weekly-pill-to-slow-ovarian-aging-delay-menopause",
+    "accessed": "2026-11-04",
+    "date": "2023-05-23"
+   },
+   "nct": "NCT05836025",
+   "quote_verified": null
+  },
+  {
+   "id": "MTOR-T16",
+   "section": "clinical",
+   "statement": "Supernus' SPN-820 (NV-5138, an mTORC1 activator) failed a Phase 2b in treatment-resistant depression (2025).",
+   "source": {
+    "type": "web",
+    "name": "Fierce Biotech: Supernus depression candidate fails phase 2b",
+    "url": "https://www.fiercebiotech.com/biotech/options-shrink-supernus-depression-drug-candidate-after-failure-improve-symptoms-phase-2b",
+    "accessed": "2026-11-04",
+    "date": null
+   },
+   "quote_verified": null
+  }
+ ],
+ "trials": [
+  {
+   "nct": "NCT00891696",
+   "title": "Nutritional and Contractile Regulation of Muscle Growth",
+   "status": "COMPLETED",
+   "phase": "P1",
+   "start": "2009-04",
+   "sponsor": "The University of Texas Medical Branch, Galveston",
+   "n": 144,
+   "primary": "Muscle protein synthesis",
+   "interventions": [
+    "Rapamycin",
+    "Amino acid supplementation",
+    "Low-intensity resistance exercise",
+    "Sodium nitroprusside",
+    "Blood flow restriction cuff",
+    "Low-intensity resistance exercise"
+   ],
+   "results": false
+  },
+  {
+   "nct": "NCT01445548",
+   "title": "Sirolimus for Advanced Age-Related Macular Degeneration",
+   "status": "COMPLETED",
+   "phase": "P1/P2",
+   "start": "2011-09",
+   "sponsor": "National Eye Institute (NEI)",
+   "n": 6,
+   "primary": "Rate of Change in Area of Geographic Atrophy (GA), Based on Masked, Digital Grading of Fundus Photography by an External Reading Center, in ",
+   "interventions": [
+    "Sirolimus"
+   ],
+   "results": true
+  },
+  {
+   "nct": "NCT01649960",
+   "title": "Exercise and Low-Dose Rapamycin in Older Adults With CAD:Cardiac Rehabilitation And Rapamycin in Elderly (CARE) Trial",
+   "status": "COMPLETED",
+   "phase": "P1",
+   "start": "2012-08",
+   "sponsor": "Mayo Clinic",
+   "n": 13,
+   "primary": "Frailty",
+   "interventions": [
+    "Rapamycin"
+   ],
+   "results": false
+  },
+  {
+   "nct": "NCT02874924",
+   "title": "Effect of mTOR Inhibition and Other Metabolism Modulating Interventions on the Elderly",
+   "status": "COMPLETED",
+   "phase": "P2",
+   "start": "2016-06",
+   "sponsor": "The University of Texas Health Science Center at San Antonio",
+   "n": 34,
+   "primary": "Immunological Responses",
+   "interventions": [
+    "Rapamycin",
+    "Placebo",
+    "Rapamycin"
+   ],
+   "results": true
+  },
+  {
+   "nct": "NCT03072485",
+   "title": "Phase 1 Study of the Effects of Combining Topical FDA-approved Drugs on Age-related Pathways on the Skin of Healthy Volunteers",
+   "status": "COMPLETED",
+   "phase": "P1",
+   "start": "2017-03-01",
+   "sponsor": "Anne Chang",
+   "n": 10,
+   "primary": "Profile of gene transcript changes",
+   "interventions": [
+    "Sirolimus",
+    "Metformin",
+    "Diclofenac"
+   ],
+   "results": false
+  },
+  {
+   "nct": "NCT03103893",
+   "title": "Novel Compositions for Treating or Preventing Dermal Disorders",
+   "status": "COMPLETED",
+   "phase": "P1/P2",
+   "start": "2017-09-25",
+   "sponsor": "Drexel University",
+   "n": 36,
+   "primary": "Dermal thickness",
+   "interventions": [
+    "Rapamycin"
+   ],
+   "results": false
+  },
+  {
+   "nct": "NCT03373903",
+   "title": "Dose Finding Study to Determine if BEZ235 Alone or in Combination With RAD001 Decreases the Incidence of Respiratory Tract Infections in the Elderly",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "phase": "P2",
+   "start": "2017-11-15",
+   "sponsor": "Restorbio Inc.",
+   "n": 652,
+   "primary": "The percentage of subjects with 1 or more laboratory-confirmed RTIs through Week 16",
+   "interventions": [
+    "Placebo",
+    "BEZ235",
+    "BEZ235 plus everolimus (RAD001)"
+   ],
+   "results": false,
+   "status_note": "Registry lists ACTIVE_NOT_RECRUITING; results published (Mannick et al. 2021)."
+  },
+  {
+   "nct": "NCT04668352",
+   "title": "A Phase 3 Study to Determine if RTB101 Prevents Clinically Symptomatic Respiratory Illness in the Elderly",
+   "status": "COMPLETED",
+   "phase": "P3",
+   "start": "2019-04-15",
+   "sponsor": "Restorbio Inc.",
+   "n": 1024,
+   "primary": "Percentage of Subjects With Clinically Symptomatic Respiratory Illness",
+   "interventions": [
+    "Dactolisib",
+    "Placebo"
+   ],
+   "results": true
+  },
+  {
+   "nct": "NCT04139915",
+   "title": "Effect of RTB101 on Illness Associated With Respiratory Tract Infections in the Elderly",
+   "status": "WITHDRAWN",
+   "phase": "P3",
+   "start": "2019-10-21",
+   "sponsor": "Restorbio Inc.",
+   "n": 0,
+   "primary": "Percentage of subjects with clinically symptomatic respiratory illness",
+   "interventions": [
+    "Dactolisib",
+    "Placebo"
+   ],
+   "results": false
+  },
+  {
+   "nct": "NCT04409327",
+   "title": "Phase 2 Study to Determine if RTB101 Reduces the Severity of COVID-19 in Older Adults Residing in Nursing Homes",
+   "status": "TERMINATED",
+   "phase": "P2",
+   "start": "2020-07-11",
+   "sponsor": "Restorbio Inc.",
+   "n": 36,
+   "primary": "The percentage of subjects who develop laboratory-confirmed COVID-19: - with protocol-defined progressive symptoms OR - are hospitalized OR ",
+   "interventions": [
+    "RTB101",
+    "Placebo"
+   ],
+   "results": false
+  },
+  {
+   "nct": "NCT04584710",
+   "title": "A Phase 2 Study of RTB101 as COVID-19 Post-Exposure Prophylaxis in Older Adults",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "phase": "P2",
+   "start": "2020-10-13",
+   "sponsor": "Restorbio Inc.",
+   "n": 60,
+   "primary": "To determine the length of time from date of receipt of a positive SARS-CoV2 test result to date of first dose of study drug in asymptomatic",
+   "interventions": [
+    "RTB101",
+    "Placebo"
+   ],
+   "results": false
+  },
+  {
+   "nct": "NCT04488601",
+   "title": "Participatory Evaluation (of) Aging (With) Rapamycin (for) Longevity Study",
+   "status": "COMPLETED",
+   "phase": "P2",
+   "start": "2020-01-01",
+   "sponsor": "AgelessRx",
+   "n": 129,
+   "primary": "Changes in visceral fat as measured by dual-energy x-ray absorptiometry (DXA) scan",
+   "interventions": [
+    "Rapamycin",
+    "Placebo"
+   ],
+   "results": false
+  },
+  {
+   "nct": "NCT04200911",
+   "title": "Cognition, Age, and RaPamycin Effectiveness - DownregulatIon of thE mTor Pathway",
+   "status": "COMPLETED",
+   "phase": "EP1",
+   "start": "2020-06-01",
+   "sponsor": "The University of Texas Health Science Center at San Antonio",
+   "n": 10,
+   "primary": "Blood Brain Barrier Penetration of RAPA",
+   "interventions": [
+    "Rapamune"
+   ],
+   "results": true
+  },
+  {
+   "nct": "NCT04608448",
+   "title": "Topical-RAPA Use in Inflammation Reversal and Re-setting the Epigenetic Clock",
+   "status": "COMPLETED",
+   "phase": "EP1",
+   "start": "2021-04-28",
+   "sponsor": "The University of Texas Health Science Center at San Antonio",
+   "n": 22,
+   "primary": "Change in Epigenetic Markers",
+   "interventions": [
+    "Rapamycin Topical Ointment",
+    "Placebo"
+   ],
+   "results": true
+  },
+  {
+   "nct": "NCT05414292",
+   "title": "Impacts of Mechanistic Target of Rapamycin (mTOR) Inhibition on Aged Human Muscle (Rapamune)",
+   "status": "RECRUITING",
+   "phase": "NA",
+   "start": "2021-08-06",
+   "sponsor": "University of Nottingham",
+   "n": 16,
+   "primary": "Change in muscle mass from baseline",
+   "interventions": [
+    "Rapamune (sirolimus) 1Mg Tablet",
+    "Unilateral resistance exercise training"
+   ],
+   "results": false
+  },
+  {
+   "nct": "NCT04629495",
+   "title": "Rapamycin - Effects on Alzheimer's and Cognitive Health",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "phase": "P2",
+   "start": "2021-08-11",
+   "sponsor": "The University of Texas Health Science Center at San Antonio",
+   "n": 40,
+   "primary": "Number of adverse events",
+   "interventions": [
+    "Rapamycin",
+    "Placebo"
+   ],
+   "results": false
+  },
+  {
+   "nct": "NCT04742777",
+   "title": "Effect of mTOR Inhibition & Other Metabolism Modulating Interventions on the Elderly [SubStudy Rapa & cMRI to Evaluate Cardiac Function]",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "phase": "P2",
+   "start": "2022-02-01",
+   "sponsor": "The University of Texas Health Science Center at San Antonio",
+   "n": 20,
+   "primary": "Systolic Function",
+   "interventions": [
+    "rapamycin"
+   ],
+   "results": false
+  },
+  {
+   "nct": "NCT04996719",
+   "title": "Effect of Rapamycin to Improve Cardiac Function in Frail Older Adults",
+   "status": "COMPLETED",
+   "phase": "P1",
+   "start": "2022-05-24",
+   "sponsor": "Mayo Clinic",
+   "n": 24,
+   "primary": "Change cardiopulmonary reserve capacity by improving peak VO2 with rapamycin",
+   "interventions": [
+    "Rapamune"
+   ],
+   "results": false
+  },
+  {
+   "nct": "NCT04994561",
+   "title": "VIAging Deceleration Trial Using Metformin, Dasatinib, Rapamycin and Nutritional Supplements",
+   "status": "WITHDRAWN",
+   "phase": "P1",
+   "start": "2022-06",
+   "sponsor": "Vitality in Aging Research Group, Inc.",
+   "n": 0,
+   "primary": "Incidence of treatment-emergent adverse events as assessed by CTCAE v5.0",
+   "interventions": [
+    "Study Drugs and Nutritional Supplements"
+   ],
+   "results": false
+  },
+  {
+   "nct": "NCT04789070",
+   "title": "Phase III Trial of Sirolimus in IBM",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "phase": "P3",
+   "start": "2022-07-01",
+   "sponsor": "University of Kansas Medical Center",
+   "n": 140,
+   "primary": "Change in IBM Functional Rating Scale (IBM-FRS) from Baseline to Week 84",
+   "interventions": [
+    "Sirolimus",
+    "Placebo"
+   ],
+   "results": false
+  },
+  {
+   "nct": "NCT05835999",
+   "title": "Everolimus Aging Study",
+   "status": "COMPLETED",
+   "phase": "P2",
+   "start": "2023-03-24",
+   "sponsor": "University of Wisconsin, Madison",
+   "n": 106,
+   "primary": "Metabolic Function: Change in peripheral insulin sensitivity",
+   "interventions": [
+    "Everolimus 0.5 MG once per day",
+    "Everolimus 5 MG once per week",
+    "Placebo once per day",
+    "Placebo once per week"
+   ],
+   "results": false
+  },
+  {
+   "nct": "NCT06550271",
+   "title": "The Bioavailability of Compounded and Generic Rapamycin in Normative Aging Individuals",
+   "status": "COMPLETED",
+   "phase": "NA",
+   "start": "2023-04-25",
+   "sponsor": "AgelessRx",
+   "n": 67,
+   "primary": "define the relative bioavailability ratio between compounded rapamycin and generic rapamycin",
+   "interventions": [
+    "Rapamycin"
+   ],
+   "results": false
+  },
+  {
+   "nct": "NCT05836025",
+   "title": "Effect of Rapamycin in Ovarian Aging",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "phase": "P2",
+   "start": "2023-06-01",
+   "sponsor": "Columbia University",
+   "n": 50,
+   "primary": "Measure of Ovarian Reserve",
+   "interventions": [
+    "Rapamycin",
+    "Placebo"
+   ],
+   "results": false
+  },
+  {
+   "nct": "NCT06022068",
+   "title": "Evaluating Rapamycin Treatment in Alzheimer's Disease Using Positron Emission Tomography",
+   "status": "COMPLETED",
+   "phase": "P1/P2",
+   "start": "2023-09-01",
+   "sponsor": "Karolinska Institutet",
+   "n": 14,
+   "primary": "Change in cerebral glucose metabolism",
+   "interventions": [
+    "Sirolimus"
+   ],
+   "results": false
+  },
+  {
+   "nct": "NCT05949658",
+   "title": "Rapalog Pharmacology (RAP PAC) Study",
+   "status": "RECRUITING",
+   "phase": "P1",
+   "start": "2024-05-15",
+   "sponsor": "University of Wisconsin, Madison",
+   "n": 72,
+   "primary": "Dose Limited Toxicities (DLTs)",
+   "interventions": [
+    "Sirolimus",
+    "Everolimus"
+   ],
+   "results": false
+  },
+  {
+   "nct": "NCT06789900",
+   "title": "Everolimus and/or Exercise to Prevent Bone Loss in Postmenopausal Women",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "phase": "P2",
+   "start": "2024-10-14",
+   "sponsor": "Odense University Hospital",
+   "n": 136,
+   "primary": "Procollagen type 1 N-terminal propeptide (P1NP)",
+   "interventions": [
+    "Everolimus (Afinitor®)",
+    "Football Fitness Concept"
+   ],
+   "results": false
+  },
+  {
+   "nct": "NCT07354620",
+   "title": "A Pilot Study on Reverse Aging (The REVERSE Study)",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "phase": "EP1",
+   "start": "2025-02-15",
+   "sponsor": "The Christ Hospital",
+   "n": 52,
+   "primary": "Change in Biological Age from Baseline to End of Study based on Tru Diagnostic Tru Age OMICm Age test results.",
+   "interventions": [
+    "Rapamycin (Tablets)",
+    "Prolon diet"
+   ],
+   "results": false
+  },
+  {
+   "nct": "NCT07475546",
+   "title": "Combination Gerotherapeutic Interventions for Healthspan Improvement",
+   "status": "COMPLETED",
+   "phase": "P3",
+   "start": "2025-07-23",
+   "sponsor": "AgelessRx",
+   "n": 26,
+   "primary": "Change in cardiorespiratory fitness measured by maximal oxygen uptake (VO₂ max)",
+   "interventions": [
+    "Rapamycin",
+    "Naltrexone",
+    "Metformin",
+    "NAD+",
+    "GSH",
+    "Infinite Supplement",
+    "Placebo/control",
+    "B12",
+    "Intervention: Guided Meditation Program",
+    "Control: Podcast Listening Activity",
+    "Control: Standard Exercise Regimen",
+    "Intervention: Structured Exercise Program"
+   ],
+   "results": false
+  },
+  {
+   "nct": "NCT07191353",
+   "title": "Resistance Training and Rapamycin to Enhance Bone Formation in Postmenopausal Women",
+   "status": "RECRUITING",
+   "phase": "P2",
+   "start": "2025-10-20",
+   "sponsor": "Odense University Hospital",
+   "n": 148,
+   "primary": "P1NP",
+   "interventions": [
+    "Everolimus",
+    "Placebo",
+    "Resistance training"
+   ],
+   "results": false
+  },
+  {
+   "nct": "NCT06658093",
+   "title": "RESTOR: PK/PD mTORi Inhibition in Older Adults",
+   "status": "RECRUITING",
+   "phase": "EP1",
+   "start": "2026-03-04",
+   "sponsor": "The University of Texas Health Science Center at San Antonio",
+   "n": 194,
+   "primary": "Pharmacokinetics (PK) of mTOR inhibitor in blood",
+   "interventions": [
+    "Rapamycin",
+    "Everolimus",
+    "Placebo"
+   ],
+   "results": false
+  },
+  {
+   "nct": "NCT05237687",
+   "title": "The Role of Sirolimus in Preventing Functional Decline in Older Adults",
+   "status": "RECRUITING",
+   "phase": "P2",
+   "start": "2026-03-31",
+   "sponsor": "Irina Timofte",
+   "n": 10,
+   "primary": "Phenotypic/functional biomarkers of aging",
+   "interventions": [
+    "Sirolimus"
+   ],
+   "results": false
+  },
+  {
+   "nct": "NCT07587801",
+   "title": "Vaccination Response Modulation With a Targeted Rapamycin Protocol Study",
+   "status": "NOT_YET_RECRUITING",
+   "phase": "P2",
+   "start": "2026-05",
+   "sponsor": "Central Adelaide Local Health Network Incorporated",
+   "n": 60,
+   "primary": "Vaccine-specific functional T cell memory",
+   "interventions": [
+    "Sirolimus (RAPAMUNE)",
+    "Influenza vaccine (Sequiris Fluad Quad)",
+    "RSV vaccine (Pfizer Abrysvo)"
+   ],
+   "results": false
+  },
+  {
+   "nct": "NCT06727305",
+   "title": "MTOR Inhibitors in Older Adults",
+   "status": "RECRUITING",
+   "phase": "P1/P2",
+   "start": "2026-05-11",
+   "sponsor": "University of Texas Southwestern Medical Center",
+   "n": 60,
+   "primary": "Cmax for Sirolimus",
+   "interventions": [
+    "Sirolimus 0.5 Mg Oral Tablet",
+    "Sirolimus 1Mg Oral Tablet",
+    "Sirolimus 2 MG Oral Tablet",
+    "Everolimus 0.5 MG Oral Tablet",
+    "Everolimus 1 MG Oral Tablet",
+    "Everolimus 2 MG Oral Tablet"
+   ],
+   "results": false
+  },
+  {
+   "nct": "NCT06682767",
+   "title": "A Nutritional and Pharmacological Intervention for Body, Brain, and Longevity Effects (NIBBLE)",
+   "status": "NOT_YET_RECRUITING",
+   "phase": "P1/P2",
+   "start": "2026-11",
+   "sponsor": "Cedars-Sinai Medical Center",
+   "n": 60,
+   "primary": "Evaluate and compare the safety of an approximately 8-week FMD or low dose rapamycin intervention relative to a matched control group",
+   "interventions": [
+    "FMD1 (LNT22-017-1)",
+    "Rapamycin",
+    "Placebo"
+   ],
+   "results": false
+  },
+  {
+   "nct": "NCT07728175",
+   "title": "Effects of Sirolimus on Asymptomatic ApoE4 Carriers",
+   "status": "RECRUITING",
+   "phase": "P1",
+   "start": "2026-12-01",
+   "sponsor": "University of Missouri-Columbia",
+   "n": 225,
+   "primary": "Change in Cerebral Blood Flow as measured by MRI",
+   "interventions": [
+    "Sirolimus (rapamycin)",
+    "Placebo"
+   ],
+   "results": false
+  },
+  {
+   "nct": "NCT07092618",
+   "title": "Effectiveness of Alternative Therapies in Maintaining Weight Loss Achieved by GLP-1 Medications Post-Cessation",
+   "status": "RECRUITING",
+   "phase": "P2/P3",
+   "start": "2024-12-17",
+   "sponsor": "AgelessRx",
+   "n": 150,
+   "primary": "Evaluate the effectiveness of metformin in maintaining GLP1-induced weight loss in participants weaning off of Ozempic or Wegovy (or compoun",
+   "interventions": [
+    "Metformin",
+    "Rapamycin",
+    "Naltrexone",
+    "Vitamin C"
+   ],
+   "results": false
+  },
+  {
+   "nct": "NCT07054320",
+   "title": "Rapamycin and Infection-related Illness",
+   "status": "ACTIVE_NOT_RECRUITING",
+   "phase": "NA",
+   "start": "2025-08-06",
+   "sponsor": "Hoskinson Health and Wellness Clinic",
+   "n": 15,
+   "primary": "The incidence and severity of infectious disease or infection-related illness",
+   "interventions": [
+    "Observational procedures"
+   ],
+   "results": false
+  }
+ ],
+ "patent_families_screened": [
+  {
+   "publication": "TWI679976B",
+   "assignee": "Novartis",
+   "priority": "2013-11-13",
+   "title": "Low, immune enhancing, dose mTOR inhibitors and uses thereof"
+  },
+  {
+   "publication": "US12187746B2",
+   "assignee": "Revolution Medicines",
+   "priority": "2018-05-01",
+   "title": "C26-linked rapamycin analogs as mTOR inhibitors"
+  },
+  {
+   "publication": "CN112771054B",
+   "assignee": "Revolution Medicines",
+   "priority": "2018-05-01",
+   "title": "C40-, C28- and C32-linked rapamycin analogues as mTOR inhibitors"
+  },
+  {
+   "publication": "US20240131012A1",
+   "assignee": "Janssen Pharmaceutica",
+   "priority": "2019-12-05",
+   "title": "Rapamycin analogs and uses thereof"
+  },
+  {
+   "publication": "US20180258100A1",
+   "assignee": "M. A. Gregory (inventor)",
+   "priority": "2015-08-28",
+   "title": "Rapamycin analogs showing improved mTORC1 specificity"
+  },
+  {
+   "publication": "US20210052735A1",
+   "assignee": "The Regents of the University of California",
+   "priority": "2014-09-11",
+   "title": "mTORC1 inhibitors"
+  }
+ ],
+ "verification": {
+  "quotes_checked": 50,
+  "quotes_verified": 50,
+  "method": "verbatim substring match against source abstract/full text/label after whitespace normalization"
+ }
+}

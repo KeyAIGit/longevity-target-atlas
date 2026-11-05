@@ -1,0 +1,25 @@
+{
+ "retrieved": "2026-11-04",
+ "genes": 19299,
+ "tiers": {
+  "1": 136,
+  "2": 2964,
+  "3": 16199
+ },
+ "with_uniprot": 19279,
+ "with_gnomad": 18306,
+ "with_gtex": 19152,
+ "in_string_hc": 15891,
+ "with_tractability": 19231,
+ "tractability_counts": {
+  "no tractability evidence": 6849,
+  "antibody-accessible": 6512,
+  "small-molecule ligandable": 4200,
+  "approved drug": 962,
+  "clinical": 542,
+  "druggable family": 166
+ },
+ "dark_candidates_p_lt_1e-6": 97,
+ "string_genes": 15891,
+ "tier1_seeds_in_network": 135
+}
