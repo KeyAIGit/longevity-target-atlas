@@ -132,7 +132,7 @@ refreshes the data on the 1st of each month.
 
 - Dossiers on the Tier-1 targets with drugs in hand: IGF1R, GHR, AGTR1, PPARG, SIRT1, FOXO3, KL,
   CDKN2A and TERT.
-- Expert review of each dossier, with reviewers credited by name.
+- Expert review of each dossier, with reviewers credited by name ([how it works](docs/expert-review.md)).
 - A versioned DOI for every major release.
 
 ## Work with us
@@ -140,8 +140,8 @@ refreshes the data on the 1st of each month.
 - **Need a dossier on your target?** [Request one](https://github.com/KeyAIGit/longevity-target-atlas/issues/new?template=dossier-request.yml).
 - **Using the atlas in a company or an investment process?** Take a
   [commercial license](https://github.com/KeyAIGit/longevity-target-atlas/issues/new?template=commercial-license.yml).
-- **Found an error, or work in the field?** [Send a correction or review a dossier](https://github.com/KeyAIGit/longevity-target-atlas/issues/new?template=correction.yml);
-  reviewers are credited.
+- **Work on one of these targets?** [Review its dossier](https://github.com/KeyAIGit/longevity-target-atlas/issues/new?template=expert-review.yml);
+  reviewers are credited by name. Found a single error? [Send a correction](https://github.com/KeyAIGit/longevity-target-atlas/issues/new?template=correction.yml).
 
 ## License and citation
 

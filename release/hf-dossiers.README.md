@@ -63,8 +63,8 @@ gene are in [`{{HF_OWNER}}/longevity-target-atlas-data`](https://huggingface.co/
 ## Request a dossier
 
 Need one on your target? Open a [dossier request]({{GH}}/issues/new?template=dossier-request.yml).
-Researchers who review a dossier are credited in it; use the
-[correction form]({{GH}}/issues/new?template=correction.yml).
+Researchers who [review a dossier]({{GH}}/issues/new?template=expert-review.yml) are credited in it by name;
+single errors go through the [correction form]({{GH}}/issues/new?template=correction.yml).
 
 ## License
 

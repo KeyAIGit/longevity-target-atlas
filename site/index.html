@@ -117,10 +117,10 @@ claims = pd.read_parquet(base + "claims.parquet")  # every sourced claim in the 
   <p><b>Evidence score</b> = GenAge human [0.5 + 3·human link + 2·mammal + 1·model + 0.5·cell + 0.5·functional] + Open Genes confidence [0.5–4] + 1·LongevityMap significant + 0.5·CellAge. Tier 1: score ≥ 3.5 · Tier 2: &gt; 0 · Tier 3: 0. <b>Network prior</b>: −log10 p of the enrichment of Tier-1 genes among a gene's STRING v12 partners (score ≥ 700). Full protocol, code and every source on <a href="https://github.com/KeyAIGit/longevity-target-atlas">GitHub</a>.</p>
   <p><b>Dossiers</b> store every factual statement as a claim naming its source; verbatim quotes are checked automatically against the source, and a release requires every quote to verify.</p>
   <p><b>License.</b> Code: Apache-2.0. Atlas content: CC BY-NC 4.0 — free for academic and non-profit use; companies and investors need a <a href="https://github.com/KeyAIGit/longevity-target-atlas/issues/new?template=commercial-license.yml">commercial license</a>. Facts from HGNC, UniProt, gnomAD, GTEx, STRING, HAGR, Open Genes, Open Targets, ChEMBL, Europe PMC, ClinicalTrials.gov and openFDA remain under their sources' terms.</p>
-  <p class="note">Not peer-reviewed; expert review of the dossiers is pending. Not medical advice.</p>
+  <p class="note">Not peer-reviewed; expert review of the dossiers is pending. Not medical advice. Researchers who work on a target can <a href="https://github.com/KeyAIGit/longevity-target-atlas/issues/new?template=expert-review.yml">review its dossier</a> and are credited by name.</p>
 </section>
 
-<footer>Longevity Target Atlas · <a href="https://github.com/KeyAIGit/longevity-target-atlas/blob/main/CITATION.cff">Cite</a> · <a href="https://github.com/KeyAIGit/longevity-target-atlas/issues/new?template=correction.yml">Report an error or review a dossier</a></footer>
+<footer>Longevity Target Atlas · <a href="https://github.com/KeyAIGit/longevity-target-atlas/blob/main/CITATION.cff">Cite</a> · <a href="https://github.com/KeyAIGit/longevity-target-atlas/issues/new?template=correction.yml">Report an error</a> · <a href="https://github.com/KeyAIGit/longevity-target-atlas/issues/new?template=expert-review.yml">Review a dossier</a></footer>
 </div>
 
 <script>
