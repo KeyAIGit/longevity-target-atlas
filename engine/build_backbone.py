@@ -4,6 +4,10 @@ tiers, a network prior, and a short computed card.
 Usage: python engine/build_backbone.py RAW_DIR OUT_DIR
 Inputs come from engine/fetch_backbone_sources.py. Outputs: genes.parquet, genes.csv,
 cards.parquet, dark_genome_candidates.csv, tier1.csv, summary.json.
+
+Open Genes publishes no data licence, so its per-gene confidence level is used only as an
+input to the evidence score and is not written to any output; outputs record only whether a
+gene is listed in Open Genes (`opengenes_listed`).
 """
 import csv, gzip, json, math, re, sys, time, pathlib, collections
 import numpy as np
@@ -252,7 +256,7 @@ def card(r):
     if isinstance(r.genage_human_why, str):
         ev.append(f"GenAge human (evidence: {r.genage_human_why.replace(',', ', ')})")
     if isinstance(r.opengenes_confidence, str):
-        ev.append(f"Open Genes confidence: {r.opengenes_confidence}")
+        ev.append("listed in Open Genes")
     if r.longevitymap_significant:
         ev.append(f"LongevityMap: {r.longevitymap_significant} significant association(s)")
     if isinstance(r.cellage_effect, str):
@@ -265,8 +269,7 @@ def card(r):
            f"expressed (>=1 TPM) in {int(r.expr_n_tissues_ge1)}/54 tissues; specificity tau {r.expr_tau}") if isinstance(r.expr_max_tissue, str) else "not in GTEx v8"
     lines = [
         f"# {r.symbol} — {r['name']}",
-        f"{r.hgnc_id} · Ensembl {r.ensembl_gene_id} · UniProt {r.uniprot_acc or '—'} · {r.location} · Tier {r.tier} computed card (not yet curated)",
-        "",
+        f"{r.hgnc_id} · Ensembl {r.ensembl_gene_id} · UniProt {r.uniprot_acc or '—'} · {r.location} · Tier {r.tier} computed card",
         f"**Function (UniProt).** {first_sentences(r.function) or 'No curated function in Swiss-Prot.'}",
         f"**Aging evidence.** {ev_txt}. Evidence score {r.aging_evidence_score}.",
         f"**Network prior.** {net}.",
@@ -277,14 +280,16 @@ def card(r):
     if isinstance(r.diseases, str):
         lines.append(f"**Disease links (UniProt).** {r.diseases}.")
     lines.append(f"_Sources: HGNC, UniProt, gnomAD v2.1.1, GTEx v8, STRING v12, HAGR, Open Genes, Open Targets; retrieved {RETRIEVED}._")
-    return "\n".join(lines)
+    return "\n\n".join(lines)  # one paragraph per field when rendered as Markdown
 
 g["card_md"] = g.apply(card, axis=1)
 
 # ---------- 9. Outputs ----------
 g = g.sort_values(["tier", "aging_evidence_score", "net_prior"], ascending=[True, False, False]).reset_index(drop=True)
+g["opengenes_listed"] = g.opengenes_confidence.notna()
+g = g.drop(columns=["opengenes_confidence"])  # no data licence published by Open Genes: not redistributed
 g.drop(columns=["card_md"]).to_parquet(OUT / "genes.parquet", index=False)
-keep = ["hgnc_id", "symbol", "name", "tier", "aging_evidence_score", "genage_human_why", "opengenes_confidence",
+keep = ["hgnc_id", "symbol", "name", "tier", "aging_evidence_score", "genage_human_why", "opengenes_listed",
         "longevitymap_significant", "cellage_effect", "net_degree_hc", "net_tier1_neighbors", "net_enrichment", "net_prior",
         "loeuf", "pli", "expr_max_tissue", "expr_max_tpm", "tractability", "ensembl_gene_id", "uniprot_acc"]
 g[keep].to_csv(OUT / "genes.csv", index=False)

@@ -222,7 +222,7 @@ claim("T16", "clinical", "Supernus' SPN-820 (NV-5138, an mTORC1 activator) faile
       web("Fierce Biotech: Supernus depression candidate fails phase 2b", "https://www.fiercebiotech.com/biotech/options-shrink-supernus-depression-drug-candidate-after-failure-improve-symptoms-phase-2b"))
 
 # ---- registry ----
-trials = json.load(open(D / "trials_curated.json"))
+trials = json.load(open(ROOT / "curated" / "trials_curated.json"))
 for t in trials:
     if t["nct"] == "NCT03373903":
         t["status_note"] = "Registry lists ACTIVE_NOT_RECRUITING; results published (Mannick et al. 2021)."

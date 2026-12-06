@@ -1,19 +1,19 @@
 {
- "retrieved": "2026-11-04",
- "genes": 19299,
+ "retrieved": "2026-12-06",
+ "genes": 19300,
  "tiers": {
   "1": 136,
   "2": 2964,
-  "3": 16199
+  "3": 16200
  },
- "with_uniprot": 19279,
- "with_gnomad": 18306,
- "with_gtex": 19152,
+ "with_uniprot": 19281,
+ "with_gnomad": 18307,
+ "with_gtex": 19154,
  "in_string_hc": 15891,
- "with_tractability": 19231,
+ "with_tractability": 19233,
  "tractability_counts": {
-  "no tractability evidence": 6849,
-  "antibody-accessible": 6512,
+  "no tractability evidence": 6850,
+  "antibody-accessible": 6513,
   "small-molecule ligandable": 4200,
   "approved drug": 962,
   "clinical": 542,
