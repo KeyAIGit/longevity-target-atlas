@@ -23,7 +23,7 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 240
     env:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
     steps:
@@ -52,6 +52,8 @@ jobs:
           python -m playwright install --with-deps chromium
 
       - name: Build the release
+        env:
+          EPMC_WORKERS: "12"  # Europe PMC answers slowly but in parallel
         run: bash scripts/release.sh "$TAG"
 
       - name: Keep the build as a workflow artifact

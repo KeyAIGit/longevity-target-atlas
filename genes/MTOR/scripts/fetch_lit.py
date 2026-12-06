@@ -1,5 +1,6 @@
 """Resolve key MTOR/aging papers via Europe PMC and store metadata + abstracts."""
 import json, sys, time, pathlib, requests
+from concurrent.futures import ThreadPoolExecutor
 
 D = pathlib.Path(__file__).resolve().parent.parent / "data"
 S = requests.Session()
@@ -68,8 +69,11 @@ def fetch(q):
 
 out = {}
 keys = sys.argv[1:] or list(PAPERS)
+# Europe PMC answers slowly but in parallel: fetch all papers at once, then record them in order
+with ThreadPoolExecutor(max_workers=8) as ex:
+    hits = dict(zip(keys, ex.map(lambda k: fetch(PAPERS[k]), keys)))
 for k in keys:
-    hit = fetch(PAPERS[k])
+    hit = hits[k]
     if not hit:
         out[k] = None
         print(f"!! {k}: no hit")
