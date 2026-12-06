@@ -116,7 +116,7 @@ def get_gene(gene: str) -> dict:
 
 
 @mcp.tool()
-def search_genes(tier: str = "1", tractability: str = "any", min_evidence_score: float = 0.0,
+def search_genes(tier: int | str = "1", tractability: str = "any", min_evidence_score: float = 0.0,
                  name_contains: str = "", sort_by: str = "aging_evidence_score", limit: int = 25) -> list:
     """Search and rank genes in the Longevity Target Atlas.
 
