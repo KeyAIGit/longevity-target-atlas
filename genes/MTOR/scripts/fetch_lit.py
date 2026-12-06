@@ -1,5 +1,5 @@
 """Resolve key MTOR/aging papers via Europe PMC and store metadata + abstracts."""
-import json, sys, pathlib, requests
+import json, sys, time, pathlib, requests
 
 D = pathlib.Path(__file__).resolve().parent.parent / "data"
 S = requests.Session()
@@ -47,12 +47,24 @@ PAPERS = {
  "rodrik2016": 'TITLE:"Overcoming mTOR resistance mutations with a new-generation mTOR inhibitor"',
  "sks2013": 'TITLE:"Smith-Kingsmore" OR (TITLE:"MTOR" AND TITLE:"megalencephaly" AND AUTH:"Smith LD")',
  "benveniste2021": 'TITLE:"Sirolimus for treatment of patients with inclusion body myositis"',
+ "minikel2024": "EXT_ID:38632401 AND SRC:MED",
+ "ivimeycook2025": "EXT_ID:40532901 AND SRC:MED",
+ "mr_druggable": "EXT_ID:42005663 AND SRC:MED",
+ "hagr2023": 'TITLE:"Human Ageing Genomic Resources: updates on key databases in ageing research"',
+ "lelegren2016": 'TITLE:"Pharmaceutical inhibition of mTOR in the common marmoset"',
 }
 
 def fetch(q):
-    r = S.get(API, params={"query": q, "format": "json", "resultType": "core", "pageSize": 3}, timeout=60)
-    res = r.json().get("resultList", {}).get("result", [])
-    return res[0] if res else None
+    for attempt in range(6):
+        try:
+            r = S.get(API, params={"query": q, "format": "json", "resultType": "core", "pageSize": 3}, timeout=120)
+            r.raise_for_status()
+            res = r.json().get("resultList", {}).get("result", [])
+            return res[0] if res else None
+        except Exception as e:  # noqa: BLE001  (Europe PMC is occasionally slow; retry with backoff)
+            print(f"  retry {attempt + 1} ({e.__class__.__name__})")
+            time.sleep(10 * (attempt + 1))
+    raise SystemExit(f"Europe PMC unreachable for query: {q}")
 
 out = {}
 keys = sys.argv[1:] or list(PAPERS)

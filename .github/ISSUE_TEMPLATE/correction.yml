@@ -1,0 +1,31 @@
+name: Correction or expert review
+description: Report an error, a missing study or a grade you disagree with.
+title: "Correction: "
+labels: ["correction"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Gene and claim or grade
+      description: For example MTOR-E07, or "MTOR human genetics grade".
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: What is wrong or missing
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: PMID, DOI, dataset version or URL that supports the change.
+    validations:
+      required: true
+  - type: checkboxes
+    id: reviewer
+    attributes:
+      label: Reviewer credit
+      options:
+        - label: I am a researcher in this area and would like to be credited as a reviewer of this dossier.

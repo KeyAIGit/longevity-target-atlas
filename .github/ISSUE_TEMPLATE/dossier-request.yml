@@ -1,0 +1,34 @@
+name: Request a gene dossier
+description: Ask for a deep dossier on a target that matters to you.
+title: "Dossier request: "
+labels: ["dossier-request"]
+body:
+  - type: input
+    id: genes
+    attributes:
+      label: Gene(s)
+      description: HGNC symbols or IDs, comma-separated.
+      placeholder: "FOXO3, KL, HGNC:6344"
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Decision you need to make
+      description: For example, whether to start a program, license an asset or design an experiment.
+    validations:
+      required: true
+  - type: dropdown
+    id: use
+    attributes:
+      label: Intended use
+      options:
+        - Academic or non-profit research
+        - Company or investor (commercial license needed)
+        - Personal interest
+    validations:
+      required: true
+  - type: input
+    id: deadline
+    attributes:
+      label: When do you need it?

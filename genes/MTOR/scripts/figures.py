@@ -174,7 +174,7 @@ fig.savefig(F / "fig5_protector.svg")
 plt.close(fig)
 
 # ---------- Figure 6: timeline of aging-intent trials ----------
-trials = json.load(open(D / "trials_curated.json"))
+trials = json.load(open(ROOT / "curated" / "trials_curated.json"))
 # Registry status is stale for the resTORbio phase 2b (results published: Mannick et al. 2021)
 for t in trials:
     if t["nct"] == "NCT03373903":

@@ -1,0 +1,575 @@
+[
+ {
+  "nct": "NCT00891696",
+  "title": "Nutritional and Contractile Regulation of Muscle Growth",
+  "status": "COMPLETED",
+  "phase": "P1",
+  "start": "2009-04",
+  "sponsor": "The University of Texas Medical Branch, Galveston",
+  "n": 144,
+  "primary": "Muscle protein synthesis",
+  "interventions": [
+   "Rapamycin",
+   "Amino acid supplementation",
+   "Low-intensity resistance exercise",
+   "Sodium nitroprusside",
+   "Blood flow restriction cuff",
+   "Low-intensity resistance exercise"
+  ],
+  "results": false
+ },
+ {
+  "nct": "NCT01445548",
+  "title": "Sirolimus for Advanced Age-Related Macular Degeneration",
+  "status": "COMPLETED",
+  "phase": "P1/P2",
+  "start": "2011-09",
+  "sponsor": "National Eye Institute (NEI)",
+  "n": 6,
+  "primary": "Rate of Change in Area of Geographic Atrophy (GA), Based on Masked, Digital Grading of Fundus Photography by an External Reading Center, in ",
+  "interventions": [
+   "Sirolimus"
+  ],
+  "results": true
+ },
+ {
+  "nct": "NCT01649960",
+  "title": "Exercise and Low-Dose Rapamycin in Older Adults With CAD:Cardiac Rehabilitation And Rapamycin in Elderly (CARE) Trial",
+  "status": "COMPLETED",
+  "phase": "P1",
+  "start": "2012-08",
+  "sponsor": "Mayo Clinic",
+  "n": 13,
+  "primary": "Frailty",
+  "interventions": [
+   "Rapamycin"
+  ],
+  "results": false
+ },
+ {
+  "nct": "NCT02874924",
+  "title": "Effect of mTOR Inhibition and Other Metabolism Modulating Interventions on the Elderly",
+  "status": "COMPLETED",
+  "phase": "P2",
+  "start": "2016-06",
+  "sponsor": "The University of Texas Health Science Center at San Antonio",
+  "n": 34,
+  "primary": "Immunological Responses",
+  "interventions": [
+   "Rapamycin",
+   "Placebo",
+   "Rapamycin"
+  ],
+  "results": true
+ },
+ {
+  "nct": "NCT03072485",
+  "title": "Phase 1 Study of the Effects of Combining Topical FDA-approved Drugs on Age-related Pathways on the Skin of Healthy Volunteers",
+  "status": "COMPLETED",
+  "phase": "P1",
+  "start": "2017-03-01",
+  "sponsor": "Anne Chang",
+  "n": 10,
+  "primary": "Profile of gene transcript changes",
+  "interventions": [
+   "Sirolimus",
+   "Metformin",
+   "Diclofenac"
+  ],
+  "results": false
+ },
+ {
+  "nct": "NCT03103893",
+  "title": "Novel Compositions for Treating or Preventing Dermal Disorders",
+  "status": "COMPLETED",
+  "phase": "P1/P2",
+  "start": "2017-09-25",
+  "sponsor": "Drexel University",
+  "n": 36,
+  "primary": "Dermal thickness",
+  "interventions": [
+   "Rapamycin"
+  ],
+  "results": false
+ },
+ {
+  "nct": "NCT03373903",
+  "title": "Dose Finding Study to Determine if BEZ235 Alone or in Combination With RAD001 Decreases the Incidence of Respiratory Tract Infections in the Elderly",
+  "status": "ACTIVE_NOT_RECRUITING",
+  "phase": "P2",
+  "start": "2017-11-15",
+  "sponsor": "Restorbio Inc.",
+  "n": 652,
+  "primary": "The percentage of subjects with 1 or more laboratory-confirmed RTIs through Week 16",
+  "interventions": [
+   "Placebo",
+   "BEZ235",
+   "BEZ235 plus everolimus (RAD001)"
+  ],
+  "results": false
+ },
+ {
+  "nct": "NCT04668352",
+  "title": "A Phase 3 Study to Determine if RTB101 Prevents Clinically Symptomatic Respiratory Illness in the Elderly",
+  "status": "COMPLETED",
+  "phase": "P3",
+  "start": "2019-04-15",
+  "sponsor": "Restorbio Inc.",
+  "n": 1024,
+  "primary": "Percentage of Subjects With Clinically Symptomatic Respiratory Illness",
+  "interventions": [
+   "Dactolisib",
+   "Placebo"
+  ],
+  "results": true
+ },
+ {
+  "nct": "NCT04139915",
+  "title": "Effect of RTB101 on Illness Associated With Respiratory Tract Infections in the Elderly",
+  "status": "WITHDRAWN",
+  "phase": "P3",
+  "start": "2019-10-21",
+  "sponsor": "Restorbio Inc.",
+  "n": 0,
+  "primary": "Percentage of subjects with clinically symptomatic respiratory illness",
+  "interventions": [
+   "Dactolisib",
+   "Placebo"
+  ],
+  "results": false
+ },
+ {
+  "nct": "NCT04409327",
+  "title": "Phase 2 Study to Determine if RTB101 Reduces the Severity of COVID-19 in Older Adults Residing in Nursing Homes",
+  "status": "TERMINATED",
+  "phase": "P2",
+  "start": "2020-07-11",
+  "sponsor": "Restorbio Inc.",
+  "n": 36,
+  "primary": "The percentage of subjects who develop laboratory-confirmed COVID-19: - with protocol-defined progressive symptoms OR - are hospitalized OR ",
+  "interventions": [
+   "RTB101",
+   "Placebo"
+  ],
+  "results": false
+ },
+ {
+  "nct": "NCT04584710",
+  "title": "A Phase 2 Study of RTB101 as COVID-19 Post-Exposure Prophylaxis in Older Adults",
+  "status": "ACTIVE_NOT_RECRUITING",
+  "phase": "P2",
+  "start": "2020-10-13",
+  "sponsor": "Restorbio Inc.",
+  "n": 60,
+  "primary": "To determine the length of time from date of receipt of a positive SARS-CoV2 test result to date of first dose of study drug in asymptomatic",
+  "interventions": [
+   "RTB101",
+   "Placebo"
+  ],
+  "results": false
+ },
+ {
+  "nct": "NCT04488601",
+  "title": "Participatory Evaluation (of) Aging (With) Rapamycin (for) Longevity Study",
+  "status": "COMPLETED",
+  "phase": "P2",
+  "start": "2020-01-01",
+  "sponsor": "AgelessRx",
+  "n": 129,
+  "primary": "Changes in visceral fat as measured by dual-energy x-ray absorptiometry (DXA) scan",
+  "interventions": [
+   "Rapamycin",
+   "Placebo"
+  ],
+  "results": false
+ },
+ {
+  "nct": "NCT04200911",
+  "title": "Cognition, Age, and RaPamycin Effectiveness - DownregulatIon of thE mTor Pathway",
+  "status": "COMPLETED",
+  "phase": "EP1",
+  "start": "2020-06-01",
+  "sponsor": "The University of Texas Health Science Center at San Antonio",
+  "n": 10,
+  "primary": "Blood Brain Barrier Penetration of RAPA",
+  "interventions": [
+   "Rapamune"
+  ],
+  "results": true
+ },
+ {
+  "nct": "NCT04608448",
+  "title": "Topical-RAPA Use in Inflammation Reversal and Re-setting the Epigenetic Clock",
+  "status": "COMPLETED",
+  "phase": "EP1",
+  "start": "2021-04-28",
+  "sponsor": "The University of Texas Health Science Center at San Antonio",
+  "n": 22,
+  "primary": "Change in Epigenetic Markers",
+  "interventions": [
+   "Rapamycin Topical Ointment",
+   "Placebo"
+  ],
+  "results": true
+ },
+ {
+  "nct": "NCT05414292",
+  "title": "Impacts of Mechanistic Target of Rapamycin (mTOR) Inhibition on Aged Human Muscle (Rapamune)",
+  "status": "RECRUITING",
+  "phase": "NA",
+  "start": "2021-08-06",
+  "sponsor": "University of Nottingham",
+  "n": 16,
+  "primary": "Change in muscle mass from baseline",
+  "interventions": [
+   "Rapamune (sirolimus) 1Mg Tablet",
+   "Unilateral resistance exercise training"
+  ],
+  "results": false
+ },
+ {
+  "nct": "NCT04629495",
+  "title": "Rapamycin - Effects on Alzheimer's and Cognitive Health",
+  "status": "ACTIVE_NOT_RECRUITING",
+  "phase": "P2",
+  "start": "2021-08-11",
+  "sponsor": "The University of Texas Health Science Center at San Antonio",
+  "n": 40,
+  "primary": "Number of adverse events",
+  "interventions": [
+   "Rapamycin",
+   "Placebo"
+  ],
+  "results": false
+ },
+ {
+  "nct": "NCT04742777",
+  "title": "Effect of mTOR Inhibition & Other Metabolism Modulating Interventions on the Elderly [SubStudy Rapa & cMRI to Evaluate Cardiac Function]",
+  "status": "ACTIVE_NOT_RECRUITING",
+  "phase": "P2",
+  "start": "2022-02-01",
+  "sponsor": "The University of Texas Health Science Center at San Antonio",
+  "n": 20,
+  "primary": "Systolic Function",
+  "interventions": [
+   "rapamycin"
+  ],
+  "results": false
+ },
+ {
+  "nct": "NCT04996719",
+  "title": "Effect of Rapamycin to Improve Cardiac Function in Frail Older Adults",
+  "status": "COMPLETED",
+  "phase": "P1",
+  "start": "2022-05-24",
+  "sponsor": "Mayo Clinic",
+  "n": 24,
+  "primary": "Change cardiopulmonary reserve capacity by improving peak VO2 with rapamycin",
+  "interventions": [
+   "Rapamune"
+  ],
+  "results": false
+ },
+ {
+  "nct": "NCT04994561",
+  "title": "VIAging Deceleration Trial Using Metformin, Dasatinib, Rapamycin and Nutritional Supplements",
+  "status": "WITHDRAWN",
+  "phase": "P1",
+  "start": "2022-06",
+  "sponsor": "Vitality in Aging Research Group, Inc.",
+  "n": 0,
+  "primary": "Incidence of treatment-emergent adverse events as assessed by CTCAE v5.0",
+  "interventions": [
+   "Study Drugs and Nutritional Supplements"
+  ],
+  "results": false
+ },
+ {
+  "nct": "NCT04789070",
+  "title": "Phase III Trial of Sirolimus in IBM",
+  "status": "ACTIVE_NOT_RECRUITING",
+  "phase": "P3",
+  "start": "2022-07-01",
+  "sponsor": "University of Kansas Medical Center",
+  "n": 140,
+  "primary": "Change in IBM Functional Rating Scale (IBM-FRS) from Baseline to Week 84",
+  "interventions": [
+   "Sirolimus",
+   "Placebo"
+  ],
+  "results": false
+ },
+ {
+  "nct": "NCT05835999",
+  "title": "Everolimus Aging Study",
+  "status": "COMPLETED",
+  "phase": "P2",
+  "start": "2023-03-24",
+  "sponsor": "University of Wisconsin, Madison",
+  "n": 106,
+  "primary": "Metabolic Function: Change in peripheral insulin sensitivity",
+  "interventions": [
+   "Everolimus 0.5 MG once per day",
+   "Everolimus 5 MG once per week",
+   "Placebo once per day",
+   "Placebo once per week"
+  ],
+  "results": false
+ },
+ {
+  "nct": "NCT06550271",
+  "title": "The Bioavailability of Compounded and Generic Rapamycin in Normative Aging Individuals",
+  "status": "COMPLETED",
+  "phase": "NA",
+  "start": "2023-04-25",
+  "sponsor": "AgelessRx",
+  "n": 67,
+  "primary": "define the relative bioavailability ratio between compounded rapamycin and generic rapamycin",
+  "interventions": [
+   "Rapamycin"
+  ],
+  "results": false
+ },
+ {
+  "nct": "NCT05836025",
+  "title": "Effect of Rapamycin in Ovarian Aging",
+  "status": "ACTIVE_NOT_RECRUITING",
+  "phase": "P2",
+  "start": "2023-06-01",
+  "sponsor": "Columbia University",
+  "n": 50,
+  "primary": "Measure of Ovarian Reserve",
+  "interventions": [
+   "Rapamycin",
+   "Placebo"
+  ],
+  "results": false
+ },
+ {
+  "nct": "NCT06022068",
+  "title": "Evaluating Rapamycin Treatment in Alzheimer's Disease Using Positron Emission Tomography",
+  "status": "COMPLETED",
+  "phase": "P1/P2",
+  "start": "2023-09-01",
+  "sponsor": "Karolinska Institutet",
+  "n": 14,
+  "primary": "Change in cerebral glucose metabolism",
+  "interventions": [
+   "Sirolimus"
+  ],
+  "results": false
+ },
+ {
+  "nct": "NCT05949658",
+  "title": "Rapalog Pharmacology (RAP PAC) Study",
+  "status": "RECRUITING",
+  "phase": "P1",
+  "start": "2024-05-15",
+  "sponsor": "University of Wisconsin, Madison",
+  "n": 72,
+  "primary": "Dose Limited Toxicities (DLTs)",
+  "interventions": [
+   "Sirolimus",
+   "Everolimus"
+  ],
+  "results": false
+ },
+ {
+  "nct": "NCT06789900",
+  "title": "Everolimus and/or Exercise to Prevent Bone Loss in Postmenopausal Women",
+  "status": "ACTIVE_NOT_RECRUITING",
+  "phase": "P2",
+  "start": "2024-10-14",
+  "sponsor": "Odense University Hospital",
+  "n": 136,
+  "primary": "Procollagen type 1 N-terminal propeptide (P1NP)",
+  "interventions": [
+   "Everolimus (Afinitor®)",
+   "Football Fitness Concept"
+  ],
+  "results": false
+ },
+ {
+  "nct": "NCT07354620",
+  "title": "A Pilot Study on Reverse Aging (The REVERSE Study)",
+  "status": "ACTIVE_NOT_RECRUITING",
+  "phase": "EP1",
+  "start": "2025-02-15",
+  "sponsor": "The Christ Hospital",
+  "n": 52,
+  "primary": "Change in Biological Age from Baseline to End of Study based on Tru Diagnostic Tru Age OMICm Age test results.",
+  "interventions": [
+   "Rapamycin (Tablets)",
+   "Prolon diet"
+  ],
+  "results": false
+ },
+ {
+  "nct": "NCT07475546",
+  "title": "Combination Gerotherapeutic Interventions for Healthspan Improvement",
+  "status": "COMPLETED",
+  "phase": "P3",
+  "start": "2025-07-23",
+  "sponsor": "AgelessRx",
+  "n": 26,
+  "primary": "Change in cardiorespiratory fitness measured by maximal oxygen uptake (VO₂ max)",
+  "interventions": [
+   "Rapamycin",
+   "Naltrexone",
+   "Metformin",
+   "NAD+",
+   "GSH",
+   "Infinite Supplement",
+   "Placebo/control",
+   "B12",
+   "Intervention: Guided Meditation Program",
+   "Control: Podcast Listening Activity",
+   "Control: Standard Exercise Regimen",
+   "Intervention: Structured Exercise Program"
+  ],
+  "results": false
+ },
+ {
+  "nct": "NCT07191353",
+  "title": "Resistance Training and Rapamycin to Enhance Bone Formation in Postmenopausal Women",
+  "status": "RECRUITING",
+  "phase": "P2",
+  "start": "2025-10-20",
+  "sponsor": "Odense University Hospital",
+  "n": 148,
+  "primary": "P1NP",
+  "interventions": [
+   "Everolimus",
+   "Placebo",
+   "Resistance training"
+  ],
+  "results": false
+ },
+ {
+  "nct": "NCT06658093",
+  "title": "RESTOR: PK/PD mTORi Inhibition in Older Adults",
+  "status": "RECRUITING",
+  "phase": "EP1",
+  "start": "2026-03-04",
+  "sponsor": "The University of Texas Health Science Center at San Antonio",
+  "n": 194,
+  "primary": "Pharmacokinetics (PK) of mTOR inhibitor in blood",
+  "interventions": [
+   "Rapamycin",
+   "Everolimus",
+   "Placebo"
+  ],
+  "results": false
+ },
+ {
+  "nct": "NCT05237687",
+  "title": "The Role of Sirolimus in Preventing Functional Decline in Older Adults",
+  "status": "RECRUITING",
+  "phase": "P2",
+  "start": "2026-03-31",
+  "sponsor": "Irina Timofte",
+  "n": 10,
+  "primary": "Phenotypic/functional biomarkers of aging",
+  "interventions": [
+   "Sirolimus"
+  ],
+  "results": false
+ },
+ {
+  "nct": "NCT07587801",
+  "title": "Vaccination Response Modulation With a Targeted Rapamycin Protocol Study",
+  "status": "NOT_YET_RECRUITING",
+  "phase": "P2",
+  "start": "2026-05",
+  "sponsor": "Central Adelaide Local Health Network Incorporated",
+  "n": 60,
+  "primary": "Vaccine-specific functional T cell memory",
+  "interventions": [
+   "Sirolimus (RAPAMUNE)",
+   "Influenza vaccine (Sequiris Fluad Quad)",
+   "RSV vaccine (Pfizer Abrysvo)"
+  ],
+  "results": false
+ },
+ {
+  "nct": "NCT06727305",
+  "title": "MTOR Inhibitors in Older Adults",
+  "status": "RECRUITING",
+  "phase": "P1/P2",
+  "start": "2026-05-11",
+  "sponsor": "University of Texas Southwestern Medical Center",
+  "n": 60,
+  "primary": "Cmax for Sirolimus",
+  "interventions": [
+   "Sirolimus 0.5 Mg Oral Tablet",
+   "Sirolimus 1Mg Oral Tablet",
+   "Sirolimus 2 MG Oral Tablet",
+   "Everolimus 0.5 MG Oral Tablet",
+   "Everolimus 1 MG Oral Tablet",
+   "Everolimus 2 MG Oral Tablet"
+  ],
+  "results": false
+ },
+ {
+  "nct": "NCT06682767",
+  "title": "A Nutritional and Pharmacological Intervention for Body, Brain, and Longevity Effects (NIBBLE)",
+  "status": "NOT_YET_RECRUITING",
+  "phase": "P1/P2",
+  "start": "2026-11",
+  "sponsor": "Cedars-Sinai Medical Center",
+  "n": 60,
+  "primary": "Evaluate and compare the safety of an approximately 8-week FMD or low dose rapamycin intervention relative to a matched control group",
+  "interventions": [
+   "FMD1 (LNT22-017-1)",
+   "Rapamycin",
+   "Placebo"
+  ],
+  "results": false
+ },
+ {
+  "nct": "NCT07728175",
+  "title": "Effects of Sirolimus on Asymptomatic ApoE4 Carriers",
+  "status": "RECRUITING",
+  "phase": "P1",
+  "start": "2026-12-01",
+  "sponsor": "University of Missouri-Columbia",
+  "n": 225,
+  "primary": "Change in Cerebral Blood Flow as measured by MRI",
+  "interventions": [
+   "Sirolimus (rapamycin)",
+   "Placebo"
+  ],
+  "results": false
+ },
+ {
+  "nct": "NCT07092618",
+  "title": "Effectiveness of Alternative Therapies in Maintaining Weight Loss Achieved by GLP-1 Medications Post-Cessation",
+  "status": "RECRUITING",
+  "phase": "P2/P3",
+  "start": "2024-12-17",
+  "sponsor": "AgelessRx",
+  "n": 150,
+  "primary": "Evaluate the effectiveness of metformin in maintaining GLP1-induced weight loss in participants weaning off of Ozempic or Wegovy (or compoun",
+  "interventions": [
+   "Metformin",
+   "Rapamycin",
+   "Naltrexone",
+   "Vitamin C"
+  ],
+  "results": false
+ },
+ {
+  "nct": "NCT07054320",
+  "title": "Rapamycin and Infection-related Illness",
+  "status": "ACTIVE_NOT_RECRUITING",
+  "phase": "NA",
+  "start": "2025-08-06",
+  "sponsor": "Hoskinson Health and Wellness Clinic",
+  "n": 15,
+  "primary": "The incidence and severity of infectious disease or infection-related illness",
+  "interventions": [
+   "Observational procedures"
+  ],
+  "results": false
+ }
+]

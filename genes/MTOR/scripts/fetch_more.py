@@ -41,12 +41,11 @@ save("chembl_molecules.json", info)
 g = S.get("https://gtexportal.org/api/v2/reference/gene", params={"geneId": "MTOR"}, timeout=60).json()
 save("gtex_gene.json", g)
 gid = g["data"][0]["gencodeId"]
-for ds in ("gtex_v10", "gtex_v8"):
+for ds in ("gtex_v8",):  # the dossier and the backbone both cite GTEx v8
     e = S.get("https://gtexportal.org/api/v2/expression/medianGeneExpression",
               params={"gencodeId": gid, "datasetId": ds}, timeout=60)
     if e.ok and e.json().get("data"):
         save(f"gtex_median_{ds}.json", e.json())
-        break
 
 # openFDA sirolimus label
 for name in ("sirolimus", "everolimus"):

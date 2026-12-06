@@ -1,0 +1,13 @@
+Longevity Target Atlas
+Copyright 2026 The Longevity Target Atlas contributors
+
+Code is licensed under the Apache License 2.0 (LICENSE).
+Atlas content (grades, verdicts, syntheses, dossiers, computed scores, tiers and cards) is licensed
+under CC BY-NC 4.0 (LICENSES/CC-BY-NC-4.0.txt); commercial licenses are available.
+
+The atlas is built from public sources, which keep their own terms:
+HGNC (CC0); UniProtKB (CC BY 4.0); gnomAD; GTEx; STRING (CC BY 4.0);
+Human Ageing Genomic Resources: GenAge, DrugAge, LongevityMap, CellAge (CC BY 3.0);
+Open Genes; Open Targets Platform (CC0); ChEMBL (CC BY-SA 3.0, referenced by ID);
+Europe PMC; ClinicalTrials.gov; openFDA (CC0).
+See LICENSING.md for what is used from each source and under which terms.

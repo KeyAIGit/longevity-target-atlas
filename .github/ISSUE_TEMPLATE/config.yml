@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Browse the atlas
+    url: https://huggingface.co/spaces/Bekzod25/longevity-target-atlas
+    about: Search any human gene, read its card and open the dossiers.

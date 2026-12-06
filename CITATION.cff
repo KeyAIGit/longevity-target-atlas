@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use the Longevity Target Atlas, please cite it as below and name the release you used."
+title: "Longevity Target Atlas: a gene-by-gene evidence atlas of aging and longevity targets"
+type: dataset
+authors:
+  - name: "The Longevity Target Atlas contributors"
+version: "0.1.0"
+date-released: "2026-12-06"
+license:
+  - CC-BY-NC-4.0
+  - Apache-2.0
+repository-code: "https://github.com/KeyAIGit/longevity-target-atlas"
+url: "https://huggingface.co/datasets/Bekzod25/longevity-target-atlas-data"
+abstract: >-
+  A record for every human protein-coding gene with the same structure: aging evidence from curated
+  databases, loss-of-function constraint, tissue expression, druggability and network proximity to
+  established aging genes, combined into tiers. Deep dossiers grade targets on six dimensions on one
+  A-D scale, store every factual statement as a sourced claim with automatically verified quotes, and
+  come as a PDF for people and a JSON twin for AI agents. Release 0.1 covers 19,300 genes and the
+  first dossier (MTOR).
+keywords:
+  - aging
+  - longevity
+  - geroscience
+  - drug targets
+  - target prioritization
+  - genomics
+  - knowledge graph

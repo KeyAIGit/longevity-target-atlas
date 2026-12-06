@@ -1,0 +1,30 @@
+"""Publish a release to Hugging Face: the two datasets and the atlas Space, all public.
+
+Usage: HF_TOKEN=... python engine/publish_hf.py [DIST_DIR] [TAG]
+Needs a Hugging Face token with write access to the owner's repositories.
+"""
+import os, sys, pathlib
+from huggingface_hub import HfApi
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DIST = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "dist"
+TAG = sys.argv[2] if len(sys.argv) > 2 else "release"
+OWNER = os.environ.get("HF_OWNER", "Bekzod25")
+
+api = HfApi(token=os.environ["HF_TOKEN"])
+print("publishing as", api.whoami()["name"])
+
+for name, folder in (("longevity-target-atlas-data", DIST / "hf-data"),
+                     ("longevity-target-atlas-dossiers", DIST / "hf-dossiers")):
+    repo = f"{OWNER}/{name}"
+    api.create_repo(repo, repo_type="dataset", exist_ok=True)
+    api.upload_folder(repo_id=repo, repo_type="dataset", folder_path=folder,
+                      commit_message=f"Release {TAG}")
+    api.update_repo_settings(repo, repo_type="dataset", private=False)
+    print("published", f"https://huggingface.co/datasets/{repo}")
+
+space = f"{OWNER}/longevity-target-atlas"
+api.create_repo(space, repo_type="space", space_sdk="gradio", exist_ok=True)
+api.upload_folder(repo_id=space, repo_type="space", folder_path=ROOT / "space", commit_message=f"Release {TAG}")
+api.update_repo_settings(space, repo_type="space", private=False)
+print("published", f"https://huggingface.co/spaces/{space}")
