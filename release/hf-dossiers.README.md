@@ -54,8 +54,8 @@ print(dossier["scorecard"]["verdict"])
 Folders shard by `floor(hgnc_number / 100)`: MTOR (HGNC:3942) lives in `by-hgnc/039/HGNC_3942/`.
 The key is the HGNC ID, never the symbol, because symbols get renamed (MTOR used to be FRAP1).
 
-AI agents can read the same dossiers through the MCP server of the
-[atlas Space](https://huggingface.co/spaces/{{HF_OWNER}}/longevity-target-atlas). Tables for every
+AI agents can read the same dossiers through the atlas MCP server
+(`uvx --from git+{{GH}} longevity-atlas-mcp`; setup in the [README]({{GH}}#for-ai-agents)). Tables for every
 gene are in [`{{HF_OWNER}}/longevity-target-atlas-data`](https://huggingface.co/datasets/{{HF_OWNER}}/longevity-target-atlas-data).
 
 ## Request a dossier

@@ -4,7 +4,7 @@ The atlas has three kinds of material, each under its own terms.
 
 | What | Where | License | Commercial use |
 |---|---|---|---|
-| **Code**: pipelines, scripts, templates, the Space app, CI | `engine/`, `genes/*/scripts/`, `space/`, `scripts/`, `.github/` | [Apache License 2.0](LICENSE) | Yes |
+| **Code**: pipelines, scripts, templates, the Space app, CI | `engine/`, `genes/*/scripts/`, `atlas_mcp/`, `space/`, `scripts/`, `.github/` | [Apache License 2.0](LICENSE) | Yes |
 | **Atlas content**: grades, verdicts, syntheses, dossier texts and PDFs, computed evidence scores, tiers, network priors, computed cards, curated trial lists, the dark-aging-genome ranking, documentation | `data/`, `genes/*/build/`, `genes/*/curated/`, `docs/`, release assets, the Hugging Face datasets | [CC BY-NC 4.0](LICENSES/CC-BY-NC-4.0.txt) | With a commercial license (below) |
 | **Third-party facts and fields**: identifiers, annotations and values taken from public databases and papers | Inside the tables and dossiers, always with their source | The source's own terms (table below) | As the source allows |
 

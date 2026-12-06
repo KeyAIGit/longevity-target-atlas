@@ -15,7 +15,8 @@ Per-gene paths shard by `floor(hgnc_number / 100)`, zero-padded: `by-hgnc/039/HG
 | GitHub releases | Every file of a release: `genes`, `cards`, evidence tables, dossiers (PDF, JSON, Markdown), checksums | Public; the canonical download |
 | Hugging Face dataset `Bekzod25/longevity-target-atlas-data` | Parquet tables: genes, cards, tier lists, claims, experiments, trials, sources, patents, scores | Public mirror |
 | Hugging Face dataset `Bekzod25/longevity-target-atlas-dossiers` | Per gene: `dossier.pdf`, `dossier.json`, `dossier.md`; `index.parquet` maps symbol → HGNC → path | Public mirror |
-| Hugging Face Space `Bekzod25/longevity-target-atlas` | Search UI and MCP server for agents | Public |
+| MCP server `atlas_mcp/` (`longevity-atlas-mcp`) | Tools for AI agents over the latest release; runs with `uvx` from this repository | Public |
+| Hugging Face Space (`space/`) | Search UI and hosted MCP endpoint; a Gradio Space needs a PRO account to host | Ready to deploy |
 | Object storage | Raw source dumps, literature cache, drafts and logs, including data that may not be redistributed | Private |
 | Zenodo | DOI snapshot per major release | Public (planned) |
 
