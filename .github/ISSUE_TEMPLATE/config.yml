@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
   - name: Browse the atlas
-    url: https://huggingface.co/spaces/Bekzod25/longevity-target-atlas
+    url: https://keyaigit.github.io/longevity-target-atlas/
     about: Search any human gene, read its card and open the dossiers.
+  - name: Download the data
+    url: https://github.com/KeyAIGit/longevity-target-atlas/releases/latest
+    about: Every table and dossier of the latest release, with checksums.

@@ -1,0 +1,64 @@
+name: Expert review of a dossier
+description: Review a whole dossier against its sources and the grading protocol. Reviewers are credited by name.
+title: "Review: "
+labels: ["expert-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reviewing. The checklist is in [docs/expert-review.md](https://github.com/KeyAIGit/longevity-target-atlas/blob/main/docs/expert-review.md).
+        Each claim has an ID (for example MTOR-E07) in the PDF, the JSON twin and the `claims` table.
+  - type: input
+    id: gene
+    attributes:
+      label: Dossier
+      description: Gene symbol and version, for example MTOR v0.1.
+    validations:
+      required: true
+  - type: textarea
+    id: reviewer
+    attributes:
+      label: About you
+      description: Name, affiliation and the part of the field you work in. Shown in the dossier changelog only if you choose credit below.
+    validations:
+      required: true
+  - type: textarea
+    id: grades
+    attributes:
+      label: Grades
+      description: For each of the six grades, agree or propose a change with the reason and sources.
+      value: |
+        Model-organism lifespan:
+        Human genetics:
+        Human interventional:
+        Druggability:
+        Safety at geroprotective doses:
+        Commercial:
+        Verdict and confidence:
+    validations:
+      required: true
+  - type: textarea
+    id: claims
+    attributes:
+      label: Claims that are wrong, overstated or missing
+      description: One per line, with the claim ID and a PMID, DOI or URL.
+  - type: textarea
+    id: missing
+    attributes:
+      label: Studies or trials the dossier should add
+  - type: dropdown
+    id: credit
+    attributes:
+      label: Credit
+      options:
+        - Credit me by name in the dossier and its changelog
+        - Keep my review anonymous
+    validations:
+      required: true
+  - type: textarea
+    id: coi
+    attributes:
+      label: Competing interests
+      description: Companies, patents or grants related to this target, or "none".
+    validations:
+      required: true
