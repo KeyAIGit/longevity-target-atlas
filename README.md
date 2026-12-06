@@ -7,9 +7,9 @@ trials, then guessing how much of it holds. The atlas does that work the same wa
 gene: one structure, one A–D grading scale, and every claim traceable to its source. Each dossier comes
 as a PDF for people and as a JSON twin that an AI agent can query.
 
-[Browse the atlas](https://huggingface.co/spaces/Bekzod25/longevity-target-atlas) ·
 [Download the latest release](https://github.com/KeyAIGit/longevity-target-atlas/releases/latest) ·
 [Data on Hugging Face](https://huggingface.co/datasets/Bekzod25/longevity-target-atlas-data) ·
+[Use it from an AI agent](#for-ai-agents) ·
 [Request a dossier](https://github.com/KeyAIGit/longevity-target-atlas/issues/new?template=dossier-request.yml)
 
 > Release v0.1.0 · 6 December 2026 · not peer-reviewed; expert review of the dossiers is pending ·
@@ -65,9 +65,23 @@ The same data are mirrored on Hugging Face:
 
 ## For AI agents
 
-The [atlas Space](https://huggingface.co/spaces/Bekzod25/longevity-target-atlas) is an MCP server.
-Point any MCP client at `https://bekzod25-longevity-target-atlas.hf.space/gradio_api/mcp/`.
-Tools: `get_gene`, `search_genes`, `dark_aging_genome`, `list_dossiers`, `get_dossier`.
+The atlas ships an MCP server. Add it to Claude Code with
+
+```bash
+claude mcp add longevity-atlas -- uvx --from git+https://github.com/KeyAIGit/longevity-target-atlas longevity-atlas-mcp
+```
+
+or to any MCP client (Claude Desktop, Cursor, VS Code) as a stdio server:
+
+```json
+{"mcpServers": {"longevity-atlas": {"command": "uvx",
+  "args": ["--from", "git+https://github.com/KeyAIGit/longevity-target-atlas", "longevity-atlas-mcp"]}}}
+```
+
+Tools: `get_gene` (tier, evidence score, constraint, expression, druggability, network proximity, card,
+dossier scorecard), `search_genes`, `dark_aging_genome`, `list_dossiers` and `get_dossier` (every claim
+with its source and verified quote). The server reads the latest release. `space/` holds the same tools
+as a Gradio app with a search UI and a hosted MCP endpoint, ready for Hugging Face Spaces.
 
 ## How it works
 
@@ -106,7 +120,8 @@ the files to a release and refreshes the data on the 1st of each month.
 |---|---|
 | `engine/` | Backbone pipeline, Markdown renderer, release assembly, Hugging Face publishing |
 | `genes/<SYMBOL>/` | A dossier pack: fetch scripts, claim records with quote checks, curated inputs, figures, PDF build |
-| `space/` | The search UI and MCP server |
+| `atlas_mcp/` | The MCP server for AI agents (`longevity-atlas-mcp`) |
+| `space/` | Search UI and hosted MCP endpoint (Gradio app for Hugging Face Spaces) |
 | `data/backbone/` | Small tables from the v0.1.0 build |
 | `docs/`, `schema/` | Grading protocol, data layout, dossier JSON Schema |
 

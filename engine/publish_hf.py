@@ -1,4 +1,4 @@
-"""Publish a release to Hugging Face: the two datasets and the atlas Space, all public.
+"""Publish a release to Hugging Face: the two datasets, public (and the atlas Space with HF_PUBLISH_SPACE=1).
 
 Usage: HF_TOKEN=... python engine/publish_hf.py [DIST_DIR] [TAG]
 Needs a Hugging Face token with write access to the owner's repositories.
@@ -23,8 +23,10 @@ for name, folder in (("longevity-target-atlas-data", DIST / "hf-data"),
     api.update_repo_settings(repo, repo_type="dataset", private=False)
     print("published", f"https://huggingface.co/datasets/{repo}")
 
-space = f"{OWNER}/longevity-target-atlas"
-api.create_repo(space, repo_type="space", space_sdk="gradio", exist_ok=True)
-api.upload_folder(repo_id=space, repo_type="space", folder_path=ROOT / "space", commit_message=f"Release {TAG}")
-api.update_repo_settings(space, repo_type="space", private=False)
-print("published", f"https://huggingface.co/spaces/{space}")
+# The Gradio Space needs a PRO account (or paid hardware) to run; publish it only when asked.
+if os.environ.get("HF_PUBLISH_SPACE") == "1":
+    space = f"{OWNER}/longevity-target-atlas"
+    api.create_repo(space, repo_type="space", space_sdk="gradio", exist_ok=True)
+    api.upload_folder(repo_id=space, repo_type="space", folder_path=ROOT / "space", commit_message=f"Release {TAG}")
+    api.update_repo_settings(space, repo_type="space", private=False)
+    print("published", f"https://huggingface.co/spaces/{space}")

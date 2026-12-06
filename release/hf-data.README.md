@@ -101,9 +101,9 @@ The same files are attached to each [GitHub release]({{GH}}/releases).
 
 ## For AI agents
 
-The [atlas Space](https://huggingface.co/spaces/{{HF_OWNER}}/longevity-target-atlas) is also an MCP
-server: any MCP client can look up a gene's card, search and filter genes, list the dark aging genome
-and read full dossiers.
+The atlas ships an MCP server: `uvx --from git+{{GH}} longevity-atlas-mcp`. Any MCP client (Claude,
+Cursor, VS Code) can then look up a gene's card, search and filter genes, list the dark aging genome and
+read full dossiers. Setup: [README]({{GH}}#for-ai-agents).
 
 ## Method
 
