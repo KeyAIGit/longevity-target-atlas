@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Longevity Target Atlas</title>
+<meta name="description" content="Every human protein-coding gene scored for its link to aging and its promise as a drug target, with graded, fully sourced dossiers for people and AI agents.">
+<style>
+:root{--bg:#fbfbf9;--panel:#ffffff;--ink:#141413;--ink2:#4f4e4a;--muted:#86857f;--line:#e4e2da;--accent:#0f8a5f;--accent-soft:#e6f4ee;--chip:#f1f0ea;--warn:#b45309}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--panel:#1b1b1a;--ink:#eeede8;--ink2:#bdbcb5;--muted:#8d8c86;--line:#2e2d2b;--accent:#3cc48f;--accent-soft:#16302a;--chip:#26251f;--warn:#f59e0b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 16px 64px}
+header h1{font-size:30px;letter-spacing:-.01em;margin:0 0 6px}
+header p.lede{color:var(--ink2);font-size:16.5px;margin:0 0 14px;max-width:780px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;flex:1 1 130px}
+.stat b{display:block;font-size:22px}.stat span{color:var(--muted);font-size:12.5px}
+.links{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin:6px 0 4px}
+.note{color:var(--muted);font-size:12.5px}
+.search{position:relative;margin:22px 0 8px}
+.search input{width:100%;font-size:17px;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);outline:none}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.sugg{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;z-index:5;display:none}
+.sugg div{padding:9px 14px;cursor:pointer;display:flex;gap:10px;align-items:baseline}
+.sugg div:hover,.sugg div.on{background:var(--accent-soft)}
+.sugg b{min-width:72px}.sugg span{color:var(--ink2);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tier{display:inline-block;border-radius:999px;padding:1px 8px;font-size:12px;background:var(--chip);color:var(--ink2);white-space:nowrap}
+.tier.t1{background:var(--accent-soft);color:var(--accent)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}
+.card h2{margin:0 0 4px;font-size:23px}.card p{margin:8px 0}
+.dossier{border-left:3px solid var(--accent);padding-left:14px;margin-top:14px}
+.grades{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
+.grade{background:var(--chip);border-radius:10px;padding:8px 10px;font-size:12.5px;color:var(--ink2)}
+.grade b{display:block;font-size:20px;color:var(--ink)}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-top:26px}
+nav.tabs button{background:none;border:none;color:var(--ink2);font:inherit;padding:9px 12px;cursor:pointer;border-bottom:2px solid transparent}
+nav.tabs button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+section.pane{display:none}section.pane.on{display:block}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+select{font:inherit;padding:7px 10px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:var(--panel);color:var(--ink2);font-weight:600;cursor:pointer;white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--accent-soft)}
+pre{background:var(--chip);border-radius:10px;padding:12px;overflow-x:auto;font-size:12.5px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+footer{margin-top:40px;color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Longevity Target Atlas</h1>
+  <p class="lede">Every human protein-coding gene, scored the same way for its link to aging and its promise as a drug target — with graded, fully sourced dossiers that people and AI agents can read.</p>
+  <div class="stats" id="stats"></div>
+  <div class="links">
+    <a href="https://github.com/KeyAIGit/longevity-target-atlas">Code and method</a>
+    <a href="https://github.com/KeyAIGit/longevity-target-atlas/releases/latest">Download the data</a>
+    <a href="#agents" onclick="tab('agents')">Use from an AI agent</a>
+    <a href="https://github.com/KeyAIGit/longevity-target-atlas/issues/new?template=dossier-request.yml">Request a dossier</a>
+    <a href="https://github.com/KeyAIGit/longevity-target-atlas/issues/new?template=commercial-license.yml">Commercial license</a>
+  </div>
+  <div class="note" id="retrieved">Loading…</div>
+</header>
+
+<div class="search">
+  <input id="q" placeholder="Search a gene: MTOR, FOXO3, klotho, HGNC:3942, FRAP1…" autocomplete="off" spellcheck="false">
+  <div class="sugg" id="sugg"></div>
+</div>
+<div id="gene"></div>
+
+<nav class="tabs">
+  <button data-t="tier1" class="on">Tier 1</button>
+  <button data-t="dark">Dark aging genome</button>
+  <button data-t="dossiers">Dossiers</button>
+  <button data-t="agents">For AI agents</button>
+  <button data-t="about">Method and license</button>
+</nav>
+
+<section class="pane on" id="tier1">
+  <div class="tools">
+    <select id="tract"><option value="">Any druggability</option></select>
+    <span class="note">Click a column to sort · click a gene to open its card</span>
+  </div>
+  <div class="tbl"><table id="t1"></table></div>
+</section>
+
+<section class="pane" id="dark">
+  <p>Genes with no curated aging evidence that sit among aging genes in the protein network (≥ 3 Tier-1 partners among ≥ 5 high-confidence STRING v12 partners) yet have at most 25 aging papers in Europe PMC, ranked by network prior. Candidates almost nobody is working on.</p>
+  <div class="tbl"><table id="td"></table></div>
+</section>
+
+<section class="pane" id="dossiers">
+  <p>Six dimensions graded on one scale. A = strong and replicated · B = consistent but limited · C = suggestive, indirect or mixed · D = absent or contradicted.</p>
+  <div class="tbl"><table id="tdo"></table></div>
+</section>
+
+<section class="pane" id="agents">
+  <p>The atlas ships an MCP server, so Claude, Cursor, VS Code or any MCP client can query it. In Claude Code:</p>
+  <pre><code>claude mcp add longevity-atlas -- uvx --from git+https://github.com/KeyAIGit/longevity-target-atlas longevity-atlas-mcp</code></pre>
+  <p>Any other client, as a stdio server:</p>
+  <pre><code>{"mcpServers": {"longevity-atlas": {"command": "uvx",
+  "args": ["--from", "git+https://github.com/KeyAIGit/longevity-target-atlas", "longevity-atlas-mcp"]}}}</code></pre>
+  <p>Tools: <code>get_gene</code>, <code>search_genes</code>, <code>dark_aging_genome</code>, <code>list_dossiers</code>, <code>get_dossier</code>. Or read the files directly:</p>
+  <pre><code>import pandas as pd
+base = "https://github.com/KeyAIGit/longevity-target-atlas/releases/latest/download/"
+genes = pd.read_parquet(base + "genes.parquet")    # one row per human protein-coding gene
+claims = pd.read_parquet(base + "claims.parquet")  # every sourced claim in the dossiers</code></pre>
+</section>
+
+<section class="pane" id="about">
+  <p><b>Evidence score</b> = GenAge human [0.5 + 3·human link + 2·mammal + 1·model + 0.5·cell + 0.5·functional] + Open Genes confidence [0.5–4] + 1·LongevityMap significant + 0.5·CellAge. Tier 1: score ≥ 3.5 · Tier 2: &gt; 0 · Tier 3: 0. <b>Network prior</b>: −log10 p of the enrichment of Tier-1 genes among a gene's STRING v12 partners (score ≥ 700). Full protocol, code and every source on <a href="https://github.com/KeyAIGit/longevity-target-atlas">GitHub</a>.</p>
+  <p><b>Dossiers</b> store every factual statement as a claim naming its source; verbatim quotes are checked automatically against the source, and a release requires every quote to verify.</p>
+  <p><b>License.</b> Code: Apache-2.0. Atlas content: CC BY-NC 4.0 — free for academic and non-profit use; companies and investors need a <a href="https://github.com/KeyAIGit/longevity-target-atlas/issues/new?template=commercial-license.yml">commercial license</a>. Facts from HGNC, UniProt, gnomAD, GTEx, STRING, HAGR, Open Genes, Open Targets, ChEMBL, Europe PMC, ClinicalTrials.gov and openFDA remain under their sources' terms.</p>
+  <p class="note">Not peer-reviewed; expert review of the dossiers is pending. Not medical advice.</p>
+</section>
+
+<footer>Longevity Target Atlas · <a href="https://github.com/KeyAIGit/longevity-target-atlas/blob/main/CITATION.cff">Cite</a> · <a href="https://github.com/KeyAIGit/longevity-target-atlas/issues/new?template=correction.yml">Report an error or review a dossier</a></footer>
+</div>
+
+<script>
+const REL = "https://github.com/KeyAIGit/longevity-target-atlas/releases/latest/download/";
+const DIMS = [["model_organism_lifespan","Lifespan (model organisms)"],["human_genetics","Human genetics"],["human_interventional","Human interventional"],["druggability","Druggability"],["safety_at_gero_doses","Safety at aging doses"],["commercial","Commercial"]];
+let G, C = {}, look = {}, DOS = {}, cardCache = {};
+const $ = s => document.querySelector(s);
+const esc = t => String(t ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const fmt = (v, d=2) => v == null ? "—" : (typeof v === "number" ? (Number.isInteger(v) ? (v === 0 ? 0 : v).toLocaleString() : v.toFixed(d)) : esc(v));
+const fx = (v, d) => v == null ? "—" : Number(v === 0 ? 0 : v).toFixed(d);
+
+function md(s){
+  return String(s).split(/\n\s*\n/).map(p => {
+    p = esc(p.trim()).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/(^|\s)_(.+?)_(?=$|\s)/g,"$1<em>$2</em>");
+    return p.startsWith("# ") ? "<h2>"+p.slice(2)+"</h2>" : "<p>"+p+"</p>";
+  }).join("");
+}
+function row(i){ const r = G.rows[i], o = {}; G.cols.forEach((c,k)=>o[c]=r[k]); return o; }
+function tierChip(t){ return `<span class="tier t${t}">Tier ${t}</span>`; }
+
+async function load(){
+  const [g, s, d, dos] = await Promise.all(["genes","summary","dark","dossiers"].map(n => fetch(`data/${n}.json`).then(r => r.json())));
+  G = g; G.cols.forEach((c,k)=>C[c]=k);
+  G.rows.forEach((r,i) => {
+    String(r[C.aliases]||"").split("|").forEach(a => { if (a) look[a.toUpperCase()] ??= i; });
+  });
+  G.rows.forEach((r,i) => { look[r[C.symbol].toUpperCase()] = i; look[r[C.hgnc_id].toUpperCase()] = i; });
+  dos.forEach(x => DOS[x.symbol] = x);
+  $("#stats").innerHTML = [["genes", s.genes, "protein-coding genes"],["t1", s.tiers["1"], "Tier 1"],["t2", s.tiers["2"], "Tier 2"],["dk", d.length, "dark aging genes"],["do", dos.length, dos.length === 1 ? "deep dossier" : "deep dossiers"]]
+    .map(([,v,l]) => `<div class="stat"><b>${Number(v).toLocaleString()}</b><span>${l}</span></div>`).join("");
+  $("#retrieved").textContent = `Sources retrieved ${s.retrieved}. Not peer-reviewed; not medical advice.`;
+  const tr = [...new Set(G.rows.map(r => r[C.tractability]).filter(Boolean))].sort();
+  $("#tract").innerHTML += tr.map(t => `<option>${esc(t)}</option>`).join("");
+  $("#tract").onchange = renderTier1; renderTier1(); renderDark(d); renderDossiers(dos);
+  route();
+}
+
+let sortKey = "aging_evidence_score", sortDir = -1;
+function renderTier1(){
+  const f = $("#tract").value;
+  let rs = G.rows.map((r,i)=>i).filter(i => G.rows[i][C.tier] === 1 && (!f || G.rows[i][C.tractability] === f));
+  rs.sort((a,b) => { const x = G.rows[a][C[sortKey]], y = G.rows[b][C[sortKey]]; return ((x ?? -1e9) > (y ?? -1e9) ? 1 : (x ?? -1e9) < (y ?? -1e9) ? -1 : 0) * sortDir; });
+  const H = [["symbol","Gene"],["name","Name"],["aging_evidence_score","Evidence",1],["net_tier1_neighbors","Tier-1 partners",1],["net_prior","Network prior",1],["loeuf","LOEUF",1],["tractability","Druggability"]];
+  $("#t1").innerHTML = "<thead><tr>" + H.map(([k,l,n]) => `<th class="${n?"num":""}" data-k="${k}">${l}${k===sortKey?(sortDir<0?" ↓":" ↑"):""}</th>`).join("") + "</tr></thead><tbody>" +
+    rs.map(i => { const o = row(i); return `<tr><td><a href="#gene=${esc(o.symbol)}">${esc(o.symbol)}</a></td><td>${esc(o.name)}</td><td class="num">${fx(o.aging_evidence_score,1)}</td><td class="num">${fmt(o.net_tier1_neighbors)}</td><td class="num">${fx(o.net_prior,2)}</td><td class="num">${fx(o.loeuf,2)}</td><td>${esc(o.tractability||"—")}</td></tr>`; }).join("") + "</tbody>";
+  $("#t1").querySelectorAll("th").forEach(th => th.onclick = () => { const k = th.dataset.k; sortDir = k === sortKey ? -sortDir : (k === "loeuf" || k === "symbol" || k === "name" ? 1 : -1); sortKey = k; renderTier1(); });
+}
+function renderDark(d){
+  $("#td").innerHTML = "<thead><tr><th>#</th><th>Gene</th><th>Name</th><th class='num'>Tier-1 partners</th><th class='num'>Network prior</th><th class='num'>Aging papers</th><th class='num'>All papers</th><th>Druggability</th></tr></thead><tbody>" +
+    d.map((x,i) => `<tr><td>${i+1}</td><td><a href="#gene=${esc(x.symbol)}">${esc(x.symbol)}</a></td><td>${esc(x.name)}</td><td class="num">${fmt(x.net_tier1_neighbors)}</td><td class="num">${fx(x.net_prior,2)}</td><td class="num">${fmt(x.papers_aging)}</td><td class="num">${fmt(x.papers_total)}</td><td>${esc(x.tractability||"—")}</td></tr>`).join("") + "</tbody>";
+}
+function renderDossiers(dos){
+  $("#tdo").innerHTML = "<thead><tr><th>Gene</th>" + DIMS.map(([,l]) => `<th>${l}</th>`).join("") + "<th>Verdict</th><th>Files</th></tr></thead><tbody>" +
+    dos.map(x => `<tr><td><a href="#gene=${esc(x.symbol)}">${esc(x.symbol)}</a></td>` + DIMS.map(([k]) => `<td><b>${esc(x["grade_"+k]||"—")}</b></td>`).join("") +
+      `<td>${esc(x.verdict)}</td><td><a href="${REL}${esc(x.file)}.pdf">PDF</a> · <a href="${REL}${esc(x.file)}.json">JSON</a></td></tr>`).join("") + "</tbody>";
+}
+
+async function showGene(key){
+  const i = look[String(key).trim().toUpperCase()];
+  const box = $("#gene");
+  if (i == null){ box.innerHTML = `<div class="card"><p>No human protein-coding gene matches <b>${esc(key)}</b>. Try an HGNC symbol (MTOR), an alias (FRAP1) or an HGNC ID (HGNC:3942).</p></div>`; return; }
+  const o = row(i), block = String(Math.floor(Number(o.hgnc_id.split(":")[1]) / 100)).padStart(3,"0");
+  cardCache[block] ??= await fetch(`data/cards/${block}.json`).then(r => r.json());
+  let html = `<div class="card">${tierChip(o.tier)}${md(cardCache[block][o.hgnc_id] || "# " + o.symbol)}`;
+  const d = DOS[o.symbol];
+  if (d){
+    html += `<div class="dossier"><h3>Dossier v${esc(d.dossier_version)} · evidence as of ${esc(d.evidence_as_of)}</h3><p><b>Verdict.</b> ${esc(d.verdict)} Confidence: ${esc(d.confidence)}.</p>` +
+      `<div class="grades">` + DIMS.map(([k,l]) => `<div class="grade"><b>${esc(d["grade_"+k]||"—")}</b>${l}</div>`).join("") + `</div>` +
+      `<p>${d.n_claims} sourced claims · ${d.quotes_verified} of ${d.quotes_checked} quotes verified · ${d.n_trials} curated trials · <a href="${REL}${esc(d.file)}.pdf">PDF</a> · <a href="${REL}${esc(d.file)}.json">JSON</a> · <a href="${REL}${esc(d.file)}.md">Markdown</a></p></div>`;
+  } else {
+    html += `<p class="note">No deep dossier yet. <a href="https://github.com/KeyAIGit/longevity-target-atlas/issues/new?template=dossier-request.yml">Request one</a>.</p>`;
+  }
+  box.innerHTML = html + "</div>";
+  box.scrollIntoView({behavior: "smooth", block: "start"});
+}
+
+function suggest(){
+  const q = $("#q").value.trim().toUpperCase(), s = $("#sugg");
+  if (!q){ s.style.display = "none"; return; }
+  const hits = [], seen = new Set(), add = i => { if (i != null && !seen.has(i) && hits.length < 8){ seen.add(i); hits.push(i); } };
+  add(look[q]);
+  G.rows.forEach((r,i) => { if (r[C.symbol].toUpperCase().startsWith(q)) add(i); });
+  if (q.length > 2) G.rows.forEach((r,i) => { if (String(r[C.name]).toUpperCase().includes(q)) add(i); });
+  s.innerHTML = hits.map((i,k) => { const o = row(i); return `<div data-s="${esc(o.symbol)}" class="${k?"":"on"}"><b>${esc(o.symbol)}</b><span>${esc(o.name)}</span>${tierChip(o.tier)}</div>`; }).join("");
+  s.style.display = hits.length ? "block" : "none";
+  s.querySelectorAll("div").forEach(el => el.onclick = () => go(el.dataset.s));
+}
+function go(sym){ $("#sugg").style.display = "none"; $("#q").value = sym; location.hash = "gene=" + encodeURIComponent(sym); }
+function route(){ const m = location.hash.match(/gene=([^&]+)/); if (m) showGene(decodeURIComponent(m[1])); }
+function tab(t){ document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === t)); document.querySelectorAll("section.pane").forEach(p => p.classList.toggle("on", p.id === t)); }
+
+$("#q").addEventListener("input", suggest);
+$("#q").addEventListener("keydown", e => { if (e.key === "Enter"){ const on = $("#sugg .on"); go(on ? on.dataset.s : $("#q").value.trim()); } });
+document.addEventListener("click", e => { if (!e.target.closest(".search")) $("#sugg").style.display = "none"; });
+document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => tab(b.dataset.t));
+window.addEventListener("hashchange", route);
+load().catch(e => { $("#retrieved").textContent = "Could not load the atlas data: " + e; });
+</script>
+</body>
+</html>

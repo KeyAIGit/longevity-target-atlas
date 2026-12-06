@@ -18,6 +18,8 @@ configs:
 
 # Longevity Target Atlas — gene dossiers
 
+[Browse the atlas](https://keyaigit.github.io/longevity-target-atlas/) · [Code and method]({{GH}})
+
 Decision-grade dossiers on aging and longevity targets: what the evidence says, how strong it is,
 what has been tried in people, what is safe at the doses that matter for aging, and whether a drug
 program makes sense. One folder per human gene, keyed by HGNC ID:

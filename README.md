@@ -7,6 +7,7 @@ trials, then guessing how much of it holds. The atlas does that work the same wa
 gene: one structure, one A–D grading scale, and every claim traceable to its source. Each dossier comes
 as a PDF for people and as a JSON twin that an AI agent can query.
 
+[Browse the atlas](https://keyaigit.github.io/longevity-target-atlas/) ·
 [Download the latest release](https://github.com/KeyAIGit/longevity-target-atlas/releases/latest) ·
 [Data on Hugging Face](https://huggingface.co/datasets/Bekzod25/longevity-target-atlas-data) ·
 [Use it from an AI agent](#for-ai-agents) ·
@@ -114,13 +115,15 @@ bash scripts/release.sh v0.1.0      # fetches ~240 MB of public sources, rebuild
 ```
 
 The [Release workflow](.github/workflows/release.yml) runs the same script on GitHub Actions, attaches
-the files to a release and refreshes the data on the 1st of each month.
+the files to a release, redeploys the [website](https://keyaigit.github.io/longevity-target-atlas/) and
+refreshes the data on the 1st of each month.
 
 | Path | What it is |
 |---|---|
 | `engine/` | Backbone pipeline, Markdown renderer, release assembly, Hugging Face publishing |
 | `genes/<SYMBOL>/` | A dossier pack: fetch scripts, claim records with quote checks, curated inputs, figures, PDF build |
 | `atlas_mcp/` | The MCP server for AI agents (`longevity-atlas-mcp`) |
+| `site/` | The atlas website, built from each release and served on GitHub Pages |
 | `space/` | Search UI and hosted MCP endpoint (Gradio app for Hugging Face Spaces) |
 | `data/backbone/` | Small tables from the v0.1.0 build |
 | `docs/`, `schema/` | Grading protocol, data layout, dossier JSON Schema |

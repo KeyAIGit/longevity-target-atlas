@@ -39,6 +39,8 @@ configs:
 
 # Longevity Target Atlas — data tables
 
+[Browse the atlas](https://keyaigit.github.io/longevity-target-atlas/) · [Code and method]({{GH}})
+
 Every human protein-coding gene, scored the same way for its link to aging and its promise as a drug
 target. {{GENES}} genes, each with curated aging evidence, loss-of-function constraint, tissue
 expression, druggability and its distance in the protein network from established aging genes, sorted

@@ -82,3 +82,11 @@ jobs:
       - name: Hugging Face mirror skipped
         if: env.HF_TOKEN == ''
         run: echo "::notice::HF_TOKEN secret is not set, so the Hugging Face mirror was not updated."
+
+  site:
+    needs: release
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
