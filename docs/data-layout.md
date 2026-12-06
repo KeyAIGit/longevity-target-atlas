@@ -26,8 +26,9 @@ Per-gene paths shard by `floor(hgnc_number / 100)`, zero-padded: `by-hgnc/039/HG
 `scripts/release.sh` rebuilds everything from public sources into `dist/`; the
 [Release workflow](../.github/workflows/release.yml) runs it on GitHub Actions, attaches `dist/assets/`
 to a GitHub release and, when the `HF_TOKEN` secret is set, mirrors `dist/hf-data/`,
-`dist/hf-dossiers/` and `space/` to Hugging Face. A monthly run refreshes the backbone as the sources
-update. Curated dossier content is versioned in git: a rebuild re-checks every claim and quote against
+`dist/hf-dossiers/` and `space/` to Hugging Face. The [Mirror to Hugging Face](../.github/workflows/hf-mirror.yml)
+workflow republishes an existing release build there without rebuilding. A monthly run refreshes the backbone as
+the sources update. Curated dossier content is versioned in git: a rebuild re-checks every claim and quote against
 the day's sources and reports any difference instead of shipping it.
 
 ## Limits that shape the layout
