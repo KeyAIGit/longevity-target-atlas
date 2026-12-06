@@ -14,19 +14,29 @@ OWNER = os.environ.get("HF_OWNER", "Bekzod25")
 api = HfApi(token=os.environ["HF_TOKEN"])
 print("publishing as", api.whoami()["name"])
 
+
+def make_public(repo_id, repo_type):
+    try:
+        api.update_repo_settings(repo_id, repo_type=repo_type, visibility="public")
+    except TypeError:  # older huggingface_hub
+        api.update_repo_settings(repo_id, repo_type=repo_type, private=False)
+
+
 for name, folder in (("longevity-target-atlas-data", DIST / "hf-data"),
                      ("longevity-target-atlas-dossiers", DIST / "hf-dossiers")):
     repo = f"{OWNER}/{name}"
     api.create_repo(repo, repo_type="dataset", exist_ok=True)
-    api.upload_folder(repo_id=repo, repo_type="dataset", folder_path=folder,
+    # delete_patterns removes files a release no longer ships (kept: .gitattributes)
+    api.upload_folder(repo_id=repo, repo_type="dataset", folder_path=folder, delete_patterns="*",
                       commit_message=f"Release {TAG}")
-    api.update_repo_settings(repo, repo_type="dataset", private=False)
+    make_public(repo, "dataset")
     print("published", f"https://huggingface.co/datasets/{repo}")
 
 # The Gradio Space needs a PRO account (or paid hardware) to run; publish it only when asked.
 if os.environ.get("HF_PUBLISH_SPACE") == "1":
     space = f"{OWNER}/longevity-target-atlas"
     api.create_repo(space, repo_type="space", space_sdk="gradio", exist_ok=True)
-    api.upload_folder(repo_id=space, repo_type="space", folder_path=ROOT / "space", commit_message=f"Release {TAG}")
-    api.update_repo_settings(space, repo_type="space", private=False)
+    api.upload_folder(repo_id=space, repo_type="space", folder_path=ROOT / "space", delete_patterns="*",
+                      commit_message=f"Release {TAG}")
+    make_public(space, "space")
     print("published", f"https://huggingface.co/spaces/{space}")

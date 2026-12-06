@@ -1,0 +1,62 @@
+name: Mirror to Hugging Face
+
+# Publishes an existing release build (the atlas-<tag> artifact of a Release run) to the two
+# Hugging Face datasets and makes them public, without rebuilding. Needs the HF_TOKEN secret.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Release run to mirror (empty: the latest successful one)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  mirror:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the token
+        run: |
+          if [ -z "$HF_TOKEN" ]; then
+            echo "::error::Add the HF_TOKEN repository secret (a Hugging Face token with write access) first."
+            exit 1
+          fi
+
+      - name: Find the release build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [ -z "$RUN_ID" ]; then
+            RUN_ID=$(gh run list --repo "$REPO" --workflow release.yml --status success --limit 1 --json databaseId -q '.[0].databaseId')
+          fi
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]] || { echo "::error::no successful Release run found"; exit 1; }
+          NAME=$(gh api "repos/$REPO/actions/runs/$RUN_ID/artifacts" -q '[.artifacts[] | select(.name | startswith("atlas-"))][0].name')
+          [[ "$NAME" =~ ^atlas-[A-Za-z0-9._-]+$ ]] || { echo "::error::run $RUN_ID has no atlas-* artifact (artifacts expire after 30 days)"; exit 1; }
+          { echo "RUN_ID=$RUN_ID"; echo "ARTIFACT=$NAME"; echo "TAG=${NAME#atlas-}"; } >> "$GITHUB_ENV"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ env.ARTIFACT }}
+          run-id: ${{ env.RUN_ID }}
+          github-token: ${{ github.token }}
+          path: dist
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Publish
+        run: |
+          pip install -q "huggingface_hub>=0.34"
+          python engine/publish_hf.py dist "$TAG"
