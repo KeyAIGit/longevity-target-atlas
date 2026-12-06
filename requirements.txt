@@ -1,0 +1,9 @@
+# Pipeline (engine/, genes/*/scripts/). The Space has its own space/requirements.txt.
+numpy>=1.26
+pandas>=2.2
+pyarrow>=16
+scipy>=1.13
+requests>=2.32
+matplotlib>=3.9
+playwright>=1.45
+huggingface_hub>=0.34

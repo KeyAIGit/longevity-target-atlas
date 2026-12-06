@@ -1,0 +1,82 @@
+name: Release
+
+# Rebuilds the atlas from public sources, attaches the files to a GitHub release and, when the
+# HF_TOKEN secret is set, mirrors them to the Hugging Face datasets and Space.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag, for example v0.1.0"
+        required: true
+        default: "v0.1.0"
+  schedule:
+    - cron: "17 7 1 * *"  # monthly data refresh on the 1st, 07:17 UTC
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Release tag
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          if [ "$EVENT" = "schedule" ]; then TAG="data-$(date -u +%Y-%m-%d)"; else TAG="$INPUT_TAG"; fi
+          [[ "$TAG" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "invalid tag: $TAG"; exit 1; }
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Fonts
+        run: sudo apt-get update -q && sudo apt-get install -y -q fonts-inter
+
+      - name: Python packages and Chromium
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Build the release
+        run: bash scripts/release.sh "$TAG"
+
+      - name: Keep the build as a workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlas-${{ env.TAG }}
+          path: dist/
+          retention-days: 30
+
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/assets/* --clobber
+            gh release edit "$TAG" --notes-file dist/RELEASE_NOTES.md
+          else
+            gh release create "$TAG" dist/assets/* --title "Longevity Target Atlas $TAG" \
+              --notes-file dist/RELEASE_NOTES.md --latest
+          fi
+
+      - name: Mirror to Hugging Face
+        if: env.HF_TOKEN != ''
+        run: python engine/publish_hf.py dist "$TAG"
+
+      - name: Hugging Face mirror skipped
+        if: env.HF_TOKEN == ''
+        run: echo "::notice::HF_TOKEN secret is not set, so the Hugging Face mirror was not updated."

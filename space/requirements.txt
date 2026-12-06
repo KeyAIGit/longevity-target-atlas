@@ -1,0 +1,4 @@
+gradio[mcp]==6.33.0
+pandas>=2.2
+pyarrow>=16
+requests>=2.32

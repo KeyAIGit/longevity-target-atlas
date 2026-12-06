@@ -134,7 +134,7 @@ out_html.write_text(body)
 print(f"refs={len(order)} trials={len(trials)} completed={nc} ongoing={no} stopped={ns} results_posted={nres} claims={len(claims)} quotes={nq}")
 
 foot = ("<div style='font-family:Inter,sans-serif;font-size:7px;color:#898781;width:100%;padding:0 16mm;display:flex;justify-content:space-between'>"
-        "<span>MTOR · Longevity Target Atlas · gene dossier pilot v0.1 · draft for review</span>"
+        "<span>MTOR · Longevity Target Atlas · gene dossier pilot v0.1 · expert review pending · CC BY-NC 4.0</span>"
         "<span><span class='pageNumber'></span> / <span class='totalPages'></span></span></div>")
 with sync_playwright() as p:
     br = p.chromium.launch()
