@@ -1,0 +1,31 @@
+name: Commercial license
+description: Use atlas content inside a company, a product, a paid service or an investment process.
+title: "Commercial license: "
+labels: ["commercial-license"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Atlas content is CC BY-NC 4.0. A commercial license covers use and redistribution of the atlas
+        content, custom dossiers on your own target list and early access to new releases.
+        Please do not post confidential details here; tell us how to reach you and we will follow up.
+  - type: input
+    id: organization
+    attributes:
+      label: Organization
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: What you want to use, and how
+      description: Tables, dossiers, the API or MCP server; internal use, a product or redistribution.
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: How to reach you
+      description: A work email or another channel.
+    validations:
+      required: true
