@@ -48,6 +48,10 @@ plus optional `species, intervention, direction, effect, grade`.
 
 Tier 1: score ≥ 3.5 · Tier 2: score > 0 · Tier 3: 0.
 
+Open Genes publishes no data licence, so its confidence level enters the score but is not
+redistributed; the tables record only whether a gene is listed in Open Genes (`opengenes_listed`).
+
 Network prior: hypergeometric enrichment of Tier-1 genes among STRING v12 partners
-(combined score ≥ 700), reported as −log10 p. "Dark aging genome": Tier-3 genes with ≥ 3 Tier-1
-partners and few aging papers in Europe PMC.
+(combined score ≥ 700), reported as −log10 p. "Dark aging genome": Tier-3 genes with ≥ 5
+high-confidence partners, ≥ 3 of them Tier-1, and ≤ 25 aging papers in Europe PMC, ranked by network
+prior. A gene whose literature count could not be retrieved gets no rank rather than a count of zero.
